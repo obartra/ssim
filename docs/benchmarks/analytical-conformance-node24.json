@@ -1,8 +1,8 @@
 {
-  "date": "2026-11-29T16:15:36.321Z",
+  "date": "2026-11-29T20:39:44.511Z",
   "source": {
-    "bundleSha256": "4225b67448fac0ac1b4861f95fce59f1706c220ae9973632ee28905073f1ccab",
-    "adapterSha256": "1d94af177fb903541cd57f18e6f52c9495cb358e0a7ee0c41fb8be9e94094dbf",
+    "bundleSha256": "ed1d0fa354613564e2f71bb00cc13e1cb3dfc0517e3c6cda2bd59ae216bfcd4e",
+    "adapterSha256": "4a8fbfea0406837b9b853e35b8dda3b7430c30091153df18e6bf467f40eaafb9",
     "lockSha256": "7ca7e9197853b7cf5f0b70d5bf43e51452772455b5724a0064a5b8a9d371f2ff",
     "harnessSha256": "040a4dc04aaff75ccdbd20004fa56a79f356d2fcf2db7ec7b150809557390387"
   },
@@ -18,6 +18,13 @@
       "expected": 1,
       "profiles": [
         {
+          "profile": "ssim-default",
+          "score": 1,
+          "sampling": "author-reference Gaussian, MATLAB luminance and aligned scale selection",
+          "output": "mean + numeric map",
+          "absoluteError": 0
+        },
+        {
           "profile": "ssim-author",
           "score": 1,
           "sampling": "author-reference Gaussian, MATLAB luminance and aligned scale selection",
@@ -25,7 +32,7 @@
           "absoluteError": 0
         },
         {
-          "profile": "ssim-default",
+          "profile": "ssim-weber",
           "score": 1,
           "sampling": "dense box, automatic downsampling",
           "output": "mean + numeric map",
@@ -136,14 +143,21 @@
       "expected": 0.801892766061353,
       "profiles": [
         {
-          "profile": "ssim-author",
-          "score": 0.8018927660612689,
+          "profile": "ssim-default",
+          "score": 0.8018927660613884,
           "sampling": "author-reference Gaussian, MATLAB luminance and aligned scale selection",
           "output": "mean + numeric map",
-          "absoluteError": 8.404388296412435e-14
+          "absoluteError": 3.5416114485542494e-14
         },
         {
-          "profile": "ssim-default",
+          "profile": "ssim-author",
+          "score": 0.8018927660613884,
+          "sampling": "author-reference Gaussian, MATLAB luminance and aligned scale selection",
+          "output": "mean + numeric map",
+          "absoluteError": 3.5416114485542494e-14
+        },
+        {
+          "profile": "ssim-weber",
           "score": 0.8018927660613525,
           "sampling": "dense box, automatic downsampling",
           "output": "mean + numeric map",
@@ -254,6 +268,13 @@
       "expected": "negative for mean-pooled local SSIM",
       "profiles": [
         {
+          "profile": "ssim-default",
+          "score": -0.9964064683569316,
+          "sampling": "author-reference Gaussian, MATLAB luminance and aligned scale selection",
+          "output": "mean + numeric map",
+          "negative": true
+        },
+        {
           "profile": "ssim-author",
           "score": -0.9964064683569316,
           "sampling": "author-reference Gaussian, MATLAB luminance and aligned scale selection",
@@ -261,7 +282,7 @@
           "negative": true
         },
         {
-          "profile": "ssim-default",
+          "profile": "ssim-weber",
           "score": -0.9962701480697388,
           "sampling": "dense box, automatic downsampling",
           "output": "mean + numeric map",

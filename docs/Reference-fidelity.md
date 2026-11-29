@@ -17,7 +17,7 @@ and the authors' automatic scale selection. Explicit options can override the
 profile; overrides change which published reference/settings apply. Alpha is
 ignored; composite transparent images before comparing them.
 
-Existing calls/defaults remain compatible: `ssim(a,b)` still selects Weber.
+`ssim(a,b)` selects this author-reference profile in version 4. Use `{ ssim: 'weber' }` for the previous default pipeline.
 `fast` and `original` remain available with legacy preprocessing. The canonical
 profile can be adopted explicitly without changing existing application thresholds.
 
@@ -70,12 +70,12 @@ stability constants; legacy modes retain their historical degenerate behavior.
 <!-- REFERENCE_RESULTS:START -->
 
 All **1,167 published-score comparisons** pass. The author Gaussian profile has
-maximum absolute mean-score error **7.25e-14**, and mean absolute error **6.01e-15**.
+maximum absolute mean-score error **8.17e-14**, and mean absolute error **6.08e-15**.
 This is numerical reproduction to floating-point precision, not bitwise equality.
 
 | Public profile | Mean absolute error | Maximum absolute error |
 | --- | ---: | ---: |
-| SSIM.js author Gaussian | 6.01e-15 | 7.25e-14 |
+| SSIM.js author Gaussian | 6.08e-15 | 8.17e-14 |
 | SSIM.js legacy fast | 0.00342 | 0.122 |
 | SSIM.js historical original | 0.00342 | 0.122 |
 | SSIM.js Weber | 0.0240 | 0.154 |
@@ -165,15 +165,15 @@ with human ratings while differing from the authors' numerical algorithm.
 <!-- REFERENCE_SPEED:START -->
 
 The author Gaussian profile has lower median latency than the tested BlazeDiff
-JavaScript Gaussian path on **7/7 fixtures** (1.39–4.32× speedup).
+JavaScript Gaussian path on **7/7 fixtures** (2.19–5.06× speedup).
 These are three isolated rounds of full calls including preparation and map output.
 Native Rust Gaussian is faster on **7/7**; preprocessing and output contracts differ.
 
 | Gaussian profile | 256×256 noise | 1024×768 UI | 1080p UI |
 | --- | ---: | ---: | ---: |
-| SSIM.js author Gaussian | 7.33 ms | 15.15 ms | 30.35 ms |
-| BlazeDiff JS Gaussian | 10.21 ms | 49.25 ms | 131.03 ms |
-| BlazeDiff Rust Gaussian | 0.76 ms | 5.48 ms | 17.30 ms |
+| SSIM.js author Gaussian | 4.54 ms | 12.07 ms | 24.78 ms |
+| BlazeDiff JS Gaussian | 9.94 ms | 44.45 ms | 125.38 ms |
+| BlazeDiff Rust Gaussian | 0.77 ms | 5.45 ms | 17.82 ms |
 
 Accuracy is measured on LIVE/IVC above; timing uses the seven separately described
 [benchmark fixtures](Comparison.md). The fastest uniform/block/pixel-count path

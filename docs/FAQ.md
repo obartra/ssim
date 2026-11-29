@@ -2,10 +2,9 @@
 
 ## Which version does this guide describe?
 
-The prepared, **unpublished 4.x candidate**, `4.0.0-next.0`. The last checked npm
-stable version is 3.5.0; installing it does not provide the new `gaussian` profile
-or 4.x validation/build behavior. See [Migration](Migration.md). These local wiki
-changes are not published either.
+SSIM.js 4. The authors' Gaussian reference profile is the default; explicit legacy
+profiles remain available. See [Migration](Migration.md) for score changes and
+`legacy/v3` for the previous release line.
 
 ## What input does SSIM.js accept?
 
@@ -20,13 +19,13 @@ handling and dimensions to both images. The library does not align or resize the
 
 ## Which algorithm should I choose?
 
-| Goal                                          | Selection                           |
-| --------------------------------------------- | ----------------------------------- |
-| Reproduce the authors' Gaussian reference     | `{ ssim: 'gaussian' }` in 4.x       |
-| Keep the existing 3.5.0 default configuration | Leave the default `weber` selection |
-| Use a coarse map with partial edge blocks     | `{ ssim: 'bezkrovny' }`             |
-| Reproduce the old optimized Gaussian path     | `{ ssim: 'fast' }`                  |
-| Reproduce the old direct MATLAB-port path     | `{ ssim: 'original' }`              |
+| Goal                                          | Selection               |
+| --------------------------------------------- | ----------------------- |
+| Reproduce the authors' Gaussian reference     | Default `ssim(a, b)`    |
+| Keep the existing 3.5.0 default configuration | `{ ssim: 'weber' }`     |
+| Use a coarse map with partial edge blocks     | `{ ssim: 'bezkrovny' }` |
+| Reproduce the old optimized Gaussian path     | `{ ssim: 'fast' }`      |
+| Reproduce the old direct MATLAB-port path     | `{ ssim: 'original' }`  |
 
 The names `original` and `fast` describe implementation history. They do not give
 stronger author-reference fidelity than `gaussian`. See [Algorithms](Algorithms.md)
@@ -36,7 +35,7 @@ and [Reference fidelity](Reference-fidelity.md) for exact configuration differen
 
 The historical port/recreation uses a different sampling origin for even-sized
 averaging windows and rounded grayscale coefficients. The new Gaussian profile
-corrects both. It matches all 1,167 published LIVE/IVC records within 7.25e-14 in
+corrects both. It matches all 1,167 published LIVE/IVC records within 8.18e-14 in
 the recorded run, and reproduces their reported rank correlations. This does not
 show that the authors' published data were inconsistent.
 

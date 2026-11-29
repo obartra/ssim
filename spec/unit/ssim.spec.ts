@@ -1,6 +1,6 @@
 import { describe, test, beforeEach } from 'node:test'
 import assert from 'node:assert/strict'
-import { defaults } from '../../dist/defaults.js'
+import { legacyDefaults as defaults } from '../../dist/defaults.js'
 import { mean2d } from '../helpers/statistics.ts'
 import { originalSsim } from '../../dist/originalSsim.js'
 import { bezkrovnySsim } from '../../dist/bezkrovnySsim.js'

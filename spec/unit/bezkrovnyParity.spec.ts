@@ -3,7 +3,7 @@ import { it } from 'node:test'
 import assert from 'node:assert/strict'
 import { bezkrovnySsim } from '../../dist/bezkrovnySsim.js'
 import { bezkrovnySsim as legacy } from 'ssim-legacy/dist/bezkrovnySsim.js'
-import { defaults } from '../../dist/defaults.js'
+import { legacyDefaults as defaults } from '../../dist/defaults.js'
 
 it('preserves every Bezkrovny map value across fractional inputs and partial windows', () => {
   for (const [width, height] of [

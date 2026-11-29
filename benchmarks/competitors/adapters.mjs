@@ -48,8 +48,19 @@ function grayscale(image) {
 }
 export const adapters = [
   ssimAdapter(
+    'ssim-default',
+    'SSIM.js · default author Gaussian',
+    {
+      group: 'automatic',
+      sampling:
+        'author-reference Gaussian, MATLAB luminance and aligned scale selection',
+      output: 'mean + numeric map',
+    },
+    (a, b) => () => current(a, b)
+  ),
+  ssimAdapter(
     'ssim-author',
-    'SSIM.js candidate · author Gaussian',
+    'SSIM.js · author Gaussian',
     {
       group: 'automatic',
       sampling:
@@ -59,28 +70,28 @@ export const adapters = [
     (a, b) => () => current(a, b, { ssim: 'gaussian' })
   ),
   ssimAdapter(
-    'ssim-default',
-    'SSIM.js candidate · default',
+    'ssim-weber',
+    'SSIM.js · Weber (3.x-compatible)',
     {
       group: 'automatic',
       sampling: 'dense box, automatic downsampling',
       output: 'mean + numeric map',
     },
-    (a, b) => () => current(a, b)
+    (a, b) => () => current(a, b, { ssim: 'weber' })
   ),
   ssimAdapter(
     'ssim-dense',
-    'SSIM.js candidate · full resolution',
+    'SSIM.js · full resolution',
     {
       group: 'dense',
       sampling: 'dense box, stride 1, no downsampling',
       output: 'mean + numeric map',
     },
-    (a, b) => () => current(a, b, { downsample: false })
+    (a, b) => () => current(a, b, { ssim: 'weber', downsample: false })
   ),
   ssimAdapter(
     'ssim-blocks',
-    'SSIM.js candidate · Bezkrovny',
+    'SSIM.js · Bezkrovny',
     {
       group: 'blocks',
       sampling: 'non-overlapping 11x11 boxes + partial edges, no downsampling',
@@ -90,7 +101,7 @@ export const adapters = [
   ),
   ssimAdapter(
     'ssim-gaussian',
-    'SSIM.js candidate · Gaussian fast',
+    'SSIM.js · Gaussian fast',
     {
       group: 'automatic',
       sampling: 'dense Gaussian, automatic downsampling, sigma 1.5',
@@ -100,7 +111,7 @@ export const adapters = [
   ),
   ssimAdapter(
     'ssim-reference',
-    'SSIM.js candidate · Gaussian original',
+    'SSIM.js · Gaussian original',
     {
       group: 'automatic',
       sampling: 'direct 2D Gaussian, automatic downsampling, sigma 1.5',

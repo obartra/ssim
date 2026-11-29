@@ -2,7 +2,7 @@ import { legacyOptions } from '../helpers/legacyOptions.ts'
 import { it } from 'node:test'
 import assert from 'node:assert/strict'
 import { preparePixels } from '../../dist/pixels.js'
-import { defaults } from '../../dist/defaults.js'
+import { legacyDefaults as defaults } from '../../dist/defaults.js'
 import { rgb2gray, rgb2grayInteger } from 'ssim-legacy/dist/matlab/rgb2gray.js'
 import { downsample } from 'ssim-legacy/dist/downsample.js'
 

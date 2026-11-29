@@ -32,6 +32,8 @@ async function main() {
       'dist/index.d.ts',
       'dist/index.d.mts',
       'dist/index.mjs',
+      'dist/browser.mjs',
+      'dist/browser.d.mts',
       'dist/ssim.web.js',
       'LICENSE',
       'README.md',
@@ -42,8 +44,8 @@ async function main() {
       )
     }
     assert(
-      !pack.files.some((file) => file.path.startsWith('benchmarks/')),
-      'Comparison tools must not ship in the library'
+      !pack.files.some((file) => /^(benchmarks|demo|docs)\//.test(file.path)),
+      'Comparison tools, demo and research documentation must not ship in the library'
     )
     writeFileSync(join(directory, 'package.json'), '{"private":true}')
     npm(
@@ -197,7 +199,7 @@ async function main() {
       [
         '--input-type=module',
         '-e',
-        "import ssim, { ssim as named } from 'ssim.js'; if (ssim !== named) process.exit(1)",
+        "import ssim, { ssim as named } from 'ssim.js'; import {loadImage, compareImages} from 'ssim.js/browser'; if (ssim !== named || typeof loadImage !== 'function' || typeof compareImages !== 'function') process.exit(1)",
       ],
       { cwd: directory }
     )

@@ -2,7 +2,7 @@
   "name": "ssim.js",
   "description": "Fast structural image similarity and local SSIM maps for Node.js and browsers",
   "main": "dist/index.js",
-  "version": "4.0.0-next.0",
+  "version": "4.0.0",
   "scripts": {
     "build": "node scripts/build.mjs",
     "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.test.json",
@@ -31,7 +31,11 @@
     "validate:conformance": "node scripts/validate-conformance.mjs",
     "docs:check": "node scripts/wiki.mjs --sources-only && node --test --experimental-test-isolation=none scripts/wiki.test.mjs",
     "wiki:sync": "node scripts/wiki.mjs --write",
-    "wiki:check": "node scripts/wiki.mjs --check"
+    "wiki:check": "node scripts/wiki.mjs --check",
+    "demo:build": "npm run build && node scripts/build-demo.mjs",
+    "dev": "node scripts/serve-demo.mjs",
+    "bundle:size": "node scripts/bundle-size.mjs",
+    "test:demo": "node scripts/test-demo.mjs"
   },
   "repository": {
     "url": "https://github.com/obartra/ssim.git",
@@ -62,7 +66,6 @@
     "LICENSE",
     "src",
     "dist",
-    "docs",
     "LICENSES",
     "CLA.md",
     "CONTRIBUTING.md"
@@ -95,6 +98,16 @@
       "require": {
         "types": "./dist/index.d.ts",
         "default": "./dist/index.js"
+      }
+    },
+    "./browser": {
+      "import": {
+        "types": "./dist/browser.d.mts",
+        "default": "./dist/browser.mjs"
+      },
+      "require": {
+        "types": "./dist/browser.d.ts",
+        "default": "./dist/browser.js"
       }
     },
     "./dist/*": "./dist/*",

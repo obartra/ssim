@@ -1,12 +1,12 @@
 {
   "source": "docs/benchmarks/author-reference-node24.json",
-  "sourceSha256": "4e5f8718488fbeaa54ba64cc7167e847639e5392300a83f3bc13b5c33697e799",
-  "bundleSha256": "4225b67448fac0ac1b4861f95fce59f1706c220ae9973632ee28905073f1ccab",
+  "sourceSha256": "ce637a90e7513672bf7207ee1be67e732657edb694e1e1f40a6a4db5adc6cad8",
+  "bundleSha256": "ed1d0fa354613564e2f71bb00cc13e1cb3dfc0517e3c6cda2bd59ae216bfcd4e",
   "analysisScriptSha256": "b6053e5cacef8ebacd05ab59746b0e496c0c0cb0922ff28b0585c1637a3c08c4",
   "requirementsSha256": "ac06a2e07b1a9a48ca78e3bec2b4559403612c438dd5d098e0bee6ba840fcb3c",
   "environment": {
     "python": "3.12.14",
-    "scipy": "1.18.1"
+    "scipy": "1.17.0"
   },
   "protocol": {
     "LIVE": "779 distorted images, 203 published-original records excluded; negate DMOS so higher is better",
@@ -18,8 +18,8 @@
     "all": {
       "gaussian": {
         "pairs": 1167,
-        "meanAbsoluteError": 6.009028607463064e-15,
-        "maxAbsoluteError": 7.249756350802272e-14
+        "meanAbsoluteError": 6.082978070601791e-15,
+        "maxAbsoluteError": 8.171241461241152e-14
       },
       "fast-legacy": {
         "pairs": 1167,
@@ -75,8 +75,8 @@
     "LIVE": {
       "gaussian": {
         "pairs": 982,
-        "meanAbsoluteError": 5.958496029685827e-15,
-        "maxAbsoluteError": 7.249756350802272e-14
+        "meanAbsoluteError": 6.065483598523973e-15,
+        "maxAbsoluteError": 8.171241461241152e-14
       },
       "fast-legacy": {
         "pairs": 982,
@@ -132,8 +132,8 @@
     "IVC": {
       "gaussian": {
         "pairs": 185,
-        "meanAbsoluteError": 6.27726099328602e-15,
-        "maxAbsoluteError": 2.0650148258027912e-14
+        "meanAbsoluteError": 6.1758406196851274e-15,
+        "maxAbsoluteError": 4.318767565791859e-14
       },
       "fast-legacy": {
         "pairs": 185,

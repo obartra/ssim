@@ -3,7 +3,7 @@ import { it } from 'node:test'
 import assert from 'node:assert/strict'
 import { ssim } from '../../dist/ssim.js'
 import { originalSsim } from '../../dist/originalSsim.js'
-import { defaults } from '../../dist/defaults.js'
+import { legacyDefaults as defaults } from '../../dist/defaults.js'
 import { ssim as oldFast } from 'ssim-legacy/dist/ssim.js'
 import { originalSsim as oldOriginal } from 'ssim-legacy/dist/originalSsim.js'
 

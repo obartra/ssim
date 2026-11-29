@@ -6,7 +6,7 @@ The 4.x `gaussian` profile reproduces the SSIM authors' published numerical resu
 <!-- RESULTS_REFERENCE:START -->
 
 A full run checks **982 LIVE records and 185 IVC distorted images**, with maximum
-absolute mean-score error **7.25e-14**. Published MAT scores are exported unchanged;
+absolute mean-score error **8.17e-14**. Published MAT scores are exported unchanged;
 encoded/decoded input hashes and settings are recorded. This is separate from
 compatibility with the old JavaScript implementation.
 
@@ -14,8 +14,8 @@ compatibility with the old JavaScript implementation.
 const result = ssim(referenceRGBA, testRGBA, { ssim: 'gaussian' })
 ```
 
-This profile is new in the **unpublished 4.x candidate**. The default remains Weber.
-The current npm 3.5.0 release does not provide this profile.
+The author-reference Gaussian profile is the default in SSIM.js 4.
+Select `{ ssim: 'weber' }` for the previous default pipeline.
 
 | Subjective dataset | Rated distorted images | Reproduced Spearman | Reproduced Kendall tau-b |
 | --- | ---: | ---: | ---: |

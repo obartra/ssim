@@ -6,6 +6,7 @@ export default [
   {
     ignores: [
       'dist/**',
+      'demo/dist/**',
       'coverage/**',
       'node_modules/**',
       'generate/**',
@@ -23,6 +24,10 @@ export default [
         { argsIgnorePattern: '^_' },
       ],
     },
+  },
+  {
+    files: ['src/browser.ts', 'demo/*.mjs'],
+    languageOptions: { globals: { ...globals.browser, ...globals.worker } },
   },
   // Legacy fixtures include loose matrices; keep their typing cleanup separate from runtime support.
   {

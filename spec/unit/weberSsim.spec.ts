@@ -4,7 +4,7 @@ import { it } from 'node:test'
 import assert from 'node:assert/strict'
 import { weberSsim } from '../../dist/weberSsim.js'
 import { weberSsim as legacy } from 'ssim-legacy/dist/weberSsim.js'
-import { defaults } from '../../dist/defaults.js'
+import { legacyDefaults as defaults } from '../../dist/defaults.js'
 import { sampleCsv, samples } from '../helpers/matrices.ts'
 import { ssim } from '../../dist/index.js'
 
@@ -27,7 +27,7 @@ it('preserves the undefined zero-constant Weber score for zero-variance images',
     height: 11,
     data: new Uint8ClampedArray(11 * 11 * 4),
   }
-  const result = ssim(pixels, pixels, { k1: 0, k2: 0 })
+  const result = ssim(pixels, pixels, { ssim: 'weber', k1: 0, k2: 0 })
   assert(Number.isNaN(result.mssim))
   assert(result.ssim_map.data.every(Number.isNaN))
 })

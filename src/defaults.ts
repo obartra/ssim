@@ -1,6 +1,6 @@
 import type { Options } from './types'
 
-export const defaults: Options = {
+export const legacyDefaults: Options = {
   windowSize: 11,
   k1: 0.01,
   k2: 0.03,
@@ -9,4 +9,12 @@ export const defaults: Options = {
   ssim: 'weber',
   maxSize: 256,
   rgb2grayVersion: 'integer',
+}
+
+/** Version 4 uses the authors' reference configuration by default. */
+export const defaults: Options = {
+  ...legacyDefaults,
+  ssim: 'gaussian',
+  downsample: 'wang',
+  rgb2grayVersion: 'matlab',
 }

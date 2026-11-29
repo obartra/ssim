@@ -24,6 +24,15 @@ This is the implementation model now: prepare luminance samples, compute five
 moments, evaluate the equation, and pool the local scores. It no longer needs a
 JavaScript imitation of MATLAB's matrix arithmetic API.
 
+Version 4 selects `gaussian` by default. Its odd-window filter pairs symmetric
+taps: `w*xLeft + w*xRight` becomes `w*(xLeft+xRight)`. The same full Gaussian
+weights and Float64 moments are used; no tail taps are omitted, approximated or
+converted to Float32. The changed summation order can change the last floating-point
+bits. The complete current published-score run has maximum mean-score error
+8.18e-14, and centered-moment/negative-score tests check maps independently.
+Explicit legacy kernels keep their old tap order. A direct-loop exact-order probe
+did not show a reliable original-mode gain, so that probe was not adopted.
+
 | Option            | Local weights and locations                                    | Numerical details                                                                                                             |
 | ----------------- | -------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
 | `gaussian`        | Gaussian, sigma 1.5, every valid location                      | Author-reference MATLAB luminance and scale alignment; separable odd/direct even windows                                      |

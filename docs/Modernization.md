@@ -1,6 +1,6 @@
 # Local modernization report
 
-The local candidate is `ssim.js@4.0.0-next.0`. It has not been published. The
+The current version is `ssim.js@4.0.0`. The
 4.x version covers the new runtime floor, retired AMD/ES5 support, export map,
 input validation, and corrected large-window Weber overflow. See
 [Migration](Migration.md) for the contract and [Release](Release.md) for the
@@ -88,7 +88,7 @@ an actual LIVE-image smoke comparison with the stored reference.
 
 ## Local completion and external release
 
-Repository docs and the local wiki clone describe the same candidate. The package,
+Repository docs and the local wiki clone describe the same version-4 API. The package,
 source patch, wiki patch, and [completion checklist](Completion.md) are prepared
 for local review. No push, repository unarchive, npm publication, or remote wiki
 edit occurred in the completed local milestone. Release follow-through was later

@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SSIM.js · Compare structure</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header>
+      <a class="wordmark" href="./">SSIM<span>.js</span></a>
+      <nav>
+        <a href="https://github.com/obartra/ssim">GitHub</a
+        ><a href="https://github.com/obartra/ssim/wiki">Documentation</a>
+      </nav>
+    </header>
+    <main>
+      <section class="intro">
+        <p class="eyebrow">STRUCTURAL IMAGE SIMILARITY</p>
+        <h1>The science of<br /><em>looking alike.</em></h1>
+        <p class="lede">
+          Compare images. Inspect local differences. Measure the JavaScript on
+          your own machine.
+        </p>
+        <div class="facts">
+          <span>Author-reference SSIM</span><span>No runtime dependencies</span
+          ><span>Everything stays in your browser</span>
+        </div>
+      </section>
+      <section class="workspace" aria-labelledby="compare-title">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">TRY IT YOURSELF</p>
+            <h2 id="compare-title">One image, two stories.</h2>
+          </div>
+          <label class="preset"
+            >Sample distortion<select id="preset">
+              <option value="Q0662.gif">Einstein · strong distortion</option>
+              <option value="Q0988.gif">Einstein · subtle distortion</option>
+              <option value="Q0840.gif">Einstein · medium distortion</option>
+              <option value="Q0694.gif">
+                Einstein · alternative distortion
+              </option>
+              <option value="Q0913.gif">Einstein · mild distortion</option>
+              <option value="Q1.gif">Einstein · identical</option>
+            </select></label
+          >
+        </div>
+        <div class="image-grid">
+          <article class="image-card">
+            <div class="image-heading">
+              <h3>Reference</h3>
+              <label class="upload"
+                >Load image<input id="first-file" type="file" accept="image/*"
+              /></label>
+            </div>
+            <canvas id="first" aria-label="Reference image"></canvas>
+            <p id="first-info" class="caption">Loading sample…</p>
+          </article>
+          <article class="image-card">
+            <div class="image-heading">
+              <h3>Comparison</h3>
+              <label class="upload"
+                >Load image<input id="second-file" type="file" accept="image/*"
+              /></label>
+            </div>
+            <canvas id="second" aria-label="Comparison image"></canvas>
+            <p id="second-info" class="caption">Loading sample…</p>
+          </article>
+        </div>
+        <div class="controls">
+          <label
+            >Map profile<select id="profile">
+              <option value="gaussian">Gaussian · author reference</option>
+              <option value="weber">Weber · dense boxes</option>
+              <option value="original">Original · legacy Gaussian</option>
+              <option value="fast">Fast · legacy Gaussian</option>
+              <option value="bezkrovny">Bezkrovny · coarse blocks</option>
+            </select></label
+          ><button id="run" disabled>Compare &amp; benchmark</button
+          ><button id="cancel" class="secondary" hidden>Cancel</button
+          ><button id="reset" class="secondary">Reset samples</button>
+        </div>
+        <p id="status" role="status" aria-live="polite">Preparing images…</p>
+        <div class="results" id="results" hidden>
+          <div class="score-card">
+            <p class="eyebrow">MEAN SSIM</p>
+            <strong id="score">—</strong>
+            <p id="geometry"></p>
+            <p>
+              Higher means more similar under these settings. Scores can be
+              negative; they are not percentages.
+            </p>
+          </div>
+          <div class="map-card">
+            <div class="image-heading">
+              <h3>Local similarity map</h3>
+              <span class="caption">Dark = less similar</span>
+            </div>
+            <canvas
+              id="map"
+              aria-label="Local structural similarity heat map"
+            ></canvas>
+            <p class="caption">
+              Display clamps to black/white only; exported numerical scores are
+              unchanged.
+            </p>
+          </div>
+        </div>
+        <div class="bench" id="bench" hidden>
+          <div class="section-head">
+            <h2>Measured here. On your device.</h2>
+            <button id="download" class="secondary">Download results</button>
+          </div>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Implementation</th>
+                  <th>Window / output</th>
+                  <th>Mean SSIM</th>
+                  <th>Median / call</th>
+                </tr>
+              </thead>
+              <tbody id="timings"></tbody>
+            </table>
+          </div>
+          <p class="caption" id="decode"></p>
+        </div>
+      </section>
+      <section class="notes">
+        <div>
+          <p class="eyebrow">A FAIRER COMPARISON</p>
+          <h2>Time the work.<br />Keep the context.</h2>
+        </div>
+        <div>
+          <p>
+            Every row receives the same decoded RGBA bytes with 11×11 windows.
+            Gaussian rows use automatic scale selection; box rows use full
+            resolution. SSIM.js includes luminance preparation, comparison and
+            its returned numeric map. BlazeDiff returns a score only. Gaussian,
+            box and coarse-window scores are different metric configurations.
+          </p>
+          <p>
+            Decoding, imports, worker startup and rendering happen outside the
+            timer. Three rounds rotate implementation order after warmup; the
+            table shows medians of repeated API calls. This is a browser
+            benchmark, not a guarantee for every machine or workload.
+          </p>
+          <p>
+            All five SSIM.js profiles are shown alongside pinned BlazeDiff
+            JavaScript Gaussian and dense mean-box paths. Native Rust and WASM
+            are covered by the separate repository studies. Images are never
+            uploaded, resized or cropped here. Inputs must have matching
+            dimensions, fit the window and contain at most 8 million pixels per
+            image. Alpha is ignored.
+          </p>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <span>SSIM.js · Wang et al., 2004</span
+      ><a href="./COMPARATOR-LICENSE.md"
+        >Comparator attribution · @blazediff/ssim 2.0.0</a
+      >
+    </footer>
+    <script type="module" src="./app.mjs"></script>
+  </body>
+</html>

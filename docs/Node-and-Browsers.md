@@ -3,10 +3,26 @@
 SSIM.js compares decoded RGBA pixels. Image decoding stays in your application.
 These examples do not resize images. Sharp normalizes EXIF orientation; Canvas
 uses the browser-decoded natural geometry. SSIM's own optional comparison scaling
-is separate from image loading. This page describes the unpublished
-4.x candidate. The Node default-call example also uses the shared 3.5.0 API;
-`gaussian`, the native ESM bundle URL and the 4.x plain-script format require the
-candidate build. Installing stable 3.5.0 does not provide those additions.
+is separate from image loading. The core accepts decoded RGBA; the optional browser
+entry adds convenient loading without any runtime dependencies.
+
+## Browser convenience API
+
+```js
+import { compareImages, loadImage } from 'ssim.js/browser'
+
+const result = await compareImages('/first.png', '/second.png')
+console.log(result.mssim)
+
+// Decode once for repeated calls, benchmarks or worker messages.
+const pixels = await loadImage(fileInput.files[0])
+```
+
+`loadImage` accepts URLs, File/Blob objects and HTMLImageElements, preserves natural
+dimensions and releases temporary object URLs even when decoding fails. Image
+loading, Canvas extraction and CORS policy remain browser operations. For benchmark
+measurements, load both images first, then time only calls to the core `ssim` API.
+The [interactive demo](../demo/README.md) follows this protocol in a worker.
 
 ## Node.js
 
@@ -48,9 +64,9 @@ resizing changes the comparison and should be part of your chosen test policy.
 ## Browsers
 
 With a bundler, use `import { ssim } from 'ssim.js'`. For a native browser module,
-serve the candidate's built `dist/index.mjs` at `/vendor/ssim/index.mjs`, then use
+serve the built `dist/index.mjs` at `/vendor/ssim/index.mjs`, then use
 the explicit URL import below. Do not import a bare npm package name in a browser
-without a bundler or import map. No unpublished CDN version is assumed.
+without a bundler or import map. Serve these files from the same site as your application.
 
 ```js
 // wiki-example: browser-module
@@ -97,7 +113,7 @@ is an object containing the function, rather than the named import above:
 
 ## Browser worker
 
-Save the following as `/compare-worker.mjs`, with the same served candidate bundle:
+Save the following as `/compare-worker.mjs`, with the same served bundle:
 
 ```js
 // wiki-example: worker

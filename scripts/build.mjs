@@ -16,6 +16,12 @@ await Promise.all([
   build({ ...shared, format: 'esm', outfile: 'dist/index.mjs' }),
   build({
     ...shared,
+    entryPoints: ['src/browser.ts'],
+    format: 'esm',
+    outfile: 'dist/browser.mjs',
+  }),
+  build({
+    ...shared,
     format: 'iife',
     globalName: 'ssim',
     minify: true,
@@ -24,7 +30,7 @@ await Promise.all([
 ])
 
 // ESM declarations require explicit relative extensions under NodeNext resolution.
-for (const name of ['index']) {
+for (const name of ['index', 'browser']) {
   const declarations = await readFile(`dist/${name}.d.ts`, 'utf8')
   await writeFile(
     `dist/${name}.d.mts`,

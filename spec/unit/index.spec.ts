@@ -182,7 +182,7 @@ describe('ssim', () => {
       for (const name of Object.keys(group.scores)) {
         const entry = decoded[name]
         assert(entry, `Missing decoded fixture ${name}`)
-        const actual = lib.ssim(entry.reference, entry.file)
+        const actual = lib.ssim(entry.reference, entry.file, { ssim: 'weber' })
         const expected = legacySsim(entry.reference, entry.file)
         assertMapsClose(actual.ssim_map, expected.ssim_map)
         assert.equal(actual.ssim_map.width, expected.ssim_map.width)

@@ -37,6 +37,23 @@ jobs:
       - run: npm run validate:corpus -- --output /tmp/ssim-corpus.json
       - run: npm run validate:reference -- --output /tmp/ssim-author-reference.json
 
+  demo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            benchmarks/competitors/package-lock.json
+      - run: npm ci
+      - run: npm ci --prefix benchmarks/competitors
+      - run: npm run demo:build
+      - run: npm run bundle:size
+      - run: npm run test:demo
+
   browsers:
     runs-on: ubuntu-latest
     steps:

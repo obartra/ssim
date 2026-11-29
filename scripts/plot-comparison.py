@@ -9,7 +9,7 @@ root = Path(__file__).resolve().parent.parent
 report = json.loads((root / 'docs/benchmarks/comparison-node24.json').read_text())
 rows = {row['adapter']: {v['fixture']: v for v in row['results']} for row in report['summary']}
 libraries = [('native-dense', 'BlazeDiff native (Rust)', '#8b7ac7'),
-             ('ssim-dense', 'SSIM.js candidate', '#126bba'),
+             ('ssim-dense', 'SSIM.js Weber', '#126bba'),
              ('blaze-dense', 'BlazeDiff SSIM (JS)', '#8595a5')]
 libraries = [row for row in libraries if row[0] in rows]
 fixtures = [('noise-256', '256 × 256\nDense changes'),

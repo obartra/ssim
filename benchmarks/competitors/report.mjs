@@ -65,10 +65,10 @@ const exceptions = cases
 const ratios = cases.map(
   (c) =>
     byId['ssim-legacy'][c.fixture].medianMs /
-    byId['ssim-default'][c.fixture].medianMs
+    byId['ssim-weber'][c.fixture].medianMs
 )
-const denseClaim = `The candidate had lower median latency than the tested BlazeDiff JS dense-box path on **${denseWins.length}/${cases.length} fixtures** ${deltas.length ? `(${Math.min(...deltas).toFixed(0)}–${Math.max(...deltas).toFixed(0)}% less time on those wins).` : `.`}`
-const legacyClaim = `With matching defaults and mean scores within 1e-12, the candidate was **${Math.min(...ratios).toFixed(1)}–${Math.max(...ratios).toFixed(1)}× faster than ssim.js 3.5.0** across these ${cases.length} fixtures.`
+const denseClaim = `SSIM.js had lower median latency than the tested BlazeDiff JS dense-box path on **${denseWins.length}/${cases.length} fixtures** ${deltas.length ? `(${Math.min(...deltas).toFixed(0)}–${Math.max(...deltas).toFixed(0)}% less time on those wins).` : `.`}`
+const legacyClaim = `With explicit Weber settings and mean scores within 1e-12, SSIM.js was **${Math.min(...ratios).toFixed(1)}–${Math.max(...ratios).toFixed(1)}× faster than ssim.js 3.5.0** across these ${cases.length} fixtures.`
 const nativeWins = byId['native-dense']
   ? cases.filter(
       (c) =>
@@ -79,9 +79,9 @@ const nativeWins = byId['native-dense']
 const nativeClaim =
   nativeWins === undefined
     ? 'The native binding was unavailable in this run.'
-    : `Native Rust was faster than the candidate on **${nativeWins}/${cases.length} dense comparisons**.`
+    : `Native Rust was faster than SSIM.js on **${nativeWins}/${cases.length} dense comparisons**.`
 const labels = [
-  ['ssim-dense', 'SSIM.js candidate · numeric map'],
+  ['ssim-dense', 'SSIM.js Weber · numeric map'],
   ['blaze-dense', 'BlazeDiff JS · score only'],
   ['native-dense', 'BlazeDiff native Rust · Float32 map'],
 ].filter(([id]) => byId[id])
@@ -123,6 +123,26 @@ function section(text, id, body) {
 }
 let readme = await read('../../README.md')
 readme = section(readme, 'COMPARISON', lines.join('\n'))
+const authorLines = [
+  'Default Gaussian SSIM, including normal preparation and numeric map output:',
+  '',
+  '| Implementation | 256×256 noise | 1024×768 local edit | 1920×1080 local edit |',
+  '| --- | ---: | ---: | ---: |',
+  ...[
+    ['ssim-default', 'SSIM.js default · numeric map'],
+    ['blaze-gaussian', 'BlazeDiff JS · score only'],
+    ['native-gaussian', 'BlazeDiff Rust · score only'],
+  ]
+    .filter(([id]) => byId[id])
+    .map(
+      ([id, label]) =>
+        `| ${label} | ${fixtures.map((f) => ms(byId[id][f].medianMs)).join(' | ')} |`
+    ),
+  '',
+  'Same decoded RGBA inputs; preprocessing, numerical precision and returned output differ.',
+  'Accuracy is validated independently against published scores, not inferred from speed.',
+]
+readme = section(readme, 'AUTHOR_PERFORMANCE', authorLines.join('\n'))
 await writeFile(new URL('../../README.md', import.meta.url), readme)
 let details = await read('../../docs/Comparison.md')
 const metadata = Object.fromEntries(report.adapters.map((a) => [a.id, a]))

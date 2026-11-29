@@ -313,3 +313,40 @@ start and verifies the documented score/map dimensions on Node 22, 24 and 26;
 all 144 legacy configurations and three author-profile configurations still pass
 across five entry points. Wiki Home links the candidate instructions, and the wiki
 plan describes the committed sources/checks. No runtime algorithm or dependency changed.
+
+## Version 4 product direction and local demo
+
+The user clarified the goal: reproduce the authors while improving JavaScript
+speed, with the current README focused on the new version. `legacy/v3` preserves
+the original release line, `codex/modernize-ssim` preserves earlier rewrite work,
+and `main` contains version 4. The default is the author-reference Gaussian
+profile; selecting Weber retains the old default pipeline. Symmetric pairing
+uses all Gaussian taps and Float64 moments. The initial branch-heavy pairing
+probe was slower and discarded; the specialized implementation passed centered
+mathematical checks and the full published-score gate. An exact-order direct-loop
+probe gave no reliable original-mode win, so the legacy original kernel is retained.
+
+A separate dependency-free browser entry restores convenient image loading while
+keeping decoding outside core timing. The static demo supports Einstein samples,
+custom uploads, profile maps, worker benchmarks, cancellation and downloadable raw
+results with source/input hashes. Comparator tools remain private development
+inputs and are excluded from the consumer library. Managed preview startup reached
+the server after its host/port-argument repair, but browser relay readiness failed;
+visual UI QA remains an explicit verification limit. All work stays local.
+
+Final v4 evidence: 1,167 published scores pass (maximum mean error 8.18e-14), with
+unchanged LIVE/IVC rank correlations. All 269 stratified legacy image pairs pass;
+118 full tests and 112 unit cases with 100% native core coverage pass on Node 24.
+Installed-package and independent Gaussian/legacy checks also pass on Node 22/26.
+All 12 engine checks and the built Einstein demo-worker integration pass. Full
+three-round comparison measures author Gaussian 2.19–5.06x faster than the pinned
+BlazeDiff JS Gaussian path on all seven fixtures; native Rust remains faster.
+README accuracy/timing sections, plots, all 20 local wiki pages, bundle sizes and
+review artifacts are refreshed from matching source fingerprints. The complete
+core is 11,529 minified bytes / 4,831 gzip bytes; the optional browser entry,
+including core, is 12,069 / 5,099 bytes. Runtime dependencies remain zero.
+
+Consumer packaging excludes documentation/research reports, demo files and private
+comparators. The verified v4 tarball is 93,038 bytes (399,240 bytes unpacked).
+Optional browser exports and the literal README quick start pass in installed
+consumers; archived v3/rewrite work remains on separate local branches.

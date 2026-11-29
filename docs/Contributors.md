@@ -1,6 +1,6 @@
 # Contributor agreement and repository setup
 
-The default `weber` mode came from Dan Weber (`omnisip`) in
+The previous default `weber` mode came from Dan Weber (`omnisip`) in
 [PR #263](https://github.com/obartra/ssim/pull/263). The historical
 [CLA Assistant confirmation](https://github.com/obartra/ssim/pull/263#issuecomment-676586653)
 states that all committers signed. This is public evidence of that check, not an

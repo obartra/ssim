@@ -1,4 +1,4 @@
-import { defaults } from './defaults'
+import { defaults, legacyDefaults } from './defaults'
 import type { Options } from './types'
 
 function validateOptions(options: Options) {
@@ -63,10 +63,10 @@ export function getOptions(userOptions?: Partial<Options>): Options {
     throw new TypeError('options must be an object')
   }
   const profile =
-    userOptions?.ssim === 'gaussian'
-      ? { rgb2grayVersion: 'matlab' as const, downsample: 'wang' as const }
-      : {}
-  const options = { ...defaults, ...profile, ...userOptions }
+    userOptions?.ssim && userOptions.ssim !== 'gaussian'
+      ? legacyDefaults
+      : defaults
+  const options = { ...profile, ...userOptions }
   validateOptions(options)
   return options
 }

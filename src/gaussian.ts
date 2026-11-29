@@ -1,4 +1,5 @@
 import type { ImageMatrix, Matrix, Options } from './types'
+import { symmetricKernel } from './gaussianSymmetric'
 
 /** Both Gaussian variants use the same five weighted local moments. Keep the
  * historical tap order and normalization, without MATLAB matrix intermediates. */
@@ -189,7 +190,8 @@ export function gaussianSsim(
   pixels1: ImageMatrix,
   pixels2: ImageMatrix,
   options: Options,
-  separable: boolean
+  separable: boolean,
+  paired = false
 ): Matrix {
   const kernel = weights(options.windowSize, separable)
   const L = 2 ** options.bitDepth - 1
@@ -199,6 +201,8 @@ export function gaussianSsim(
     c1 = 0
     c2 = 0
   }
+  if (separable && paired)
+    return symmetricKernel(pixels1, pixels2, kernel, c1, c2)
   return separable
     ? separableKernel(pixels1, pixels2, kernel, c1, c2)
     : directKernel(pixels1, pixels2, kernel, options.windowSize, c1, c2)

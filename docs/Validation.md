@@ -226,3 +226,25 @@ Chromium, Firefox and WebKit. Rectangular inputs preserve their dimensions and
 structured cloning leaves sender buffers usable. These are separate from the six
 library ESM/script checks. See [Wiki review](Wiki-review.md) for the full content
 audit, source ownership and explicit limits on external-link/platform verification.
+
+## Version 4 default, browser loading and demo
+
+The public default now selects the author-reference Gaussian configuration. Legacy
+checks select their profile explicitly; saved scientific values are unchanged.
+The independent Gaussian regressions also exercise symmetric paired filtering.
+The core numerical suite passes 118 tests, with 112 unit cases and 100% native
+line/branch/function coverage on the recorded Node 24 run. The browser loader is
+excluded from native core coverage and exercised in all three browser engines.
+
+Twelve engine checks cover library entry points, literal guide examples and the
+new URL/File/Blob/HTMLImageElement loader. Blob URL cleanup is checked on successful
+and failed decoding. The optional browser entry is checked from installed consumers.
+
+`npm run demo:build`, `npm run bundle:size` and `npm run test:demo` build the same
+core, browser helper and pinned comparators used in the static demo, then exercise
+the exact benchmark worker on Einstein fixtures. The worker checks seven rows,
+27 samples per row, result/map integration and bundle/input hashes. This Node
+worker integration check is separate from a hosted visual browser review.
+The managed preview relay could not open port 4173 here; the demo's visual layout
+and complete UI flow are not browser-QA verified. No alternative preview or
+publication was substituted. Prepared CI includes a dedicated demo job.

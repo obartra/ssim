@@ -1,9 +1,14 @@
 # Migrating from 3.5.0 to 4.x
 
-Version 4 raises the platform baseline so obsolete browser support no longer dictates
-the implementation or toolchain. The current branch uses `4.0.0-next.0` and is not
-published. The core call, global option defaults, four legacy mode names and result fields
-remain. The new `gaussian` author-reference profile is additive.
+Version 4 makes the author-reference Gaussian profile the default and raises the
+platform baseline. The core call, four legacy mode names and result fields remain.
+Default scores can change: calibrate application thresholds for the author profile,
+or use `{ ssim: 'weber' }` to retain the previous default pipeline. The previous
+release line is preserved locally on `legacy/v3`; the earlier rewrite history is
+retained on `codex/modernize-ssim`.
+
+Browser image-loading helpers are available through `ssim.js/browser`, separately
+from the dependency-free core. Both entries have zero runtime dependencies.
 
 ## Supported platforms
 

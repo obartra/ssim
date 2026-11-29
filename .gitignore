@@ -9,6 +9,7 @@ octave-workspace
 
 playwright-report/
 test-results/
+demo/dist/
 
 /generate/bezkrovny/out.dat
 

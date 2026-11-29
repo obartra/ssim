@@ -7,8 +7,10 @@ import { readpixels } from '../helpers/readpixels.ts'
 import authors from '../samples/reference/author-scores.json' with { type: 'json' }
 import { resolve } from 'node:path'
 
-it('selects the author Gaussian profile without changing existing defaults or explicit overrides', () => {
-  assert.equal(getOptions().ssim, 'weber')
+it('defaults to the author Gaussian profile while preserving explicit legacy profiles and overrides', () => {
+  assert.equal(getOptions().ssim, 'gaussian')
+  assert.equal(getOptions().downsample, 'wang')
+  assert.equal(getOptions().rgb2grayVersion, 'matlab')
   assert.equal(getOptions({ ssim: 'fast' }).rgb2grayVersion, 'integer')
   assert.equal(getOptions({ ssim: 'gaussian' }).downsample, 'wang')
   assert.equal(getOptions({ ssim: 'gaussian' }).rgb2grayVersion, 'matlab')

@@ -3,7 +3,7 @@ import { assertMapsClose } from '../helpers/statistics.ts'
 import { it } from 'node:test'
 import assert from 'node:assert/strict'
 import { ssim } from '../../dist/index.js'
-import { defaults } from '../../dist/defaults.js'
+import { legacyDefaults as defaults } from '../../dist/defaults.js'
 import { weberSsim } from '../../dist/weberSsim.js'
 import { weberSsim as legacyWeberSsim } from 'ssim-legacy/dist/weberSsim.js'
 
@@ -18,7 +18,7 @@ function constant(width: number, height: number, value: number) {
     const c1 = (0.01 * 255) ** 2
     // With zero variance/covariance, SSIM reduces to its luminance term.
     const expected = (2 * 255 * 128 + c1) / (255 ** 2 + 128 ** 2 + c1)
-    const result = ssim(a, b, { windowSize, downsample: false })
+    const result = ssim(a, b, { ssim: 'weber', windowSize, downsample: false })
     assert.strictEqual(result.ssim_map.width, 2)
     assert.strictEqual(result.ssim_map.height, 1)
     assert.strictEqual(result.ssim_map.data.length, 2)
@@ -26,7 +26,10 @@ function constant(width: number, height: number, value: number) {
       assert(Math.abs(value - expected) < 0.5 * 10 ** -12)
     )
     assert(Math.abs(result.mssim - expected) < 0.5 * 10 ** -12)
-    assert.strictEqual(ssim(a, a, { windowSize, downsample: false }).mssim, 1)
+    assert.strictEqual(
+      ssim(a, a, { ssim: 'weber', windowSize, downsample: false }).mssim,
+      1
+    )
   })
 )
 it('matches population variance and covariance for a large balanced checkerboard', () => {

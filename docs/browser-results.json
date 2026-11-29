@@ -15,7 +15,8 @@
       "sha256": "59e3b43f8b3aaa292238fbdcfb36a93127debd53e212510dcdc2cc8812b4b57e",
       "runner": "Playwright",
       "cases": ["esm", "script"],
-      "status": "passed"
+      "status": "passed",
+      "bundleSha256": "4225b67448fac0ac1b4861f95fce59f1706c220ae9973632ee28905073f1ccab"
     },
     {
       "browser": "Chrome for Testing",
@@ -25,7 +26,8 @@
       "sha256": "9223832977a13db3646201b1341c1f9cf08afa3ceae92540116d7b0c062364fb",
       "runner": "Playwright",
       "cases": ["esm", "script"],
-      "status": "passed"
+      "status": "passed",
+      "bundleSha256": "4225b67448fac0ac1b4861f95fce59f1706c220ae9973632ee28905073f1ccab"
     },
     {
       "version": "158.0.4370.45",
@@ -36,7 +38,8 @@
       "runner": "Playwright",
       "cases": ["esm", "script"],
       "status": "passed",
-      "browser": "MicrosoftEdge"
+      "browser": "MicrosoftEdge",
+      "bundleSha256": "4225b67448fac0ac1b4861f95fce59f1706c220ae9973632ee28905073f1ccab"
     },
     {
       "version": "157.0.4341.60",
@@ -47,7 +50,8 @@
       "runner": "Playwright",
       "cases": ["esm", "script"],
       "status": "passed",
-      "browser": "MicrosoftEdge"
+      "browser": "MicrosoftEdge",
+      "bundleSha256": "4225b67448fac0ac1b4861f95fce59f1706c220ae9973632ee28905073f1ccab"
     },
     {
       "browser": "firefox",
@@ -60,7 +64,8 @@
       "casesPerBuild": 37,
       "builds": ["esm", "script"],
       "largeWindowFormulaChecks": 3,
-      "status": "passed"
+      "status": "passed",
+      "bundleSha256": "4225b67448fac0ac1b4861f95fce59f1706c220ae9973632ee28905073f1ccab"
     },
     {
       "browser": "firefox",
@@ -73,7 +78,8 @@
       "casesPerBuild": 37,
       "builds": ["esm", "script"],
       "largeWindowFormulaChecks": 3,
-      "status": "passed"
+      "status": "passed",
+      "bundleSha256": "4225b67448fac0ac1b4861f95fce59f1706c220ae9973632ee28905073f1ccab"
     }
   ],
   "webdriverHarnessValidation": {
@@ -84,17 +90,20 @@
     "casesPerBuild": 37,
     "builds": ["esm", "script"],
     "largeWindowFormulaChecks": 3,
-    "status": "passed"
+    "status": "passed",
+    "bundleSha256": "4225b67448fac0ac1b4861f95fce59f1706c220ae9973632ee28905073f1ccab"
   },
   "actualSafari": "pending macOS CI; not available on this Linux host",
-  "candidateBundleSha256": "4225b67448fac0ac1b4861f95fce59f1706c220ae9973632ee28905073f1ccab",
+  "candidateBundleSha256": "ed1d0fa354613564e2f71bb00cc13e1cb3dfc0517e3c6cda2bd59ae216bfcd4e",
   "standardEngines": {
     "engines": ["Chromium", "Firefox", "WebKit"],
     "formats": ["esm", "script"],
     "status": "passed",
-    "checks": 9,
+    "checks": 12,
     "libraryChecks": 6,
-    "documentationChecks": 3
+    "documentationChecks": 3,
+    "imageLoaderChecks": 3,
+    "bundleSha256": "ed1d0fa354613564e2f71bb00cc13e1cb3dfc0517e3c6cda2bd59ae216bfcd4e"
   },
   "authorProfile": "gaussian checked in ESM/script through Chromium/Firefox/WebKit and vendor builds; WebDriver suite adds 2 author-profile configurations",
   "documentationExamples": {
@@ -108,5 +117,24 @@
     },
     "fixture": "opaque constant PNG/RGBA, 16x24, same closed-form luminance result; sender buffers retained",
     "nodeExample": "Node/Sharp literal CLI also passes 16x24 preservation and closed-form luminance checks"
-  }
+  },
+  "imageLoading": {
+    "entry": "ssim.js/browser",
+    "engines": ["Chromium", "Firefox", "WebKit"],
+    "status": "passed",
+    "cases": [
+      "URL",
+      "Blob/File bytes",
+      "HTMLImageElement",
+      "natural dimensions",
+      "decode failure cleanup",
+      "comparison-only timing boundary"
+    ]
+  },
+  "demoVerification": {
+    "worker": "passed on Einstein fixtures, seven rows and 27 samples per row",
+    "visualUi": "unverified: supported managed preview relay failed readiness on port 4173",
+    "published": false
+  },
+  "scopeNote": "Standard engine, documentation and loading checks use the current bundle. Vendor/WebDriver records retain their earlier bundle fingerprints and are historical evidence."
 }

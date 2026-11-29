@@ -1,13 +1,21 @@
 # Release status — 2026-11-29
 
-The prepared candidate is **ssim.js@4.0.0-next.0**. It is unpublished. Source, wiki,
+Version 4 is **ssim.js@4.0.0**. Source, wiki,
 package and review artifacts are local; no push, unarchive, remote wiki update,
 CLA activation or publication has been performed. The last checked registry
 `latest` is 3.5.0. This page records the review date, not a live service-status feed.
 
+## Current version-4 behavior
+
+The default is now the author-reference Gaussian profile. Explicit Weber retains
+previous default behavior; legacy kernels remain unchanged. The optional browser
+entry loads URLs/File/Blob/images with zero runtime dependencies. The local static
+demo includes Einstein/custom images, maps, isolated worker benchmarks, raw exports
+and pinned browser comparators. Core ESM is 4.72 KiB gzip (11.26 KiB minified); the consumer tarball is about 91 KiB with development documentation and comparators excluded.
+
 ## Current local evidence
 
-- 118 full native tests; 112 unit cases on Node 22/24/26 with 100% native
+- 118 full native tests; 112 unit cases on Node 24 for the current build, with 100% native
   line/branch/function coverage.
 - 144 legacy compatibility configurations plus three author-profile configurations
   across five packed entry points, including declaration consumers.
@@ -15,8 +23,9 @@ CLA activation or publication has been performed. The last checked registry
   the author Gaussian profile also reproduces both published subjective correlations.
 - Current-bundle legacy compatibility passes 269 stratified pairs. The retained
   earlier full-index run covers 1,201 pairs and 573,596,420 map values.
+- Twelve Chromium/Firefox/WebKit core, guide and image-loader checks pass.
 - Chromium/Firefox/WebKit library checks and current/previous vendor Chrome,
-  Edge and Firefox builds pass; native WebDriver has 37 cases per build.
+  Edge and Firefox builds have earlier-bundle evidence; native WebDriver has 37 cases per build for that earlier bundle. Current-versus-historical fingerprints are recorded explicitly.
 - Workflow syntax, release guards, raw-evidence checks and local package inspection pass.
 
 [Reference fidelity](Reference-fidelity.md), [Validation](Validation.md) and

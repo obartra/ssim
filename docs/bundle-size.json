@@ -1,0 +1,20 @@
+{
+  "version": "4.0.0",
+  "runtimeDependencies": 0,
+  "bundleSha256": "ed1d0fa354613564e2f71bb00cc13e1cb3dfc0517e3c6cda2bd59ae216bfcd4e",
+  "method": "esbuild ES2022 minified ESM; gzip and Brotli Node defaults; source maps excluded",
+  "sizes": [
+    {
+      "name": "Core ESM",
+      "minifiedBytes": 11529,
+      "gzipBytes": 4831,
+      "brotliBytes": 4224
+    },
+    {
+      "name": "Browser convenience ESM (includes core)",
+      "minifiedBytes": 12069,
+      "gzipBytes": 5099,
+      "brotliBytes": 4459
+    }
+  ]
+}

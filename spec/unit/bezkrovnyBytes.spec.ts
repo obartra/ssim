@@ -3,7 +3,7 @@ import { it } from 'node:test'
 import assert from 'node:assert/strict'
 import { bezkrovnySsim } from '../../dist/bezkrovnySsim.js'
 import { bezkrovnySsim as legacyKernel } from 'ssim-legacy/dist/bezkrovnySsim.js'
-import { defaults } from '../../dist/defaults.js'
+import { legacyDefaults as defaults } from '../../dist/defaults.js'
 
 import type { ImageMatrix, Options } from '../../dist/types.js'
 function legacy(a: ImageMatrix, b: ImageMatrix, options: Options) {

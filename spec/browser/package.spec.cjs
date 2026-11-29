@@ -72,7 +72,11 @@ for (const format of ['esm', 'script']) {
         data: new Uint8Array(182 * 182 * 4).fill(255),
       }
       const b = { ...a, data: new Uint8Array(182 * 182 * 4).fill(128) }
-      return api.ssim(a, b, { windowSize: 182, downsample: false }).mssim
+      return api.ssim(a, b, {
+        ssim: 'weber',
+        windowSize: 182,
+        downsample: false,
+      }).mssim
     }, format)
     const c1 = (0.01 * 255) ** 2
     expect(largeWindowScore).toBeCloseTo(

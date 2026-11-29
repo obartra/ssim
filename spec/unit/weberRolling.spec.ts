@@ -1,7 +1,7 @@
 import { it } from 'node:test'
 import assert from 'node:assert/strict'
 import { weberSsim } from '../../dist/weberSsim.js'
-import { defaults } from '../../dist/defaults.js'
+import { legacyDefaults as defaults } from '../../dist/defaults.js'
 
 it('matches direct window moments across rolling rows, columns, rounding, and wide windows', () => {
   for (const [width, height, windows] of [

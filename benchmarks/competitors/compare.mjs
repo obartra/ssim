@@ -156,9 +156,14 @@ if (values.worker) {
     }
   for (let i = 0; i < byId['ssim-default'].length; i++) {
     assert(
-      Math.abs(byId['ssim-default'][i].value - byId['ssim-legacy'][i].value) <
+      Math.abs(byId['ssim-weber'][i].value - byId['ssim-legacy'][i].value) <
         1e-12,
-      'Default score drift from 3.5.0'
+      'Explicit Weber score drift from 3.5.0'
+    )
+    assert(
+      Math.abs(byId['ssim-default'][i].value - byId['ssim-author'][i].value) <
+        1e-12,
+      'Default differs from author profile'
     )
     assert.equal(
       byId.pixelmatch[i].value,

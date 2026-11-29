@@ -11,12 +11,12 @@ not a universal fastest-library guarantee.
 | Need                                                | Profile / setting    | Consequence                                                        |
 | --------------------------------------------------- | -------------------- | ------------------------------------------------------------------ |
 | Match the authors' published Gaussian configuration | `ssim: 'gaussian'`   | Correct MATLAB luminance/scale alignment; numeric valid-window map |
-| Preserve existing default scores                    | Default `weber`      | Uniform windows and legacy fixed-point moment quantization         |
+| Preserve existing default scores                    | `{ ssim: 'weber' }`  | Uniform windows and legacy fixed-point moment quantization         |
 | Retain every input sample                           | `downsample: false`  | More windows/work; scores can change from automatic scaling        |
 | Use a small, coarse map                             | `ssim: 'bezkrovny'`  | Non-overlapping blocks including partial edges                     |
 | Reproduce the old Gaussian pipeline                 | `fast` or `original` | Legacy preprocessing; these are not the canonical author profile   |
 
-The author Gaussian profile is available only in the unpublished 4.x candidate.
+The author Gaussian profile is the default in version 4. Explicit Weber retains the previous default pipeline.
 See [Reference fidelity](Reference-fidelity.md) for its published-score checks and
 generated Gaussian-throughput table. [Algorithms](Algorithms.md) explains which
 scores should agree and which should not. A faster sparse/count-only result is
