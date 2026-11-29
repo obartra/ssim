@@ -100,3 +100,12 @@ The [25-configuration study](Precision-performance.md) measures exact and approx
 preparation, specialized filters, reusable buffers, typed maps, score-only output,
 reference caching and scalar/SIMD WASM, including actual combinations. It separates
 setup from warm timings and records complete-map/published-score error bounds.
+
+The newer [changing-image Rust comparison](Rust-changing-images.md) measures the
+current score-only default and exact research variants ourselves, using the pinned
+native package. Both images change in the primary workload; fixed-reference reuse,
+repeated pairs and identical pixels in rotating buffers are separate controls.
+Exact uncached SIMD still takes 2.07–3.55× Rust's latency on these seven fixtures.
+Its scores match our current JavaScript bit for bit on every pool pair. Reference
+contexts rebuild inside timing when the reference changes, so their reuse benefit
+is not applied to arbitrary new comparisons. No research variant is shipped.

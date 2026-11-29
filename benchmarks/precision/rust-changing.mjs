@@ -20,7 +20,12 @@ const ids = [
   'wasm-cached-score64',
   'rust-gaussian',
 ]
-const modes = ['changing-pairs', 'fixed-reference', 'same-pair-control']
+const modes = [
+  'changing-pairs',
+  'fixed-reference',
+  'same-pair-control',
+  'rotating-buffer-control',
+]
 const median = (values) => {
   const a = [...values].sort((a, b) => a - b)
   return (a[(a.length - 1) >> 1] + a[a.length >> 1]) / 2
@@ -85,11 +90,32 @@ function variant(image, seed) {
       data[i + c] = Math.max(0, Math.min(255, data[i + c] + shifts[c]))
   return { ...image, data }
 }
+function localVariant(image, seed) {
+  const data = new Uint8Array(image.data),
+    size = Math.max(2, Math.floor(Math.min(image.width, image.height) / 40)),
+    left = (seed * 97) % (image.width - size),
+    top = (seed * 53) % (image.height - size)
+  for (let y = top; y < top + size; y++)
+    for (let x = left; x < left + size; x++)
+      for (let c = 0; c < 3; c++) {
+        const p = (y * image.width + x) * 4 + c
+        data[p] = (data[p] + 17 + seed * 3 + c * 7) % 256
+      }
+  return { ...image, data }
+}
 function pairs(fixture, mode) {
   if (mode === 'same-pair-control') return [{ a: fixture.a, b: fixture.b }]
+  if (mode === 'rotating-buffer-control')
+    return Array.from({ length: 8 }, () => ({
+      a: { ...fixture.a, data: new Uint8Array(fixture.a.data) },
+      b: { ...fixture.b, data: new Uint8Array(fixture.b.data) },
+    }))
   return Array.from({ length: 8 }, (_, i) => ({
-    a: mode === 'fixed-reference' ? fixture.a : variant(fixture.a, 2 * i + 1),
-    b: variant(fixture.b, 2 * i + 2),
+    a: mode === 'fixed-reference' ? fixture.a : variant(fixture.a, i + 1),
+    b:
+      mode === 'fixed-reference'
+        ? localVariant(fixture.b, i + 1)
+        : variant(fixture.b, i + 1),
   }))
 }
 async function implementation(id) {
@@ -154,14 +180,17 @@ if (values.worker) {
       assert.equal(new Set(referenceHashes).size, 1)
     assert.equal(
       new Set(poolHashes).size,
-      pool.length,
-      'Pair contents must differ'
+      mode === 'rotating-buffer-control' ? 1 : pool.length,
+      'Pair diversity/control mismatch'
     )
     const start = performance.now(),
       context = await impl.make(pool[0].a),
       setupMs = performance.now() - start
     const evaluate = (pair) => {
-      if (context.cached && mode === 'changing-pairs')
+      if (
+        context.cached &&
+        ['changing-pairs', 'rotating-buffer-control'].includes(mode)
+      )
         context.reset(pair.a, pair.b)
       const value = context.run(pair.a, pair.b)
       assert(Number.isFinite(value))
@@ -218,7 +247,7 @@ if (values.worker) {
         ...scores.map((s, i) => Math.abs(s - expected[i]))
       ),
       setupMs,
-      firstCallMs,
+      firstMeasuredCallMs: firstCallMs,
       batch,
       samplesMs: samples,
       medianMs: median(samples),
@@ -323,7 +352,7 @@ if (values.worker) {
           timing:
             'Complete warm decoded-RGBA score calls, validation/preparation/input copies included. Module load, decoding, pool generation, initialization and one-time fixed-reference setup excluded. No comparison-result memoization.',
           locality:
-            'Changing-pair mode rotates eight independent predecoded pairs, not an infinite stream. 1080p working set is approximately 126 MiB. Same-pair repetition is control only.',
+            'Changing-pair mode applies the same per-pair color variation to both inputs, retaining local-edit/compression differences; eight independently allocated predecoded pairs, not an infinite stream. Fixed-reference mode varies only localized edits in the comparison. Rotating-buffer control copies identical pixels into eight independent buffer pairs. 1080p changing-pair working set is approximately 126 MiB. Same-pair repetition is control only.',
           threading:
             'Public library defaults; wall time, not normalized CPU cost.',
         },

@@ -8,6 +8,13 @@ It reports native alternatives and faster pixel-count paths alongside SSIM.js.
 scalar/SIMD Canvas APIs, both grayscale conversions, and paired per-mode timings.
 SSIM.js is not the fastest implementation across all workloads.
 
+For current score-only JavaScript versus exact SIMD research and native Rust,
+see the separate [changing-image comparison](Rust-changing-images.md). It measures
+both images changing, a stable reference, repeated pairs and rotating buffers with
+identical pixels. All timings are our own runs of the pinned implementations;
+the changing-pair workload is primary. It avoids treating a reference-reuse result
+as representative of every comparison.
+
 ## What was measured
 
 Warm decoded-RGBA API calls on identical input buffers. Image decoding, process startup,

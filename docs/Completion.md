@@ -395,3 +395,36 @@ with zero runtime dependencies. The WASM/cache prototypes remain research only.
 The final score-default consumer tarball is 95,685 bytes (418,199 unpacked);
 research, documentation and comparator payloads remain excluded. The frozen
 precision study is preserved at 83fd733 on `research/precision-study`.
+
+## Independently measured Rust / changing-image follow-up
+
+- [x] Measure the current score default, exact JS contexts, exact SIMD and native Rust ourselves.
+- [x] Rotate distinct image pairs and count reference-context rebuilds inside every changing-reference call.
+- [x] Separate stable-reference, same-pair and identical-pixel/different-buffer controls.
+- [x] Verify every non-Rust pool score bit for bit, input immutability and before/after source/binding hashes.
+- [x] Independently recompute all sample medians and errors; publish raw data and a reproducible report.
+
+The final run uses four modes, five implementations, seven fixtures and three
+isolated process rounds (60 runs; 36 timing samples per fixture/mode/implementation).
+The primary workload rotates eight predecoded pairs whose contents change while
+preserving the base pair's local-edit relation. Exact uncached SIMD takes
+2.07–3.55× native Rust's latency; exact cached SIMD with a genuinely fixed reference
+takes 1.39–1.93×. Neither wins a fixture against Rust in these two modes. Same-pair
+and rotating-buffer controls expose substantial workload sensitivity, so the
+report does not infer arbitrary-pair performance from repeated-pair results.
+
+The current public API caches neither scores nor reference statistics. Research
+reference contexts own prepared samples and two Gaussian fields; changing the
+reference invalidates those fields and their rebuild is timed. All non-Rust
+pool scores are bit-identical to the current author-reference JavaScript.
+The pinned native Gaussian pipeline's separately measured published-score error
+remains distinct from its speed result. The 11×11 research specialization preserves
+the authors' default weights; production JavaScript supports custom window sizes.
+See [the report](Rust-changing-images.md) and its raw/source links. No runtime,
+consumer dependency or remote state changed in this follow-up.
+
+Verification: report generation checks all 5,040 sample values and recomputes every
+median/error aggregate; all 11 research ownership/recomputation tests pass. Lint,
+20 wiki source/link checks, three wiki workflow tests, exact local wiki sync and
+repository Markdown file-target checks pass. Full runtime/consumer suites retain
+the preceding checkpoint evidence because runtime and packaged inputs are unchanged.
