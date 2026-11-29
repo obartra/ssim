@@ -1,0 +1,45 @@
+# Dependency and obsolete-code review
+
+Registry and security metadata were checked on 2026-11-29. The package has **zero
+production dependencies** and eleven direct development dependencies. Both the root
+and isolated competitor lockfiles reported **zero known vulnerabilities**. These results apply to the recorded lockfile hashes.
+[Recorded audit/version metadata](benchmarks/dependency-audit.json).
+
+All direct tools are current within their supported ranges. Two newer majors are
+intentionally excluded:
+
+- TypeScript 7.0.2 is available; the installed typescript-eslint 8.74.0 declares
+  support for TypeScript `<6.1`. Keep 6.0.3 until that integration supports the
+  newer compiler. Do not remove the type/lint checks merely to install a higher number.
+- Node 26 type definitions are available; `@types/node` 22.20.7 keeps declarations
+  checked against the actual minimum Node 22 runtime. Runtime tests also exercise 24/26.
+
+Canvas is used only to decode the checked-in JPEG/GIF/BMP scientific fixtures.
+Keeping the decoder preserves pixel provenance; removing it would require validating
+another decoder against those images. `ssim-legacy` is deliberately frozen at
+3.5.0 as an independent compatibility oracle. Neither is a runtime requirement.
+
+The six comparison packages and their lockfile are isolated under
+`benchmarks/competitors`. All six pinned versions matched current registry releases
+at audit time, including the old but still latest `image-ssim@0.2.0`. Benchmark
+packages are explicitly excluded from the published tarball. No Rust, Go, or WASM
+compiler is needed to build or use SSIM.js.
+
+## Retired during this optimization pass
+
+- The unused MATLAB emulation layer: convolution/padding/cropping, ones/zeros,
+  transpose, filter construction, RGB conversion wrappers, and matrix arithmetic.
+- The superseded standalone downsampling and prefix/window helper implementations.
+- Tests that only asserted the behavior of those removed internal utilities.
+  Direct equation tests, scientific fixtures, full-map compatibility, and browser
+  consumers now exercise the actual library instead.
+- The test image loader's unused URL fetching, silent resizing, and Buffer-loading
+  branches, plus an unused matrix conversion helper. Tests decode local files at
+  original dimensions.
+- Stale Node 6 performance advice in source comments. Browser optimizations are
+  checked with complete calls in Chromium, Firefox, and WebKit instead.
+
+Earlier modernization already removed Jest/ts-jest, Babel, Webpack/ts-loader,
+legacy polyfills, old release tooling, and unused runtime libraries. No new
+production or development package was added for this optimization pass. The
+additional corpus/browser checks use existing Node, Canvas, and Playwright tools.

@@ -98,3 +98,58 @@ BlazeDiff JS dense-box path on all seven fixtures. Native Rust is faster on all
 seven dense comparisons. Pixel counts and sparse-window scores remain different
 workloads; there is no unqualified fastest-image-comparison claim. Raw samples,
 exact package versions, source/input hashes, and hardware accompany the README.
+
+## Direct-moment optimization and documentation follow-up — 2026-11-29
+
+- [x] Profile RGBA preparation and rolling SSIM; compare Rust/JS implementation costs.
+- [x] Fuse retained grayscale/downsampling, use compact planes, test packed conversion over all RGB colors, and preserve unaligned-view fallback.
+- [x] Replace Gaussian MATLAB matrix chains with five direct weighted moments and a bounded row ring.
+- [x] Improve Weber pooling/pixel access, preserving moment quantization; document 1e-12 numerical compatibility instead of bitwise equality.
+- [x] Remove unused MATLAB/downsample/prefix helpers and helper-only tests; retain independent/scientific/full-map coverage.
+- [x] Fetch upstream wiki without overwriting local work; prepare reader paths and credential/access inventory without accessing secret values.
+- [x] Audit root and isolated comparison dependencies; zero known advisories, deliberate TypeScript/Node-types pins recorded.
+- [x] Finish isolated competitor and actual-engine before/after measurements; refresh generated claims/chart.
+- [x] Run final corpus, full suite, coverage, package, runtime, and browser gates; refresh source/wiki artifacts.
+
+2026-11-29 13:26 UTC checkpoint: the direct kernels and compact preparation are
+implemented. A first 269-pair corpus run checks both grayscale modes and all four
+algorithms (2,152 comparisons, over 105 million map values). Gaussian/block results
+match 3.5.0 exactly; Weber maximum map/mean errors are 2.22e-16/1.79e-14. Independent
+formula and fractional-window regressions pass. Previous unit coverage checkpoint
+passes 97 tests with 100% lines/branches/functions; final rebuilt-candidate gates
+remain. Full isolated comparisons are running. No new local blocker; remote access
+and precise environment-policy approval blockers remain as previously documented.
+
+2026-11-29 13:37 UTC checkpoint: full suite 103/103, unit cases 97/97 on
+Node 22.14/24.22.3/26.13.1, and native coverage 100% lines/branches/functions.
+All 144 packed configurations across five entry points pass, as do standard
+Chromium/Firefox/WebKit and current/previous Chrome, Edge, Firefox builds plus
+Edge's native WebDriver check. Before/after browser throughput improves every
+measured case; all four algorithm timings improve. The expanded isolated report
+now includes both Gaussian modes and fingerprints the entire timing harness;
+stale-harness rejection is exercised. Full-corpus validation targets 1,201 image
+pairs (all LIVE records as well as IVC/Lena/aspect ratio) and is paused only during
+timed comparisons. Next: finish those runs and refresh documentation/artifacts.
+
+2026-11-29 13:49 UTC checkpoint: the expanded benchmark completes all fifteen
+profiles in three isolated rounds. The latest candidate wins all seven tested JS
+dense comparisons (39–60% less latency) and three of seven native dense cases;
+1080p is 39.09 ms versus native 55.44 ms. Changes in close native rankings between
+runs remain visible rather than selecting the most favorable run. New independent
+one-pixel/all-four and aligned-uniform-window equivalence tests pass. Final totals
+are 105 full tests, 99 unit cases, 100% native coverage, Node 22/24/26, packed
+consumers, all standard/vendor engines, and actionlint. The full corpus has passed
+1,120 pairs; only completion of that report and final artifacts remain. Periodic
+automation from the original goal remains disabled; this active turn performs the
+progress reviews and implementation. No remote changes have occurred.
+
+2026-11-29 13:50 UTC final checkpoint: full corpus completes 1,201 pairs, 9,608
+comparisons, and 573,596,420 compatibility map values. All modes preserve their
+reference outputs (Gaussian/block exact; Weber maximum map/mean error
+2.22e-16/1.84e-14). Gaussian sibling maps/means agree to 4.45e-12/2.03e-13;
+uniform/coarse weighting differences are quantified, not hidden. All available
+local checks pass, and documentation/wiki/navigation/access inventory plus local
+review artifacts are refreshed. No unfinished local implementation item or blocker
+remains. Actual Safari/hosted platform CI, upstream administration, CLA activation,
+and publishing remain the documented external access/approval steps. Original
+periodic automation remains disabled.

@@ -35,3 +35,10 @@ The later README/benchmark follow-up adds runnable usage examples, isolated pinn
 comparisons, a generated chart, and exact Bezkrovny allocation improvements. Its
 validation is 175 full tests, 169 unit cases with 100% native coverage, Node 22/24/26,
 packed consumers, and browser engines. Remote blockers above remain unchanged.
+
+The direct-moment/compact-plane follow-up passes 105 full tests and 99 unit cases
+with 100% native coverage on the rebuilt candidate; Node 22/24/26, packed
+consumers, and all available standard/vendor browser checks pass again. Unused
+internal matrix helpers/tests are removed, and the full corpus/report work is
+tracked in Completion.md. Access requirements and observed secret-name listing
+403s are in [Setup access](Setup-access.md). Remote blockers remain unchanged.

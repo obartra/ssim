@@ -39,11 +39,6 @@ export type MSSIMMatrix = Matrix & {
   mssim: number
 }
 
-export type Shape = 'full' | 'same' | 'valid'
-
-export type Images = [ImageData, ImageData, Options]
-export type Matrices = [Matrix, Matrix, Options]
-
 export type SsimResult = {
   mssim: number
   ssim_map: Matrix

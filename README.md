@@ -10,7 +10,7 @@ Use it for visual regression testing, compression checks, and comparing image-pr
 - **Zero runtime dependencies**, native binaries, or WASM initialization.
 - **Four algorithms** for dense maps, coarse windows, and reference comparisons.
 
-[Quick start](#quick-start) · [Compare files](#compare-two-image-files) · [Browsers](#use-in-a-browser) · [Performance](#performance) · [Choose a library](#which-library-fits-your-task) · [API](#api)
+[Quick start](#quick-start) · [Compare files](#compare-two-image-files) · [Browsers](#use-in-a-browser) · [Performance](#performance) · [Choose a library](#which-library-fits-your-task) · [API](#api) · [Algorithm equivalence](docs/Algorithms.md)
 
 > This README describes the **unreleased 4.x candidate** (Node 22.14+ and evergreen browsers).
 > `npm install ssim.js` currently installs stable **3.5.0**. The examples below use the shared API;
@@ -124,17 +124,17 @@ Full-resolution, dense 11×11 box windows (stride 1, mean pooling):
 
 | Implementation                      | 256×256 dense changes | 1024×768 local edit | 1920×1080 local edit |
 | ----------------------------------- | --------------------: | ------------------: | -------------------: |
-| SSIM.js candidate · numeric map     |               2.19 ms |            26.27 ms |             75.67 ms |
-| BlazeDiff JS · score only           |               2.67 ms |            35.55 ms |             98.43 ms |
-| BlazeDiff native Rust · Float32 map |               0.91 ms |            13.66 ms |             58.14 ms |
+| SSIM.js candidate · numeric map     |               1.33 ms |            15.97 ms |             39.09 ms |
+| BlazeDiff JS · score only           |               2.53 ms |            36.01 ms |             98.45 ms |
+| BlazeDiff native Rust · Float32 map |               0.95 ms |            13.36 ms |             55.44 ms |
 
 ![Dense SSIM timings for SSIM.js, BlazeDiff JS and native Rust](docs/assets/comparison.svg)
 
-The candidate had lower median latency than the tested BlazeDiff JS dense-box path on **7/7 fixtures** (18–52% less time on those wins).
-Native Rust was faster than the candidate on **7/7 dense comparisons**.
+The candidate had lower median latency than the tested BlazeDiff JS dense-box path on **7/7 fixtures** (39–60% less time on those wins).
+Native Rust was faster than the candidate on **4/7 dense comparisons**.
 These paths differ in numerical details and returned output; this measures throughput, not equal scores or perceptual quality.
 
-With matching defaults and exact mean scores, the candidate was **5.4–8.4× faster than ssim.js 3.5.0** across these 7 fixtures.
+With matching defaults and mean scores within 1e-12, the candidate was **6.1–15.1× faster than ssim.js 3.5.0** across these 7 fixtures.
 Decoded RGBA on one shared linux/x64 host with Node v24.22.3; imports and decoding are excluded.
 
 <!-- COMPARISON:END -->
@@ -156,7 +156,7 @@ See [Performance and numerical precision](docs/Performance.md).
 | Gaussian SSIM, MS-SSIM, or Hitchhiker's pooling                        | [BlazeDiff SSIM](https://github.com/teimurjan/blazediff/tree/main/packages/ssim)                                                     | Additional structural metrics and sampling/pooling choices.                                 |
 | Sparse-window SSIM scores or a cached reference for many comparisons   | [@4bitlabs/ssim](https://github.com/32bitkid/4bitlabs.ssim)                                                                          | Block-based scores and `compareWith` reference reuse.                                       |
 | Changed-pixel counts, anti-alias filtering, or a rendered diff         | [pixelmatch](https://github.com/mapbox/pixelmatch), [BlazeDiff core](https://github.com/teimurjan/blazediff/tree/main/packages/core) | Per-pixel color comparison; a different result from SSIM.                                   |
-| Maximum Node-only throughput with platform binaries                    | [BlazeDiff native](https://github.com/teimurjan/blazediff)                                                                           | Native Rust metrics and optional numeric maps; faster paths in our measurements.            |
+| Native metrics and acceleration in Node                                | [BlazeDiff native](https://github.com/teimurjan/blazediff)                                                                           | Rust metrics and optional Float32 maps; wins some measured workloads.                       |
 
 Scores from different SSIM variants are not interchangeable. Window stride,
 grayscale conversion, downsampling, variance, and pooling can all change the result.

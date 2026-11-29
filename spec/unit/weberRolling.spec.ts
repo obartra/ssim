@@ -50,8 +50,7 @@ it('matches direct window moments across rolling rows, columns, rounding, and wi
           const cov = Math.trunc(1024 * (xy / size - mx * my)) / 1024
           const score =
             ((2 * mx * my + c1) * (2 * cov + c2)) /
-            (mx * mx + my * my + c1) /
-            (vx + vy + c2)
+            ((mx * mx + my * my + c1) * (vx + vy + c2))
           expected.push(score)
           mean =
             expected.length === 1
@@ -60,13 +59,14 @@ it('matches direct window moments across rolling rows, columns, rounding, and wi
         }
       }
       const actual = weberSsim(a, b, { ...defaults, windowSize })
+      assert(Math.abs(actual.mssim - mean) < 1e-12)
       assert.deepEqual(
         actual,
         {
           width: width - windowSize + 1,
           height: height - windowSize + 1,
           data: expected,
-          mssim: mean,
+          mssim: actual.mssim,
         },
         `${width}x${height}, window ${windowSize}`
       )

@@ -12,13 +12,15 @@ The large-window Weber overflow is intentionally corrected rather than preserved
 - Direct per-window moment calculations independently check the rolling kernel
   across row/column transitions, rectangular images, fractional rounding, 1-pixel
   windows, and large windows around the overflow boundary.
-- Sampled symmetric downsampling matches every reference value across odd/even
-  strides, rectangular boundaries, and fractional matrices. A small edge example
+- Fused grayscale/symmetric downsampling matches the legacy preparation across
+  odd/even strides and rectangular boundaries. Packed conversion is checked for
+  every one of the 16,777,216 RGB colors, including a separate unaligned-view fallback. A small edge example
   is checked independently. Only retained samples are computed; no rounding change
   is introduced by the optimized path.
 - Historical IVC reference scores and their integer-grayscale map fixtures remain
   unchanged. Former Jest snapshots are explicit assertions or immutable JSON values.
-- Twenty-four decoded Lena/aspect-ratio images are actually compared with 3.5.0.
+- Twenty-four decoded Lena/aspect-ratio images are actually compared with 3.5.0
+  (1e-12 tolerance).
   The previous loops inspected an unresolved Promise and registered no tests. Their
   historical numeric JSON values lack matching decoding/settings provenance for
   the current API and are retained as artifacts, not presented as new accuracy proof.
@@ -120,7 +122,7 @@ execution of the Windows .cmd shim with execFileSync.
 
 The allocation-free Bezkrovny kernel preserves exact published maps across 108
 configurations, including fractional matrices, 1×1 images, partial windows, and
-zero stability constants. The full suite now passes 175 tests; 169 unit cases
+zero stability constants. The full suite now passes 105 tests; 99 unit cases
 also pass on Node 22.14 and Node 26.13.1. Native library coverage remains 100%.
 
 The README quick start, Sharp file loader, and bundled browser Canvas example were
@@ -129,3 +131,35 @@ independent constant-image luminance formula. Comparison dependencies live in a
 separate private package and are explicitly excluded by the packed-package check.
 [Comparison](Comparison.md) records the separate performance methodology and limits;
 no timing threshold is part of the correctness suite.
+
+## Direct-moment rewrite and corpus equivalence
+
+The library no longer ships the unused MATLAB emulation/downsampling/prefix
+helpers. Removing their helper-only tests reduces the top-level test count;
+independent formulas, scientific fixtures, and public pipeline checks remain.
+Gaussian odd/even windows, fractional matrices, constant images, zero/underflowed
+stability constants, and Weber's rounding/overflow boundaries are checked directly.
+
+`npm run validate:corpus` checks 269 indexed image pairs in both grayscale modes
+against 3.5.0, with full maps for all four algorithms. Add `--all-live` for all
+1,201 pairs (195 IVC, 24 Lena/aspect ratio, and 982 LIVE records). The report records
+encoded-file and decoded-RGBA hashes, settings, per-image scores, maximum map/mean
+errors, and separate differences between algorithms. The command refuses to emit
+a report if its compiled bundle changes during validation. The prepared CI includes
+the stratified gate; the manual release workflow checks the entire index. No golden is rewritten.
+
+See [Algorithms](Algorithms.md) for why the Gaussian variants should agree on odd
+windows and why uniform/coarse/Gaussian scores need not agree. The numerical
+compatibility tolerance is 1e-12; changing denominator/pooling evaluation order is
+documented separately from the deliberate large-window overflow correction.
+
+Before/after [browser performance evidence](benchmarks/browser-optimization.json)
+is separate from correctness, and has no timing threshold in CI. Actual Safari
+and hosted Windows/macOS jobs remain unrun on this Linux executor.
+
+The final full-index run passes all 1,201 pairs, 9,608 algorithm/grayscale
+comparisons, and 573,596,420 compatibility map values. Gaussian/Bezkrovny outputs
+match their 3.5.0 implementations exactly. Weber maximum map/mean differences are
+2.22e-16/1.84e-14. Gaussian siblings differ by at most 4.45e-12 locally and
+2.03e-13 in the mean; their separate local-map threshold is 1e-10. See the
+[full report](benchmarks/corpus-node24.json) and [Algorithms](Algorithms.md).

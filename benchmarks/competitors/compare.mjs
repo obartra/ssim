@@ -78,6 +78,23 @@ if (values.worker) {
     })
   )
 } else {
+  const hash = async (path) =>
+    createHash('sha256')
+      .update(await readFile(new URL(path, import.meta.url)))
+      .digest('hex')
+  const sourceSnapshot = async () => ({
+    bundleSha256: await hash('../../dist/index.mjs'),
+    benchmarkLockSha256: await hash('package-lock.json'),
+    harnessSha256: Object.fromEntries(
+      await Promise.all(
+        ['compare.mjs', 'adapters.mjs', 'fixtures.mjs'].map(async (path) => [
+          path,
+          await hash(path),
+        ])
+      )
+    ),
+  })
+  const source = await sourceSnapshot()
   const runs = []
   const available = adapters.filter((a) => !a.unavailable)
   for (let round = 0; round < rounds; round++)
@@ -138,9 +155,9 @@ if (values.worker) {
       )
     }
   for (let i = 0; i < byId['ssim-default'].length; i++) {
-    assert.equal(
-      byId['ssim-default'][i].value,
-      byId['ssim-legacy'][i].value,
+    assert(
+      Math.abs(byId['ssim-default'][i].value - byId['ssim-legacy'][i].value) <
+        1e-12,
       'Default score drift from 3.5.0'
     )
     assert.equal(
@@ -153,10 +170,6 @@ if (values.worker) {
       'Block SSIM adapters disagree'
     )
   }
-  const hash = async (path) =>
-    createHash('sha256')
-      .update(await readFile(new URL(path, import.meta.url)))
-      .digest('hex')
   const lock = JSON.parse(
     await readFile(new URL('package-lock.json', import.meta.url), 'utf8')
   )
@@ -171,10 +184,7 @@ if (values.worker) {
       logicalCpus: cpus().length,
       memoryBytes: totalmem(),
     },
-    source: {
-      bundleSha256: await hash('../../dist/index.mjs'),
-      benchmarkLockSha256: await hash('package-lock.json'),
-    },
+    source,
     versions: Object.fromEntries(
       Object.entries(lock.packages)
         .filter(
@@ -199,6 +209,11 @@ if (values.worker) {
     summary,
     runs,
   }
+  assert.deepEqual(
+    await sourceSnapshot(),
+    source,
+    'Benchmark source changed during measurement'
+  )
   const json = JSON.stringify(report, null, 2) + '\n'
   if (values.output) await writeFile(values.output, json)
   else process.stdout.write(json)

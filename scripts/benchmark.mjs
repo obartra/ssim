@@ -1,3 +1,4 @@
+import assert from 'node:assert/strict'
 import { createRequire } from 'node:module'
 import { performance } from 'node:perf_hooks'
 import { parseArgs } from 'node:util'
@@ -8,7 +9,16 @@ import { readFile } from 'node:fs/promises'
 import { ssim } from '../dist/index.mjs'
 const require = createRequire(import.meta.url)
 const legacy = require('ssim-legacy').ssim
-const { values } = parseArgs({ options: { baseline: { type: 'string' } } })
+const { values } = parseArgs({
+  options: {
+    baseline: { type: 'string' },
+    algorithm: { type: 'string', default: 'weber' },
+    compact: { type: 'boolean' },
+  },
+})
+if (!['weber', 'fast', 'original', 'bezkrovny'].includes(values.algorithm))
+  throw new Error('Unknown algorithm')
+
 const implementations = { legacy, javascript: ssim }
 let baselineSha256
 if (values.baseline) {
@@ -23,12 +33,26 @@ if (values.baseline) {
 const warmup = 8
 const iterations = 16
 const results = []
-for (const [width, height, downsample] of [
-  [256, 256, false],
-  [1024, 768, false],
-  [1024, 768, 'original'],
-  [1920, 1080, false],
-]) {
+let seed = 123456789,
+  sink = 0
+function run(compare, a, b, options) {
+  const result = compare(a, b, options)
+  seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0
+  sink +=
+    result.mssim + result.ssim_map.data[seed % result.ssim_map.data.length]
+}
+const cases = values.compact
+  ? [
+      [256, 256, false],
+      [1024, 768, 'original'],
+    ]
+  : [
+      [256, 256, false],
+      [1024, 768, false],
+      [1024, 768, 'original'],
+      [1920, 1080, false],
+    ]
+for (const [width, height, downsample] of cases) {
   const image = (offset) => ({
     width,
     height,
@@ -38,18 +62,19 @@ for (const [width, height, downsample] of [
   })
   const a = image(0),
     b = image(11),
-    options = { downsample }
+    options = { downsample, ssim: values.algorithm }
   const samples = Object.fromEntries(
     Object.keys(implementations).map((name) => [name, []])
   )
   for (let count = 0; count < warmup; count++)
-    for (const compare of Object.values(implementations)) compare(a, b, options)
+    for (const compare of Object.values(implementations))
+      run(compare, a, b, options)
   for (let iteration = 0; iteration < iterations; iteration++) {
     const names = Object.keys(implementations)
     for (let index = 0; index < names.length; index++) {
       const name = names[(index + iteration) % names.length]
       const start = performance.now()
-      implementations[name](a, b, options)
+      run(implementations[name], a, b, options)
       samples[name].push(performance.now() - start)
     }
   }
@@ -60,9 +85,21 @@ for (const [width, height, downsample] of [
   const milliseconds = Object.fromEntries(
     Object.entries(samples).map(([name, times]) => [name, median(times)])
   )
-  const map = ssim(a, b, options).ssim_map
-  const effectiveWidth = map.width + 10,
-    effectiveHeight = map.height + 10
+  const actual = ssim(a, b, options),
+    map = actual.ssim_map
+  for (const compare of Object.values(implementations)) {
+    const expected = compare(a, b, options)
+    assert(Math.abs(actual.mssim - expected.mssim) < 1e-12)
+    assert.equal(map.data.length, expected.ssim_map.data.length)
+    for (let i = 0; i < map.data.length; i++)
+      assert(Math.abs(map.data[i] - expected.ssim_map.data[i]) < 1e-12)
+  }
+  const factor =
+    downsample === 'original'
+      ? Math.max(1, Math.round(Math.min(width, height) / 256))
+      : 1
+  const effectiveWidth = Math.ceil(width / factor),
+    effectiveHeight = Math.ceil(height / factor)
   const pixels = effectiveWidth * effectiveHeight,
     entries = (effectiveWidth + 1) * (effectiveHeight + 1),
     windows = map.width * map.height
@@ -73,22 +110,30 @@ for (const [width, height, downsample] of [
     effectiveWidth,
     effectiveHeight,
     medianMs: milliseconds,
-    typedBufferEstimates: {
-      unfusedWideJsAllocationBytes: 8 * pixels + 40 * entries + 40 * windows,
-      prefixJsAllocationBytes: 40 * entries,
-      rollingJsAllocationBytes: 40 * effectiveWidth,
-    },
+    typedBufferEstimates:
+      values.algorithm === 'weber'
+        ? {
+            unfusedWideJsAllocationBytes:
+              8 * pixels + 40 * entries + 40 * windows,
+            prefixJsAllocationBytes: 40 * entries,
+            rollingJsAllocationBytes: 40 * effectiveWidth,
+          }
+        : undefined,
   })
 }
+assert(Number.isFinite(sink))
 console.log(
   JSON.stringify(
     {
       node: process.version,
-      algorithm: 'weber',
+      algorithm: values.algorithm,
       windowSize: 11,
       warmup,
       iterations,
       baselineSha256,
+      bundleSha256: createHash('sha256')
+        .update(await readFile(new URL('../dist/index.mjs', import.meta.url)))
+        .digest('hex'),
       results,
     },
     null,

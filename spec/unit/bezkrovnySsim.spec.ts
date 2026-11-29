@@ -1,7 +1,7 @@
 import { describe, test, beforeEach } from 'node:test'
 import assert from 'node:assert/strict'
 import type { Options } from '../../dist/types.js'
-import { mean2d } from '../../dist/math.js'
+import { mean2d } from '../helpers/statistics.ts'
 import { defaults } from '../../dist/defaults.js'
 import { bezkrovnySsim as ssim } from '../../dist/bezkrovnySsim.js'
 import { roundTo } from '../helpers/round.ts'

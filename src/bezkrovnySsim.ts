@@ -10,12 +10,12 @@
  *
  * @namespace bezkrovnySsim
  */
-import type { Options, Matrix } from './types'
+import type { Options, ImageMatrix } from './types'
 
 /** Non-overlapping SSIM windows, including partial windows at the image edges. */
 export function bezkrovnySsim(
-  pixels1: Matrix,
-  pixels2: Matrix,
+  pixels1: ImageMatrix,
+  pixels2: ImageMatrix,
   options: Options
 ) {
   const { windowSize, bitDepth, k1, k2 } = options

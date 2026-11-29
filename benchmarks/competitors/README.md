@@ -32,3 +32,9 @@ dense boxes; sparse windows, CoV pooling, and pixel counts are distinct too.
 
 `benchmark:report` rejects quick or stale-bundle data and refreshes the measured
 README/report sections. Regenerate the chart too before committing new results.
+
+Both candidate Gaussian modes are included alongside default/dense Weber and
+Bezkrovny. They return maps; the external JS/native Gaussian adapters return only
+scores. The report fingerprints the bundle, lockfile, adapters, fixture generator,
+and timing harness, and refuses results if those sources change during measurement.
+Report regeneration also rejects stale harnesses, not just stale compiled bundles.

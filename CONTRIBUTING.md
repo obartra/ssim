@@ -43,7 +43,8 @@ See [Performance](docs/Performance.md) for the accumulator memory tradeoff.
 
 The package check installs a real tarball into a temporary offline consumer. It
 checks CJS/ESM loading, default/named imports, declarations with NodeNext resolution,
-and numerical equality against the pinned development-only npm 3.5.0 baseline.
+and numerical equivalence within 1e-12 against the pinned development-only npm
+3.5.0 baseline.
 Playwright checks ESM and script builds in Chromium, Firefox, and WebKit with
 cross-engine tolerances of 1e-12 for scores and map values. WebKit is a Safari-engine
 proxy. The separate `npm run test:safari` uses Apple’s actual browser on macOS;
@@ -76,3 +77,19 @@ and `npm run benchmark:report`. Regenerate the SVG with Python/matplotlib using
 chart together. The comparison tools are isolated and never shipped. Distinguish
 sampling, metric, output, precision, and native/JS execution when describing wins;
 do not turn one machine's results into a universal fastest-library claim.
+
+For numerical/optimization changes, also run:
+
+```sh
+npm run validate:corpus -- --output /tmp/corpus.json
+# All indexed LIVE images as well as IVC/Lena/aspect ratio:
+npm run validate:corpus -- --all-live --output /tmp/full-corpus.json
+```
+
+CI includes the stratified corpus gate; release validation uses the full index.
+Preserve weights, sampling, downsampling, grayscale rounding, and documented error
+bounds. Compare full maps, not just a pooled score. Distinct approximation modes
+are not interchangeable equivalence proofs. Performance reports must identify
+returned outputs and use the fingerprinted harness; do not turn host-specific
+timings into correctness thresholds. See [Algorithms](docs/Algorithms.md),
+[Comparison](docs/Comparison.md), and [Setup access](docs/Setup-access.md).

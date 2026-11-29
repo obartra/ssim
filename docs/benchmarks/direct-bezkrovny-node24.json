@@ -1,0 +1,35 @@
+{
+  "node": "v24.22.3",
+  "algorithm": "bezkrovny",
+  "windowSize": 11,
+  "warmup": 8,
+  "iterations": 16,
+  "baselineSha256": "93958ce842a27b53387b2886468cd009be6696c36ad6b944dd545051ced0dffc",
+  "bundleSha256": "46b0b5c3f76eabb8f199e0c18d008cdd214f427e08dce973e9047eaf2262db04",
+  "results": [
+    {
+      "width": 256,
+      "height": 256,
+      "downsample": false,
+      "effectiveWidth": 256,
+      "effectiveHeight": 256,
+      "medianMs": {
+        "legacy": 1.771763,
+        "javascript": 0.40912350000000686,
+        "baseline": 0.9727809999999906
+      }
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "downsample": "original",
+      "effectiveWidth": 342,
+      "effectiveHeight": 256,
+      "medianMs": {
+        "legacy": 63.195440499999904,
+        "javascript": 7.509966500000019,
+        "baseline": 13.637512000000015
+      }
+    }
+  ]
+}

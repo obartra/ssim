@@ -1,0 +1,72 @@
+{
+  "date": "2026-11-29T13:23:29.617Z",
+  "node": "v24.22.3",
+  "rootLockSha256": "7be9d2d6449c864ad8ab4869890099ce2b442e5e203cc6ae9d2effd5b6d9ead0",
+  "runtimeDependencies": 0,
+  "directDevDependencies": {
+    "@eslint/js": "10.0.1",
+    "@playwright/test": "1.65.1",
+    "@types/node": "22.20.7",
+    "canvas": "3.2.3",
+    "esbuild": "0.28.2",
+    "eslint": "10.16.0",
+    "globals": "17.14.0",
+    "prettier": "3.10.1",
+    "ssim-legacy": "npm:ssim.js@3.5.0",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.74.0"
+  },
+  "registryOutdated": {
+    "@types/node": {
+      "current": "22.20.7",
+      "wanted": "22.20.7",
+      "latest": "26.6.11",
+      "dependent": "ssim",
+      "location": "/workspace/ssim/node_modules/@types/node"
+    },
+    "typescript": {
+      "current": "6.0.3",
+      "wanted": "6.0.3",
+      "latest": "7.0.2",
+      "dependent": "ssim",
+      "location": "/workspace/ssim/node_modules/typescript"
+    }
+  },
+  "audit": {
+    "vulnerabilities": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    },
+    "dependencies": {
+      "prod": 1,
+      "dev": 169,
+      "optional": 26,
+      "peer": 0,
+      "peerOptional": 0,
+      "total": 169
+    }
+  },
+  "competitorOutdated": {},
+  "competitorAudit": {
+    "vulnerabilities": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    },
+    "dependencies": {
+      "prod": 9,
+      "dev": 0,
+      "optional": 6,
+      "peer": 0,
+      "peerOptional": 0,
+      "total": 14
+    }
+  }
+}

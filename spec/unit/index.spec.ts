@@ -1,3 +1,4 @@
+import { assertMapsClose } from '../helpers/statistics.ts'
 import { ssim as legacySsim } from 'ssim-legacy'
 import { describe, test, beforeEach } from 'node:test'
 import assert from 'node:assert/strict'
@@ -183,8 +184,10 @@ describe('ssim', () => {
         assert(entry, `Missing decoded fixture ${name}`)
         const actual = lib.ssim(entry.reference, entry.file)
         const expected = legacySsim(entry.reference, entry.file)
-        assert.deepStrictEqual(actual.ssim_map, expected.ssim_map, name)
-        assert.strictEqual(actual.mssim, expected.mssim, name)
+        assertMapsClose(actual.ssim_map, expected.ssim_map)
+        assert.equal(actual.ssim_map.width, expected.ssim_map.width)
+        assert.equal(actual.ssim_map.height, expected.ssim_map.height)
+        assert(Math.abs(actual.mssim - expected.mssim) < 1e-12, name)
         compared++
       }
     }

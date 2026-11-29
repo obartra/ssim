@@ -70,6 +70,26 @@ export const adapters = [
     (a, b) => () => current(a, b, { ssim: 'bezkrovny', downsample: false })
   ),
   ssimAdapter(
+    'ssim-gaussian',
+    'SSIM.js candidate · Gaussian fast',
+    {
+      group: 'automatic',
+      sampling: 'dense Gaussian, automatic downsampling, sigma 1.5',
+      output: 'mean + numeric map',
+    },
+    (a, b) => () => current(a, b, { ssim: 'fast' })
+  ),
+  ssimAdapter(
+    'ssim-reference',
+    'SSIM.js candidate · Gaussian original',
+    {
+      group: 'automatic',
+      sampling: 'direct 2D Gaussian, automatic downsampling, sigma 1.5',
+      output: 'mean + numeric map',
+    },
+    (a, b) => () => current(a, b, { ssim: 'original' })
+  ),
+  ssimAdapter(
     'ssim-legacy',
     'ssim.js 3.5.0 · default',
     {

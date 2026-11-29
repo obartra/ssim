@@ -3,15 +3,9 @@ node_modules/
 coverage/
 npm-debug.log
 dist/
-spec/web/web.build.js
-spec/web/*.map
-spec/helpers_dist/
-spec/e2e_dist/
 generate/*.csv
 octave-workspace
-docs.json
 .DS_Store
-yarn-*.log
 
 playwright-report/
 test-results/

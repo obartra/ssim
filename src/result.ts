@@ -1,5 +1,10 @@
-import { mean2d } from './math'
 import type { Matrix, MSSIMMatrix, SsimResult } from './types'
+
+function mean2d(map: Matrix): number {
+  let sum = 0
+  for (let i = 0; i < map.data.length; i++) sum += map.data[i]
+  return sum / map.data.length
+}
 
 export function finishComparison(map: Matrix, start: number): SsimResult {
   const mssim =

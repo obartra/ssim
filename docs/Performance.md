@@ -11,6 +11,77 @@ comparison are included. Eight warmups precede sixteen measurements in rotating
 execution order. These are medians on one shared cloud host, not portable
 performance guarantees. Timing assertions stay out of correctness tests.
 
+## Direct-moment and compact-plane rewrite
+
+The next pass removes full-size JavaScript grayscale arrays. Aligned little-endian
+RGBA views use packed integer luminance; other views use a portable byte loop.
+All 16,777,216 RGB colors match the scalar formula. Retained downsample samples are
+computed directly from RGBA, with reflection indices prepared once. Weber rounds
+those samples once, uses byte planes, and avoids rounding on every entering/leaving
+row read. Compensated row pooling removes one division per window; the SSIM
+ratio uses one denominator product. Moment quantization is retained, with measured
+last-bit differences documented in [Algorithms](Algorithms.md).
+
+Both Gaussian variants now evaluate five weighted moments directly. The separable
+kernel retains only a window of horizontal-moment rows and hoists ring indices out
+of the pixel loop. The direct two-dimensional variant retains its original weights
+and arithmetic. Neither needs a MATLAB matrix API or intermediate squared/product
+images. The old utility layer and its helper-only tests are removed.
+
+A controlled before/after run compares this rewrite with the preceding local
+candidate (`93958ce8…`), using eight warmups, sixteen rotating samples, identical
+synthetic inputs, and an observed returned map. These are one-process measurements,
+separate from the three-round isolated competitor report:
+
+| Algorithm           | 256², no downsampling: before → after | 1024×768, automatic: before → after |
+| ------------------- | ------------------------------------: | ----------------------------------: |
+| Weber               |                        2.30 → 1.34 ms |                     14.70 → 8.20 ms |
+| Gaussian `fast`     |                       17.91 → 6.87 ms |                    33.76 → 15.82 ms |
+| Gaussian `original` |                      55.30 → 27.63 ms |                    80.97 → 36.03 ms |
+| Bezkrovny           |                        0.97 → 0.41 ms |                     13.64 → 7.51 ms |
+
+Full-resolution 1080p Weber falls from 80.07 to 38.62 ms in that run. Raw reports:
+[Weber](benchmarks/direct-weber-node24.json),
+[fast](benchmarks/direct-fast-node24.json),
+[original](benchmarks/direct-original-node24.json), and
+[Bezkrovny](benchmarks/direct-bezkrovny-node24.json).
+
+Complete-call before/after checks also improve all twelve measured browser cases:
+
+| Engine   | 1024×768 full resolution: before → after | 1080p automatic: before → after |
+| -------- | ---------------------------------------: | ------------------------------: |
+| Chromium |                           23.9 → 15.9 ms |                  25.1 → 17.2 ms |
+| Firefox  |                               40 → 22 ms |                      52 → 25 ms |
+| WebKit   |                               23 → 15 ms |                      22 → 19 ms |
+
+[Browser samples and versions](benchmarks/browser-optimization.json) record three
+alternating rounds, twelve samples per round, and both bundle hashes. Browser timers
+have different resolution; small-case ratios are less precise. This uses a shared
+page per engine, not the isolated Node competitor protocol. There are no user-agent
+branches or retained Node 6 performance folklore in the implementation.
+
+Discarded probes included pre-filling/pushing the result array, narrow column
+buffers, and fusing the vertical/horizontal update loops: their complete-call
+measurements did not justify keeping them. The public map remains a number array.
+The native comparison includes Float32 maps, different luminance/quantization,
+and native SIMD; it does not prove all implementations compute identical scores.
+Our current dense path wins three of seven measured native comparisons, with Rust
+still winning four. See [Comparison](Comparison.md) for the exact workload limits.
+
+Reproduce before/after checks with an archived dependency-free ESM bundle:
+
+```sh
+npm run benchmark -- --baseline /path/to/previous/index.mjs
+npm run benchmark -- --baseline /path/to/previous/index.mjs --algorithm fast --compact
+npm run benchmark:browser -- --baseline /path/to/previous/index.mjs --output /tmp/browser-results.json
+```
+
+At 1080p, unscaled grayscale planes occupy 4,147,200 bytes instead of two nominal
+8-byte-per-number arrays (33,177,600 bytes). Automatic Weber preparation retains
+259,200 grayscale bytes plus small coordinate tables instead of those full arrays.
+These are logical buffer sizes, excluding input/output arrays, JS headers, decoder
+memory, and peak RSS. Rolling moment storage remains O(width).
+
 ## Rolling JavaScript implementation
 
 The default `weber` kernel maintains five vertical column moments: sums, squared
@@ -18,13 +89,15 @@ sums, and cross-products. Removing the outgoing row and adding the incoming row
 updates those moments; a horizontal sliding window then assembles scores directly.
 This replaces five full-image prefix tables with O(image width) temporary storage.
 All moments are exact integers for rounded byte inputs, so sliding introduces no
-rounding drift. The fixed-point variance/covariance truncation and mean accumulation
-order are unchanged. Low-level reference helpers remain available internally.
+rounding drift. The fixed-point variance/covariance
+quantization is unchanged. Pooling now uses compensated row sums; the single
+denominator product can change the last bit of a local score. See
+[Algorithms](Algorithms.md) for measured bounds. Unused prefix helpers are removed.
 
-The original downsampling path computes only retained symmetric-box samples,
-preserving the reference's accumulation order and coefficient multiplication.
-It does not materialize full padded/convolution images. Scientific reference
-variants remain available.
+The retained-sample path now fuses grayscale conversion with symmetric box
+averaging. Integer byte sums are exact, so row-major traversal changes no sample.
+Weber stores rounded samples as bytes; the Gaussian/block variants retain fractional
+samples. No full-size JS grayscale arrays or padded convolution images are built.
 
 A local Node 24.22.3 run measured complete API calls:
 

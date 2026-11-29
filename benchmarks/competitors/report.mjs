@@ -27,6 +27,13 @@ if (lockHash !== report.source.benchmarkLockSha256)
   throw new Error(
     'Comparison dependency lock changed: re-run benchmarks before publishing numbers'
   )
+for (const path of ['compare.mjs', 'adapters.mjs', 'fixtures.mjs']) {
+  const current = createHash('sha256')
+    .update(await readFile(new URL(path, import.meta.url)))
+    .digest('hex')
+  if (current !== report.source.harnessSha256?.[path])
+    throw new Error(`Benchmark harness changed: re-run comparisons (${path})`)
+}
 const byId = Object.fromEntries(
   report.summary.map((row) => [
     row.adapter,
@@ -59,7 +66,7 @@ const ratios = cases.map(
     byId['ssim-default'][c.fixture].medianMs
 )
 const denseClaim = `The candidate had lower median latency than the tested BlazeDiff JS dense-box path on **${denseWins.length}/${cases.length} fixtures** ${deltas.length ? `(${Math.min(...deltas).toFixed(0)}–${Math.max(...deltas).toFixed(0)}% less time on those wins).` : `.`}`
-const legacyClaim = `With matching defaults and exact mean scores, the candidate was **${Math.min(...ratios).toFixed(1)}–${Math.max(...ratios).toFixed(1)}× faster than ssim.js 3.5.0** across these ${cases.length} fixtures.`
+const legacyClaim = `With matching defaults and mean scores within 1e-12, the candidate was **${Math.min(...ratios).toFixed(1)}–${Math.max(...ratios).toFixed(1)}× faster than ssim.js 3.5.0** across these ${cases.length} fixtures.`
 const nativeWins = byId['native-dense']
   ? cases.filter(
       (c) =>

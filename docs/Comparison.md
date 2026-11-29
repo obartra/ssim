@@ -48,8 +48,7 @@ pixel-counter adapters agree, and checks the related block-score implementations
 
 <!-- COMPARISON_VERSIONS:END -->
 
-`ssim.js@3.5.0` is the pinned development baseline. The candidate bundle and
-benchmark lock have SHA-256 hashes in [the raw report](benchmarks/comparison-node24.json).
+`ssim.js@3.5.0` is the pinned development baseline. The candidate bundle, benchmark lock, timing harness, adapters, and fixture generator have SHA-256 hashes in [the raw report](benchmarks/comparison-node24.json).
 Fixture generation/decoding source and exact adapter options are committed in
 `benchmarks/competitors/`. Nothing from that private package ships with SSIM.js.
 
@@ -59,21 +58,23 @@ Median milliseconds per call. **Columns are different workloads; rows are differ
 
 <!-- COMPARISON_TABLE:START -->
 
-| API / mode                           | tiny-ui | noise-256 | photo-jpeg | ui-1024 | noise-1024 | identical-1024 | ui-1080p |
-| ------------------------------------ | ------: | --------: | ---------: | ------: | ---------: | -------------: | -------: |
-| SSIM.js candidate · default          |   0.098 |     2.182 |      9.094 |  14.252 |     14.003 |         13.890 |   35.169 |
-| SSIM.js candidate · full resolution  |   0.099 |     2.187 |     12.905 |  26.270 |     26.515 |         27.409 |   75.670 |
-| SSIM.js candidate · Bezkrovny        |   0.036 |     0.881 |      5.068 |  10.071 |     10.171 |         10.411 |   28.663 |
-| ssim.js 3.5.0 · default              |   0.826 |    13.697 |     61.257 |  77.553 |     75.601 |         75.190 |  293.773 |
-| @blazediff/ssim · Gaussian           |   0.628 |     9.977 |     29.000 |  45.125 |     43.846 |         43.318 |  123.459 |
-| @blazediff/ssim · dense boxes        |   0.209 |     2.671 |     16.685 |  35.546 |     35.637 |         35.372 |   98.425 |
-| @blazediff/ssim · Hitchhiker default |   0.194 |     2.017 |     12.527 |  28.082 |     28.366 |         28.455 |   81.098 |
-| @blazediff/ssim-native · Gaussian    |   0.051 |     0.768 |      3.250 |   6.254 |      6.409 |          6.337 |   19.518 |
-| @blazediff/ssim-native · dense boxes |   0.053 |     0.914 |      6.082 |  13.658 |     14.090 |         14.057 |   58.143 |
-| @4bitlabs/ssim                       |   0.038 |     0.565 |      3.350 |   6.772 |      6.740 |          6.654 |   18.211 |
-| image-ssim                           |   0.103 |     1.369 |      7.459 |  11.866 |     19.711 |         14.756 |   47.014 |
-| pixelmatch · OKLab                   |   0.017 |     4.251 |     15.245 |   2.180 |     49.416 |          0.674 |    5.774 |
-| @blazediff/core · pixelmatch adapter |   0.029 |     2.640 |     10.778 |   0.896 |     31.264 |          0.069 |    2.393 |
+| API / mode                            | tiny-ui | noise-256 | photo-jpeg | ui-1024 | noise-1024 | identical-1024 | ui-1080p |
+| ------------------------------------- | ------: | --------: | ---------: | ------: | ---------: | -------------: | -------: |
+| SSIM.js candidate · default           |   0.133 |     1.272 |      5.431 |   8.132 |      8.194 |          8.109 |   19.430 |
+| SSIM.js candidate · full resolution   |   0.123 |     1.327 |      7.741 |  15.970 |     15.209 |         14.811 |   39.090 |
+| SSIM.js candidate · Bezkrovny         |   0.029 |     0.414 |      2.501 |   5.009 |      5.046 |          4.989 |   13.686 |
+| SSIM.js candidate · Gaussian fast     |   0.376 |     6.849 |     12.832 |  15.646 |     14.917 |         15.010 |   30.089 |
+| SSIM.js candidate · Gaussian original |   1.192 |    26.734 |     35.077 |  34.619 |     34.311 |         35.674 |   59.309 |
+| ssim.js 3.5.0 · default               |   0.815 |    14.217 |     60.809 |  74.549 |     75.239 |         74.272 |  293.750 |
+| @blazediff/ssim · Gaussian            |   0.602 |    10.155 |     29.101 |  42.976 |     45.402 |         44.969 |  122.661 |
+| @blazediff/ssim · dense boxes         |   0.200 |     2.530 |     15.714 |  36.009 |     37.101 |         34.910 |   98.453 |
+| @blazediff/ssim · Hitchhiker default  |   0.177 |     1.977 |     12.201 |  27.350 |     26.823 |         28.609 |   79.819 |
+| @blazediff/ssim-native · Gaussian     |   0.050 |     0.769 |      3.105 |   5.596 |      5.497 |          5.563 |   17.771 |
+| @blazediff/ssim-native · dense boxes  |   0.054 |     0.945 |      6.059 |  13.356 |     15.917 |         19.908 |   55.435 |
+| @4bitlabs/ssim                        |   0.038 |     0.562 |      3.372 |   6.795 |      6.804 |          6.868 |   18.064 |
+| image-ssim                            |   0.105 |     1.409 |      7.759 |  12.674 |     23.377 |         14.056 |   44.114 |
+| pixelmatch · OKLab                    |   0.018 |     4.182 |     14.189 |   2.194 |     49.109 |          0.677 |    5.786 |
+| @blazediff/core · pixelmatch adapter  |   0.019 |     2.552 |     10.781 |   0.893 |     30.709 |          0.066 |    2.495 |
 
 <!-- COMPARISON_TABLE:END -->
 
@@ -83,15 +84,16 @@ Median milliseconds per call. **Columns are different workloads; rows are differ
 
 <!-- COMPARISON_SUMMARY:START -->
 
-The candidate had lower median latency than the tested BlazeDiff JS dense-box path on **7/7 fixtures** (18–52% less time on those wins).
+The candidate had lower median latency than the tested BlazeDiff JS dense-box path on **7/7 fixtures** (39–60% less time on those wins).
 
-Native Rust was faster than the candidate on **7/7 dense comparisons**.
+Native Rust was faster than the candidate on **4/7 dense comparisons**.
 
-With matching defaults and exact mean scores, the candidate was **5.4–8.4× faster than ssim.js 3.5.0** across these 7 fixtures.
+With matching defaults and mean scores within 1e-12, the candidate was **6.1–15.1× faster than ssim.js 3.5.0** across these 7 fixtures.
 
 <!-- COMPARISON_SUMMARY:END -->
 
-- The Gaussian APIs automatically downsample; the dense box APIs in the table do not.
+- Both candidate Gaussian modes are measured as well as Weber/Bezkrovny.
+  The Gaussian APIs automatically downsample; the dense box APIs in the table do not.
   Comparing their times as if they evaluated the same number/type of windows would
   be misleading. JS/native Gaussian and box implementations also use different precision.
 - Bezkrovny and the two related block libraries examine non-overlapping windows.

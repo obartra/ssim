@@ -104,9 +104,18 @@ deliberate score change for affected large-window comparisons, not blanket numer
 parity with 3.5.0 for every configuration. Default-window compatibility is checked
 separately with full-map comparisons and historical image fixtures.
 
-Internal moment/window buffers use 8 bytes per entry instead of 4, increasing their
-memory cost. Public `ssim_map.data` remains a number array. Applications importing
-low-level Weber helpers should expect Float64Array rather than Int32Array storage.
-The final fused implementation eliminates rounded input copies and materialized
-window maps; wide moment buffers remain. See [performance notes](Performance.md)
-for the measured allocation reduction and reproducible timing harness.
+Public `ssim_map.data` remains a number array. The default kernel uses wide
+rolling moments rather than prefix tables. The unused MATLAB emulation modules,
+standalone `downsample`/`math` modules, and low-level prefix/window helpers have
+been retired; importing those internal deep paths is unsupported in 4.x. Use the
+public `ssim` entry point and its map instead.
+
+## Floating-point pooling and direct kernels
+
+The Gaussian variants now compute five weighted moments directly, preserving their
+legacy results. Weber uses one denominator product and compensated row pooling;
+last-bit rounding can differ from the old sequential divisions/Welford mean.
+Maps and means are validated within **1e-12 absolute error**, with unchanged
+weights, sampling, grayscale rounding, fixed-point moment quantization, and
+scientific reference scores. See [Algorithms](Algorithms.md) for measured error
+bounds and the distinction between Gaussian/uniform/coarse variants.

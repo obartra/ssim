@@ -1,11 +1,10 @@
-import { rgb2gray, rgb2grayInteger } from './matlab/rgb2gray'
-import { downsample } from './downsample'
+import { preparePixels } from './pixels'
 import { getOptions } from './options'
-import type { ImageData, Matrix, Options } from './types'
+import type { ImageData, ImageMatrix, Options } from './types'
 
 export type PreparedComparison = {
-  pixels1: Matrix
-  pixels2: Matrix
+  pixels1: ImageMatrix
+  pixels2: ImageMatrix
   options: Options
 }
 
@@ -55,12 +54,8 @@ export function prepareComparison(
 ): PreparedComparison {
   const options = getOptions(userOptions)
   validateDimensions(image1, image2)
-  const grayscale =
-    options.rgb2grayVersion === 'original' ? rgb2gray : rgb2grayInteger
-  const [pixels1, pixels2] = downsample(
-    [grayscale(image1), grayscale(image2)],
-    options
-  )
+  const pixels1 = preparePixels(image1, options)
+  const pixels2 = preparePixels(image2, options)
   // The legacy fast kernel rounds even window sizes up to the next odd size.
   const effectiveWindow =
     options.ssim === 'fast'

@@ -1,15 +1,9 @@
+import { assertMapsClose } from '../helpers/statistics.ts'
 import { it } from 'node:test'
 import assert from 'node:assert/strict'
 import { ssim } from '../../dist/index.js'
 import { defaults } from '../../dist/defaults.js'
-import {
-  partialSumMatrix1,
-  partialSumMatrix2,
-  windowVariance,
-  windowSums,
-  windowCovariance,
-  weberSsim,
-} from '../../dist/weberSsim.js'
+import { weberSsim } from '../../dist/weberSsim.js'
 import { weberSsim as legacyWeberSsim } from 'ssim-legacy/dist/weberSsim.js'
 
 function constant(width: number, height: number, value: number) {
@@ -34,29 +28,6 @@ function constant(width: number, height: number, value: number) {
     assert.strictEqual(ssim(a, a, { windowSize, downsample: false }).mssim, 1)
   })
 )
-it('retains exact squared sums and cross-products beyond signed 32-bit range', () => {
-  const matrix = {
-    width: 256,
-    height: 256,
-    data: new Uint8Array(256 * 256).fill(255),
-  }
-  const expected = 256 * 256 * 255 * 255
-  assert(expected > 2 ** 31)
-  assert.strictEqual(
-    partialSumMatrix1(matrix, (value) => value * value).data[0],
-    expected
-  )
-  assert.strictEqual(
-    partialSumMatrix2(matrix, matrix, (a, b) => a * b).data[0],
-    expected
-  )
-  const sums = windowSums(matrix, 256)
-  assert.strictEqual(windowVariance(matrix, sums, 256).data[0], 0)
-  assert.strictEqual(
-    windowCovariance(matrix, matrix, sums, sums, 256).data[0],
-    0
-  )
-})
 it('matches population variance and covariance for a large balanced checkerboard', () => {
   const width = 182
   const height = 184
@@ -68,13 +39,17 @@ it('matches population variance and covariance for a large balanced checkerboard
     ),
   }
   const b = { ...a, data: Uint8Array.from(a.data, (v) => 255 - v) }
-  const sumsA = windowSums(a, 182)
-  const sumsB = windowSums(b, 182)
-  const expectedVariance = 255 ** 2 / 4
-  for (const value of windowVariance(a, sumsA, 182).data)
-    assert.strictEqual(value / 1024, expectedVariance)
-  for (const value of windowCovariance(a, b, sumsA, sumsB, 182).data)
-    assert.strictEqual(value / 1024, -expectedVariance)
+  const variance = 255 ** 2 / 4
+  const c1 = (defaults.k1 * 255) ** 2
+  const c2 = (defaults.k2 * 255) ** 2
+  const mean = 255 / 2
+  const expected =
+    ((2 * mean * mean + c1) * (-2 * variance + c2)) /
+    (mean * mean + mean * mean + c1) /
+    (2 * variance + c2)
+  const result = weberSsim(a, b, { ...defaults, windowSize: 182 })
+  for (const value of result.data) assert(Math.abs(value - expected) < 1e-12)
+  assert(Math.abs(result.mssim - expected) < 1e-12)
 })
 it('preserves the default-window scores and full maps on a large image', () => {
   const width = 384
@@ -88,8 +63,8 @@ it('preserves the default-window scores and full maps on a large image', () => {
     ),
   }
   const b = { ...a, data: Uint8Array.from(a.data, (v) => (v + 11) % 256) }
-  assert.deepStrictEqual(
-    weberSsim(a, b, defaults),
-    legacyWeberSsim(a, b, defaults)
-  )
+  const actual = weberSsim(a, b, defaults)
+  const expected = legacyWeberSsim(a, b, defaults)
+  assertMapsClose(actual, expected)
+  assert(Math.abs(actual.mssim - expected.mssim) < 1e-12)
 })

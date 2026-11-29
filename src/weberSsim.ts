@@ -1,162 +1,4 @@
-/**
- * Implements Dan Weber's ssim-specific logic.
- *
- * @namespace weberSsim
- */
-import { ImageMatrix, MSSIMMatrix, Options } from './types'
-
-function edgeHandler(
-  w: number,
-  h: number,
-  sumArray: ArrayLike<number>,
-  matrixWidth: number
-) {
-  const rightEdge = sumArray[h * matrixWidth + w + 1]
-  const bottomEdge = sumArray[(h + 1) * matrixWidth + w]
-  const bottomRightEdge = sumArray[(h + 1) * matrixWidth + w + 1]
-  return { rightEdge, bottomEdge, bottomRightEdge }
-}
-
-export function partialSumMatrix1(
-  pixels: ImageMatrix,
-  f: (v: number, x: number, y: number) => number
-) {
-  const { width, height, data } = pixels
-  const matrixWidth = width + 1
-  const matrixHeight = height + 1
-  // Squared 8-bit pixel sums overflow Int32 above 33,025 bright pixels.
-  const sumArray = new Float64Array(matrixWidth * matrixHeight)
-  for (let h = height - 1; h >= 0; --h) {
-    for (let w = width - 1; w >= 0; --w) {
-      const { rightEdge, bottomEdge, bottomRightEdge } = edgeHandler(
-        w,
-        h,
-        sumArray,
-        matrixWidth
-      )
-
-      sumArray[h * matrixWidth + w] =
-        f(data[h * width + w], w, h) + rightEdge + bottomEdge - bottomRightEdge
-    }
-  }
-  return { data: sumArray, height: matrixHeight, width: matrixWidth }
-}
-
-export function partialSumMatrix2(
-  pixels1: ImageMatrix,
-  pixels2: ImageMatrix,
-  f: (a: number, b: number, x: number, y: number) => number
-) {
-  const { width, height, data: data1 } = pixels1
-  const { data: data2 } = pixels2
-  const matrixWidth = width + 1
-  const matrixHeight = height + 1
-  // Squared 8-bit pixel sums overflow Int32 above 33,025 bright pixels.
-  const sumArray = new Float64Array(matrixWidth * matrixHeight)
-  for (let h = height - 1; h >= 0; --h) {
-    for (let w = width - 1; w >= 0; --w) {
-      const { rightEdge, bottomEdge, bottomRightEdge } = edgeHandler(
-        w,
-        h,
-        sumArray,
-        matrixWidth
-      )
-      const offset = h * width + w
-      sumArray[h * matrixWidth + w] =
-        f(data1[offset], data2[offset], w, h) +
-        rightEdge +
-        bottomEdge -
-        bottomRightEdge
-    }
-  }
-  return { data: sumArray, height: matrixHeight, width: matrixWidth }
-}
-
-export function windowMatrix(
-  sumMatrix: ImageMatrix,
-  windowSize: number,
-  divisor: number
-) {
-  const { width: matrixWidth, height: matrixHeight, data: sumArray } = sumMatrix
-  const imageWidth = matrixWidth - 1
-  const imageHeight = matrixHeight - 1
-  const windowWidth = imageWidth - windowSize + 1
-  const windowHeight = imageHeight - windowSize + 1
-  const windows = new Float64Array(windowWidth * windowHeight)
-  for (let h = 0; h < imageHeight; ++h) {
-    for (let w = 0; w < imageWidth; ++w) {
-      if (w < windowWidth && h < windowHeight) {
-        const sum =
-          // value at (w,h)
-          sumArray[matrixWidth * h + w] -
-          // value at (w+windowSize,h) == right side
-          sumArray[matrixWidth * h + w + windowSize] -
-          // value at (w,h+windowSize) == bottom side
-          sumArray[matrixWidth * (h + windowSize) + w] +
-          // value at (w+windowSize, h+windowSize) == bottomRight corner
-          sumArray[matrixWidth * (h + windowSize) + w + windowSize]
-
-        windows[h * windowWidth + w] = Math.trunc(sum / divisor)
-      }
-    }
-  }
-  return { height: windowHeight, width: windowWidth, data: windows }
-}
-
-export function windowSums(pixels: ImageMatrix, windowSize: number) {
-  return windowMatrix(
-    partialSumMatrix1(pixels, (a) => a),
-    windowSize,
-    1
-  )
-}
-
-export function windowVariance(
-  pixels: ImageMatrix,
-  sums: ImageMatrix,
-  windowSize: number
-) {
-  const varianceCalculation = (v: number) => v * v
-  const windowSquared = windowSize * windowSize
-  const varX = windowMatrix(
-    partialSumMatrix1(pixels, varianceCalculation),
-    windowSize,
-    1
-  )
-  for (let i = 0; i < sums.data.length; ++i) {
-    const mean = sums.data[i] / windowSquared
-    const sumSquares = varX.data[i] / windowSquared
-
-    const squareMeans = mean * mean
-    // Retain legacy fixed-point quantization without 32-bit wrapping.
-    varX.data[i] = Math.trunc(1024 * (sumSquares - squareMeans))
-  }
-  return varX
-}
-
-export function windowCovariance(
-  pixels1: ImageMatrix,
-  pixels2: ImageMatrix,
-  sums1: ImageMatrix,
-  sums2: ImageMatrix,
-  windowSize: number
-) {
-  const covarianceCalculation = (a: number, b: number) => a * b
-  const windowSquared = windowSize * windowSize
-  const covXY = windowMatrix(
-    partialSumMatrix2(pixels1, pixels2, covarianceCalculation),
-    windowSize,
-    1
-  )
-  for (let i = 0; i < sums1.data.length; ++i) {
-    covXY.data[i] = Math.trunc(
-      1024 *
-        (covXY.data[i] / windowSquared -
-          (sums1.data[i] / windowSquared) * (sums2.data[i] / windowSquared))
-    )
-  }
-  return covXY
-}
+import type { ImageMatrix, MSSIMMatrix, Options } from './types'
 
 /**
  * Generates a SSIM map based on two input image matrices.
@@ -180,6 +22,14 @@ export function weberSsim(
   pixels2: ImageMatrix,
   options: Options
 ): MSSIMMatrix {
+  const data1 =
+    pixels1.data instanceof Uint8Array
+      ? pixels1.data
+      : Int32Array.from(pixels1.data, (value) => (value + 0.5) | 0)
+  const data2 =
+    pixels2.data instanceof Uint8Array
+      ? pixels2.data
+      : Int32Array.from(pixels2.data, (value) => (value + 0.5) | 0)
   const { bitDepth, k1, k2, windowSize } = options
   const L = 2 ** bitDepth - 1
   const c1 = k1 * L * (k1 * L)
@@ -197,8 +47,8 @@ export function weberSsim(
   for (let y = 0; y < windowSize; y++) {
     for (let x = 0; x < pixels1.width; x++) {
       const input = y * pixels1.width + x
-      const a = (pixels1.data[input] + 0.5) | 0
-      const b = (pixels2.data[input] + 0.5) | 0
+      const a = data1[input]
+      const b = data2[input]
       sumX[x] += a
       sumY[x] += b
       squareX[x] += a * a
@@ -209,17 +59,19 @@ export function weberSsim(
   const width = pixels1.width - windowSize + 1
   const height = pixels1.height - windowSize + 1
   const ssims = new Array<number>(width * height)
-  let mssim = 0
+  let total = 0
+  let correction = 0
   let index = 0
   for (let y = 0; y < height; y++) {
+    let rowSum = 0
     if (y > 0) {
       for (let x = 0; x < pixels1.width; x++) {
         const top = (y - 1) * pixels1.width + x
         const bottom = top + windowSize * pixels1.width
-        const a = (pixels1.data[top] + 0.5) | 0
-        const b = (pixels2.data[top] + 0.5) | 0
-        const c = (pixels1.data[bottom] + 0.5) | 0
-        const d = (pixels2.data[bottom] + 0.5) | 0
+        const a = data1[top]
+        const b = data2[top]
+        const c = data1[bottom]
+        const d = data2[bottom]
         sumX[x] += c - a
         sumY[x] += d - b
         squareX[x] += c * c - a * a
@@ -256,11 +108,11 @@ export function weberSsim(
       const nb = 2 * cov + c2
       const da = meanx * meanx + meany * meany + c1
       const db = varx + vary + c2
-      const score = (na * nb) / da / db
+      const score = (na * nb) / (da * db)
       ssims[index] = score
-      mssim = index === 0 ? score : mssim + (score - mssim) / (index + 1)
-      // Slide horizontally through those same moments. Preserve score and
-      // mean accumulation order, including the reference 1/1024 truncation.
+      rowSum += score
+      // Slide horizontally through exact integer moments. The legacy
+      // 1/1024 truncation remains; pooling uses compensated row sums.
       const next = x + windowSize
       if (next < pixels1.width) {
         sx += sumX[next] - sumX[x]
@@ -270,6 +122,10 @@ export function weberSsim(
         xy += product[next] - product[x]
       }
     }
+    const corrected = rowSum - correction
+    const nextTotal = total + corrected
+    correction = nextTotal - total - corrected
+    total = nextTotal
   }
-  return { data: ssims, width, height, mssim }
+  return { data: ssims, width, height, mssim: total / ssims.length }
 }

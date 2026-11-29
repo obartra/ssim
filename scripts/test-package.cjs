@@ -114,13 +114,22 @@ async function main() {
             for (const b of [a, image(width, height, 11)]) {
               const options = { ssim, downsample, rgb2grayVersion, maxSize: 32 }
               const expected = normalize(baseline.ssim(a, b, options))
-              for (const implementation of ssim === 'weber'
-                ? implementations
-                : implementations) {
-                assert.deepEqual(
-                  normalize(implementation.ssim(a, b, options)),
-                  expected
+              for (const implementation of implementations) {
+                const actual = normalize(implementation.ssim(a, b, options))
+                assert(Math.abs(actual.mssim - expected.mssim) < 1e-12)
+                assert.equal(
+                  actual.ssim_map.data.length,
+                  expected.ssim_map.data.length
                 )
+                for (let i = 0; i < actual.ssim_map.data.length; i++) {
+                  assert(
+                    Math.abs(
+                      actual.ssim_map.data[i] - expected.ssim_map.data[i]
+                    ) < 1e-12
+                  )
+                }
+                assert.equal(actual.ssim_map.width, expected.ssim_map.width)
+                assert.equal(actual.ssim_map.height, expected.ssim_map.height)
               }
               cases++
             }

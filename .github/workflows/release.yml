@@ -42,6 +42,7 @@ jobs:
       - run: npm test
       - run: npm run test:coverage
       - run: npm run test:package
+      - run: npm run validate:corpus -- --all-live --output /tmp/ssim-corpus.json
       - run: npx playwright install --with-deps chromium firefox webkit
       - run: npm run test:browser
       - run: npm publish --provenance --access public --tag "$RELEASE_TAG"
