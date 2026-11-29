@@ -70,7 +70,9 @@ paths, exact means/maps, ESM/CJS declaration consumers, invalid inputs, and
 independent 181/182/256-window overflow checks. All six ESM/script browser checks
 pass in Chromium, Firefox, and WebKit. Local WebKit uses temporary user-space
 libraries; [Validation](Validation.md) documents this environment setup and the
-remaining real Safari/Edge and hosted CI release checks.
+remaining actual Safari and hosted/platform CI release checks. Current and previous
+Chrome, Edge, and Firefox vendor builds also pass; raw evidence is in
+[browser results](browser-results.json).
 
 Eight scalar snapshots became ordinary assertions and two map snapshots became
 JSON fixtures without changing reference values. Previously dormant image loops
@@ -84,7 +86,9 @@ an actual LIVE-image smoke comparison with the stored reference.
 Repository docs and the local wiki clone describe the same candidate. The package,
 source patch, wiki patch, and [completion checklist](Completion.md) are prepared
 for local review. No push, repository unarchive, npm publication, or remote wiki
-edit is part of this work.
+edit occurred in the completed local milestone. Release follow-through was later
+authorized; see [Release status](Release-status.md) for the current access/approval
+blockers and prepared platform jobs.
 
 Upstream remains archived. Its owner must restore maintenance, review the major
 version and migration, run hosted/platform release checks, and configure the npm

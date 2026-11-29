@@ -7,7 +7,15 @@ const { pathToFileURL } = require('node:url')
 const vm = require('node:vm')
 const baseline = require('ssim-legacy')
 function npm(args, options = {}) {
-  return execFileSync('npm', args, options)
+  // npm is a .cmd shim on Windows. Run its JS entry point with Node instead
+  // of asking execFileSync to execute a shell script; npm run sets this path.
+  return process.env.npm_execpath
+    ? execFileSync(
+        process.execPath,
+        [process.env.npm_execpath, ...args],
+        options
+      )
+    : execFileSync('npm', args, options)
 }
 
 async function main() {

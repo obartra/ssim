@@ -46,9 +46,11 @@ checks CJS/ESM loading, default/named imports, declarations with NodeNext resolu
 and numerical equality against the pinned development-only npm 3.5.0 baseline.
 Playwright checks ESM and script builds in Chromium, Firefox, and WebKit with
 cross-engine tolerances of 1e-12 for scores and map values. WebKit is a Safari-engine
-proxy; testing real Safari releases remains a release responsibility.
+proxy. The separate `npm run test:safari` uses Apple’s actual browser on macOS;
+see [Validation](docs/Validation.md) for local vendor-build evidence and setup.
 
-CI checks Node 22/24/26 and the three browser engines. It has read-only repository
+CI checks Node 22/24/26 and the three browser engines, with prepared Windows/macOS
+package jobs and an actual Safari WebDriver job. It has read-only repository
 permissions and never publishes. See [Migration](docs/Migration.md) for supported
 runtimes, and [Modernization](docs/Modernization.md) for architecture and release status.
 The excluded WASM/Go experiments are documented in [Performance](docs/Performance.md).

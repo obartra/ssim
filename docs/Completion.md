@@ -1,6 +1,6 @@
 # Local reimplementation completion checklist
 
-Local-only scope: no pushes, unarchive actions, npm publication, or remote wiki edits.
+Completed local milestone scope: no pushes, unarchive actions, npm publication, or remote wiki edits.
 A ten-minute progress review checks this list and continues the first incomplete item.
 The final release can be locally ready without changing the archived remote repository.
 
@@ -9,7 +9,7 @@ The final release can be locally ready without changing the archived remote repo
 - [x] Modular preparation/result/validation pipeline with preserved public entry points and API.
 - [x] Fused JavaScript Weber kernel with measured allocations/timing and full parity checks.
 - [x] WASM and a local Go executable evaluated end to end; both removed/not shipped because measured speed did not justify them.
-- [x] Chromium, Firefox, and WebKit verified locally; real Safari/Edge and hosted CI remain release-environment checks.
+- [x] Chromium, Firefox, and WebKit plus current/previous Chrome, Edge, and Firefox vendor builds verified locally; actual Safari and hosted/platform CI remain release checks.
 - [x] Remaining research/generation scripts replaced with supported reproducible commands or explicitly archived with working replacements.
 - [x] README, wiki files, migration, numerical validation, performance, and completion/release docs aligned.
 - [x] Clean installation, lint, build, source/test typechecks, full numerical tests, coverage, packed consumers, and available browsers pass.
@@ -59,3 +59,25 @@ attempted. The tarball/source/wiki patches are refreshed for this follow-up, and
 No unfinished local implementation items remain. App installation, real signing
 flow and repository rule activation remain owner work under the local-only scope.
 The completed goal's periodic automation remains disabled.
+
+## Release follow-through — 2026-11-29
+
+The user authorized the remaining upstream/release actions. Concrete status and
+access/approval evidence are in [Release status](Release-status.md).
+
+- [x] Review the release candidate and fix Windows npm subprocess portability.
+- [x] Verify current/previous vendor Chrome, Edge, and Firefox builds.
+- [x] Validate the new W3C suite with actual Edge/Firefox; prepare actual Safari CI.
+- [x] Prepare Windows/macOS package CI and restrict publication to the default branch.
+- [x] Validate workflows with actionlint; rerun native, coverage, package, and engine gates.
+- [x] Prepare precise release-environment templates and review/submission artifacts.
+- [ ] Unarchive repository and submit commits/PR/wiki changes (integration returns 403).
+- [ ] Run hosted platform/Safari CI and the real hosted CLA signing/enforcement flow.
+- [ ] Obtain explicit approval to apply the proposed npm environment policy (automatic review rejected the write).
+- [ ] Configure npm trusted publishing and publish/verify the prerelease (no npm authentication here).
+
+All available local checks pass: 174 full tests, 168 unit tests with 100% native
+line/branch/function coverage, 144 packed compatibility configurations across five
+entry points, six standard engine checks, and the documented vendor release checks.
+No upstream mutation or publication succeeded. The release environment templates
+remain unapplied after automatic approval review rejected their creation.

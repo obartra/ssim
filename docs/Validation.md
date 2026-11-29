@@ -46,8 +46,8 @@ statement coverage. Full IVC comparisons run in the separate `npm test` gate.
 
 Browser tests use actual Chromium, Firefox, and WebKit engines for both ESM and
 script builds, checking scores and full maps with a 1e-12 cross-engine tolerance.
-WebKit is a Safari-engine proxy, not a test of actual Safari releases. Edge and
-previous stable browser versions remain release-matrix responsibilities.
+WebKit is a Safari-engine proxy, not a test of actual Safari releases. Current and previous Chrome, Edge, and Firefox releases have additional vendor-build
+checks recorded below. Actual Safari remains a macOS release check.
 
 This cloud environment initially lacked WebKit system libraries. Local verification
 uses official Debian packages extracted under `/tmp`, an external wrapper preserving
@@ -72,3 +72,46 @@ They cover agreement content/version changes, unsigned/forged/stale statuses,
 archived/wrong repositories, and duplicate/inherited rulesets. No signature is
 fabricated. Real App installation/signing and ruleset activation remain owner work
 outside this local scope; see [Contributors](Contributors.md).
+
+## Vendor browser release checks (2026-11-29)
+
+The candidate passes against these official Linux vendor builds:
+
+| Browser            | Current stable | Previous stable | Runner                                |
+| ------------------ | -------------- | --------------- | ------------------------------------- |
+| Chrome for Testing | 158.0.8127.88  | 157.0.8103.78   | Playwright, ESM/script                |
+| Microsoft Edge     | 158.0.4370.45  | 157.0.4341.60   | Playwright, ESM/script                |
+| Firefox            | 161.0          | 160.0.1         | Mozilla WebDriver, 35 cases per build |
+
+`browser-results.json` records versions, artifact URLs/hashes, and results. Edge and
+Firefox archives were checked against published vendor hashes. Chrome artifacts came
+from the official Chrome for Testing metadata and have their downloaded SHA-256
+recorded. All browsers/drivers were unpacked under /tmp; no system browser was replaced.
+The standard Chromium/Firefox/WebKit engine suite remains separate.
+
+Optional installed vendor builds can be selected without changing the library:
+
+```sh
+SSIM_CHROME_EXECUTABLE=/path/to/chrome npm run test:browser
+SSIM_EDGE_EXECUTABLE=/path/to/msedge npm run test:browser
+npm run test:webdriver -- --browser firefox --driver /path/to/geckodriver --binary /path/to/firefox
+```
+
+The WebDriver runner serves only local fixture assets and uses vendor W3C commands.
+It checks all four algorithms, grayscale/downsampling settings, full maps, malformed
+options, and independent 181/182/256-window constant-image formulas in both builds.
+It was exercised in actual Edge and both Firefox releases. It adds no npm dependency.
+
+For actual Safari on a Mac, enable Apple's test driver once, then run:
+
+```sh
+safaridriver --enable
+npm run build
+npm run test:safari
+```
+
+See [Apple's WebDriver setup](https://developer.apple.com/documentation/safari-developer-tools/macos-enabling-webdriver).
+The prepared macOS CI job uses this command. This Linux host cannot run Safari;
+that job and the prepared Windows/macOS package jobs have not run remotely.
+The Windows package checker now invokes npm's JS entry point through Node, avoiding
+execution of the Windows .cmd shim with execFileSync.

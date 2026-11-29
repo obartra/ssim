@@ -16,7 +16,9 @@
     "test:coverage": "node --experimental-strip-types --test --experimental-test-isolation=none --test-concurrency=1 --experimental-test-coverage --test-coverage-include=\"dist/**/*.js\" --test-coverage-exclude=\"dist/ssim.web.js\" --test-coverage-lines=100 --test-coverage-branches=100 --test-coverage-functions=100 \"spec/unit/**/*.spec.ts\"",
     "research": "node scripts/research.mjs",
     "release:check": "node scripts/release-check.mjs",
-    "contributors": "node scripts/setup-contributors.mjs"
+    "contributors": "node scripts/setup-contributors.mjs",
+    "test:safari": "node scripts/test-webdriver.mjs --browser safari",
+    "test:webdriver": "node scripts/test-webdriver.mjs"
   },
   "repository": {
     "url": "https://github.com/obartra/ssim.git",
