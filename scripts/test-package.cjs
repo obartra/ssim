@@ -210,6 +210,23 @@ async function main() {
       ],
       { cwd: directory }
     )
+    // Run the actual README quick start from an installed consumer, so its
+    // package-name import and documented score/map dimensions stay executable.
+    const readme = readFileSync(join(root, 'README.md'), 'utf8').replace(
+      /\r\n/g,
+      '\n'
+    )
+    const quickStart = readme
+      .split('## Quick start\n')[1]
+      ?.split('\n## ')[0]
+      ?.match(/```js\n([\s\S]*?)```/)?.[1]
+    assert(quickStart, 'README quick start must contain runnable JavaScript')
+    const quickStartOutput = execFileSync(
+      process.execPath,
+      ['--input-type=module', '-e', quickStart],
+      { cwd: directory, encoding: 'utf8' }
+    )
+    assert.deepEqual(quickStartOutput.trim().split(/\r?\n/), ['1', '6 6'])
     const esmConsumer = join(directory, 'consumer.mts')
     const cjsConsumer = join(directory, 'consumer.cts')
     writeFileSync(
@@ -236,7 +253,7 @@ async function main() {
       { cwd: directory, stdio: 'pipe' }
     )
     console.log(
-      `Packed package: ${cases} legacy numerical cases plus 3 author-profile configurations across ${implementations.length} entry points`
+      `Packed package: ${cases} legacy numerical cases plus 3 author-profile configurations across ${implementations.length} entry points; literal README quick start passed`
     )
   } finally {
     rmSync(directory, { recursive: true, force: true })

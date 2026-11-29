@@ -100,6 +100,12 @@ The literal Node/Sharp file example was also executed on opaque 16×24 PNG input
 It preserved both decoded dimensions and returned the independent constant-image
 score 0.8018927660613532. No library code or original image/reference fixture changed.
 
+A subsequent README pass added the missing `gaussian` row to the algorithm chooser
+and explicit local-candidate installation instructions, linked from wiki Home.
+The installed-package gate now executes the literal README quick start and checks
+its score and map dimensions on Node 22, 24 and 26. The wiki plan also reflects the
+committed Home/Sidebar/Footer sources and supported synchronization commands.
+
 Equation markup follows GitHub's [documented wiki math support](https://github.blog/changelog/2022-08-09-wikis-now-support-math-and-mermaid-diagrams/).
 This audit checks source structure and runnable examples locally; it does not claim
 a hosted screenshot/rendering check of the unpublished pages.

@@ -10,7 +10,9 @@ and 4.x behavior are not available by installing 3.5.0. Nothing in this local wi
 refresh has been published.
 
 For installation and a first complete call, start with the
-[README quick start](../../README.md#quick-start). Then choose the task below.
+[README quick start](../../README.md#quick-start). To use the new profile now,
+[build and install the local candidate](../../README.md#try-the-candidate-locally).
+Then choose the task below.
 
 ## Start with the task
 

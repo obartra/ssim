@@ -305,3 +305,11 @@ closed-form score. Lint, source/test typing and actionlint pass. The core bundle
 remains 4225b674; no algorithm, source image or scientific golden changed. This
 content audit is a scoped completion statement, not a claim that further design,
 performance, release or documentation improvements are impossible. All edits stay local.
+
+README follow-up: the chooser now lists all five profiles, candidate installation
+uses an explicit local tarball, and browser build guidance distinguishes stable
+3.5.0 from the candidate. The packed-package gate executes the literal README quick
+start and verifies the documented score/map dimensions on Node 22, 24 and 26;
+all 144 legacy configurations and three author-profile configurations still pass
+across five entry points. Wiki Home links the candidate instructions, and the wiki
+plan describes the committed sources/checks. No runtime algorithm or dependency changed.

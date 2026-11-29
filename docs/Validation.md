@@ -127,7 +127,10 @@ the 1e-12 compatibility tolerance. The full suite now passes 118 tests; 112 unit
 also pass on Node 22.14 and Node 26.13.1. Native library coverage remains 100%.
 
 The README quick start, Sharp file loader, and bundled browser Canvas example were
-executed against a clean installed candidate. Both file/browser examples match the
+executed against a clean installed candidate. The literal README quick-start code
+is now part of `test:package`: it runs by package name in a temporary installed
+consumer and asserts its documented score and map dimensions. This gate passes on
+Node 22, 24 and 26. Both file/browser examples match the
 independent constant-image luminance formula. Comparison dependencies live in a
 separate private package and are explicitly excluded by the packed-package check.
 [Comparison](Comparison.md) records the separate performance methodology and limits;
