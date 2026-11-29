@@ -17,23 +17,22 @@ Save as `compare.mjs`, then run `node compare.mjs first.png second.png`:
 import sharp from 'sharp'
 import { ssim } from 'ssim.js'
 
-async function readPixels(path) {
-  const { data, info } = await sharp(path)
+async function readPixels(file) {
+  const { data, info } = await sharp(file)
     .rotate()
     .toColourspace('srgb')
     .ensureAlpha()
     .raw()
     .toBuffer({ resolveWithObject: true })
-  return {
-    width: info.width,
-    height: info.height,
-    data: new Uint8ClampedArray(data),
-  }
+  return { width: info.width, height: info.height, data }
 }
 
-const [first, second] = await Promise.all(process.argv.slice(2).map(readPixels))
-if (!first || !second) throw new Error('Provide two image paths')
-console.log(ssim(first, second).mssim)
+const files = process.argv.slice(2)
+if (files.length !== 2)
+  throw new Error('Usage: node compare.mjs before.png after.png')
+
+const [before, after] = await Promise.all(files.map(readPixels))
+console.log(ssim(before, after).mssim)
 ```
 
 This example compares RGB channels and ignores alpha, as the core algorithm does.

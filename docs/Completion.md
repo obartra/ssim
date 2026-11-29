@@ -81,3 +81,20 @@ line/branch/function coverage, 144 packed compatibility configurations across fi
 entry points, six standard engine checks, and the documented vendor release checks.
 No upstream mutation or publication succeeded. The release environment templates
 remain unapplied after automatic approval review rejected their creation.
+
+## README and comparison follow-up — 2026-11-29
+
+- [x] Reorganize README around runnable quick start, file/browser use, score/map interpretation, and library choice.
+- [x] Pin comparison libraries in an isolated private benchmark project; keep production dependencies at zero.
+- [x] Measure three isolated rounds on seven hashed fixtures, consuming returned maps and validating related adapters.
+- [x] Include native Rust, sparse-window SSIM, and pixel-count alternatives; bound all speed claims to measured workloads.
+- [x] Generate the comparison report/SVG and guard report updates against quick/stale-build/stale-lock data.
+- [x] Remove per-window Bezkrovny copies with exact score/map regressions and unchanged scientific fixtures.
+- [x] Verify actual README examples, 175 full tests, 169 unit cases on Node 22/24/26, 100% native coverage, packed consumers, and browser engines.
+- [x] Refresh local wiki/review/package artifacts. Remote release/approval blockers remain unchanged.
+
+The final map-consuming comparison shows lower median latency than the tested
+BlazeDiff JS dense-box path on all seven fixtures. Native Rust is faster on all
+seven dense comparisons. Pixel counts and sparse-window scores remain different
+workloads; there is no unqualified fastest-image-comparison claim. Raw samples,
+exact package versions, source/input hashes, and hardware accompany the README.

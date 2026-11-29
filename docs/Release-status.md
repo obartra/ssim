@@ -30,3 +30,8 @@ records remain historical. The candidate is still `ssim.js@4.0.0-next.0`.
 
 Nothing was pushed, merged, unarchived, or published. No signature was supplied on
 any contributor's behalf. No GitHub environment/CLA settings were changed.
+
+The later README/benchmark follow-up adds runnable usage examples, isolated pinned
+comparisons, a generated chart, and exact Bezkrovny allocation improvements. Its
+validation is 175 full tests, 169 unit cases with 100% native coverage, Node 22/24/26,
+packed consumers, and browser engines. Remote blockers above remain unchanged.

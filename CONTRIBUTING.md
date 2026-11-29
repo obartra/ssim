@@ -68,3 +68,11 @@ the built library so that the same JavaScript consumers receive is under test.
 The strip-types flag is explicit for early supported Node 22 releases. The native
 runner executes the module suite serially without process isolation, like the former
 in-band Jest setup. There is no custom Jest compatibility layer or loader.
+
+For comparisons with other libraries, run `npm ci --prefix benchmarks/competitors`,
+then `npm run benchmark:compare -- --output docs/benchmarks/comparison-node24.json`
+and `npm run benchmark:report`. Regenerate the SVG with Python/matplotlib using
+`scripts/plot-comparison.py`. Commit raw results, exact versions/settings, and the
+chart together. The comparison tools are isolated and never shipped. Distinguish
+sampling, metric, output, precision, and native/JS execution when describing wins;
+do not turn one machine's results into a universal fastest-library claim.

@@ -41,6 +41,10 @@ async function main() {
         `Missing ${name}`
       )
     }
+    assert(
+      !pack.files.some((file) => file.path.startsWith('benchmarks/')),
+      'Comparison tools must not ship in the library'
+    )
     writeFileSync(join(directory, 'package.json'), '{"private":true}')
     npm(
       [

@@ -1,5 +1,9 @@
 # Performance and numerical precision
 
+For the current multi-library benchmark, input/method differences, raw samples, and
+reproduction commands, see [Image-comparison benchmarks](Comparison.md). The local
+rolling-kernel numbers below are the earlier 2026-11-28 measurement.
+
 Build, then run `npm run benchmark`. It compares the current ESM implementation
 with pinned npm 3.5.0 using identical decoded RGBA fixtures and the default Weber
 algorithm/window. Decoding is excluded; validation, preparation, allocation, and
@@ -99,3 +103,13 @@ zero-copy in-process addon would require a separate benchmark. None is included.
 JavaScript remains the synchronous, zero-runtime-dependency implementation in Node
 and browsers. No server, hosted computation, automatic asset fetch, or native process
 is introduced by the library.
+
+## Bezkrovny allocation optimization
+
+The README/comparison follow-up removes two cropped arrays per Bezkrovny window
+and fuses the variance/covariance passes. Forward mean accumulation and reverse
+moment accumulation retain their original order; constants move out of the window
+loop. Scores and every map value remain exact against 3.5.0 across 108 combinations
+of rectangular/partial windows, fractional inputs, window sizes, and stability constants.
+Historical image/reference cases also pass unchanged. The current comparison includes
+this mode with downsampling disabled and labels its non-overlapping sampling explicitly.

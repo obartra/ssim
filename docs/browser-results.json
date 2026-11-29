@@ -88,5 +88,6 @@
     "largeWindowFormulaChecks": 3,
     "status": "passed"
   },
-  "actualSafari": "pending macOS CI; not available on this Linux host"
+  "actualSafari": "pending macOS CI; not available on this Linux host",
+  "candidateBundleSha256": "93958ce842a27b53387b2886468cd009be6696c36ad6b944dd545051ced0dffc"
 }

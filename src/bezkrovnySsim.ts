@@ -10,79 +10,62 @@
  *
  * @namespace bezkrovnySsim
  */
-import { average, variance, covariance } from './math'
-import { sub } from './matlab'
-import { Options, Matrix } from './types'
+import type { Options, Matrix } from './types'
 
-/**
- * Generates a SSIM map based on two input image matrices.
- *
- * Images must be a 2-Dimensional grayscale image
- *
- * This method produces a simliar output to `assets/ssim.m` (~1%) when running on Matlab. It's based
- * of Igor Bezkrovny's TypeScript implementation
- *
- * @method bezkrovnySsim
- * @param {Matrix} pixels1 - The reference matrix
- * @param {Matrix} pixels2 - The second matrix to compare against
- * @param {Options} options - The input options parameter
- * @returns {Matrix} ssim_map - A matrix containing the map of computed SSIMs
- * @public
- * @memberOf bezkrovnySsim
- */
+/** Non-overlapping SSIM windows, including partial windows at the image edges. */
 export function bezkrovnySsim(
   pixels1: Matrix,
   pixels2: Matrix,
   options: Options
 ) {
-  const { windowSize } = options
+  const { windowSize, bitDepth, k1, k2 } = options
   const width = Math.ceil(pixels1.width / windowSize)
   const height = Math.ceil(pixels1.height / windowSize)
-  const data = new Array(width * height)
-  let counter = 0
-
-  for (let y = 0; y < pixels1.height; y += windowSize) {
-    for (let x = 0; x < pixels1.width; x += windowSize) {
-      const windowWidth = Math.min(windowSize, pixels1.width - x)
-      const windowHeight = Math.min(windowSize, pixels1.height - y)
-
-      const values1 = sub(pixels1, x, windowHeight, y, windowWidth)
-      const values2 = sub(pixels2, x, windowHeight, y, windowWidth)
-
-      data[counter++] = windowSsim(values1, values2, options)
-    }
-  }
-  return { data, width, height }
-}
-
-/**
- * Generates the per-window ssim value
- *
- * @method windowSsim
- * @param {Matrix} values1 - The matrix of the ssim window to compute for image 1
- * @param {Matrix} values2 - The matrix of the ssim window to compute for image 2
- * @param {Options} options - The input options parameter
- * @returns {Number} ssim - The ssim value at the current window
- * @private
- * @memberOf bezkrovnySsim
- */
-function windowSsim(
-  { data: values1 }: Matrix,
-  { data: values2 }: Matrix,
-  { bitDepth, k1, k2 }: Options
-): number {
+  const data = new Array<number>(width * height)
   const L = 2 ** bitDepth - 1
   const c1 = (k1 * L) ** 2
   const c2 = (k2 * L) ** 2
-  const average1 = average(values1)
-  const average2 = average(values2)
-  const σSqx = variance(values1, average1)
-  const σSqy = variance(values2, average2)
-  const σxy = covariance(values1, values2, average1, average2)
-
-  const numerator = (2 * average1 * average2 + c1) * (2 * σxy + c2)
-  const denom1 = average1 ** 2 + average2 ** 2 + c1
-  const denom2 = σSqx + σSqy + c2
-
-  return numerator / (denom1 * denom2)
+  let counter = 0
+  for (let y = 0; y < pixels1.height; y += windowSize) {
+    for (let x = 0; x < pixels1.width; x += windowSize) {
+      const endX = Math.min(pixels1.width, x + windowSize)
+      const endY = Math.min(pixels1.height, y + windowSize)
+      const count = (endX - x) * (endY - y)
+      let sumX = 0,
+        sumY = 0
+      // Match the previous cropped-array mean's row-major accumulation order.
+      for (let row = y; row < endY; row++) {
+        for (let column = x; column < endX; column++) {
+          const offset = row * pixels1.width + column
+          sumX += pixels1.data[offset]
+          sumY += pixels2.data[offset]
+        }
+      }
+      const meanX = sumX / count,
+        meanY = sumY / count
+      let varianceX = 0,
+        varianceY = 0,
+        covariance = 0
+      // All three moments use the previous reverse accumulation order. Fuse
+      // their passes without allocating/copying two arrays for each window.
+      for (let row = endY - 1; row >= y; row--) {
+        for (let column = endX - 1; column >= x; column--) {
+          const offset = row * pixels1.width + column
+          const dx = pixels1.data[offset] - meanX
+          const dy = pixels2.data[offset] - meanY
+          varianceX += dx ** 2
+          varianceY += dy ** 2
+          covariance += dx * dy
+        }
+      }
+      varianceX /= count
+      varianceY /= count
+      covariance /= count
+      const numerator = (2 * meanX * meanY + c1) * (2 * covariance + c2)
+      const denom1 = meanX ** 2 + meanY ** 2 + c1
+      const denom2 = varianceX + varianceY + c2
+      data[counter++] = numerator / (denom1 * denom2)
+    }
+  }
+  return { data, width, height }
 }

@@ -115,3 +115,17 @@ The prepared macOS CI job uses this command. This Linux host cannot run Safari;
 that job and the prepared Windows/macOS package jobs have not run remotely.
 The Windows package checker now invokes npm's JS entry point through Node, avoiding
 execution of the Windows .cmd shim with execFileSync.
+
+## README and comparison follow-up
+
+The allocation-free Bezkrovny kernel preserves exact published maps across 108
+configurations, including fractional matrices, 1×1 images, partial windows, and
+zero stability constants. The full suite now passes 175 tests; 169 unit cases
+also pass on Node 22.14 and Node 26.13.1. Native library coverage remains 100%.
+
+The README quick start, Sharp file loader, and bundled browser Canvas example were
+executed against a clean installed candidate. Both file/browser examples match the
+independent constant-image luminance formula. Comparison dependencies live in a
+separate private package and are explicitly excluded by the packed-package check.
+[Comparison](Comparison.md) records the separate performance methodology and limits;
+no timing threshold is part of the correctness suite.

@@ -1,6 +1,6 @@
 {
   "name": "ssim.js",
-  "description": "JavaScript implementation of the SSIM algorithm",
+  "description": "Fast structural image similarity and local SSIM maps for Node.js and browsers",
   "main": "dist/index.js",
   "version": "4.0.0-next.0",
   "scripts": {
@@ -10,7 +10,7 @@
     "test:package": "node scripts/test-package.cjs",
     "test:browser": "playwright test",
     "lint": "eslint .",
-    "format": "prettier --write src spec scripts docs \"*.md\" \"*.json\" \"*.mjs\" \"*.cjs\" \".github/workflows/*.yml\"",
+    "format": "prettier --write src spec scripts docs benchmarks \"*.md\" \"*.json\" \"*.mjs\" \"*.cjs\" \".github/workflows/*.yml\"",
     "prepack": "npm run build",
     "benchmark": "node scripts/benchmark.mjs",
     "test:coverage": "node --experimental-strip-types --test --experimental-test-isolation=none --test-concurrency=1 --experimental-test-coverage --test-coverage-include=\"dist/**/*.js\" --test-coverage-exclude=\"dist/ssim.web.js\" --test-coverage-lines=100 --test-coverage-branches=100 --test-coverage-functions=100 \"spec/unit/**/*.spec.ts\"",
@@ -18,7 +18,9 @@
     "release:check": "node scripts/release-check.mjs",
     "contributors": "node scripts/setup-contributors.mjs",
     "test:safari": "node scripts/test-webdriver.mjs --browser safari",
-    "test:webdriver": "node scripts/test-webdriver.mjs"
+    "test:webdriver": "node scripts/test-webdriver.mjs",
+    "benchmark:compare": "node benchmarks/competitors/compare.mjs",
+    "benchmark:report": "node benchmarks/competitors/report.mjs"
   },
   "repository": {
     "url": "https://github.com/obartra/ssim.git",
@@ -32,7 +34,11 @@
     "compare",
     "structural",
     "similarity",
-    "processing"
+    "processing",
+    "perceptual",
+    "visual-regression",
+    "typescript",
+    "browser"
   ],
   "author": "Oscar Bartra",
   "license": "MIT",
