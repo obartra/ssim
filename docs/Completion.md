@@ -428,3 +428,45 @@ median/error aggregate; all 11 research ownership/recomputation tests pass. Lint
 20 wiki source/link checks, three wiki workflow tests, exact local wiki sync and
 repository Markdown file-target checks pass. Full runtime/consumer suites retain
 the preceding checkpoint evidence because runtime and packaged inputs are unchanged.
+
+## Measured applications and quality directions
+
+- [x] Add isolated current ODiff/Resemble/looks-same comparators; override obsolete optional Canvas and audit the lockfile.
+- [x] Run 704 application pairs with three recomputations per tool, immutable-input checks and source/native fingerprints.
+- [x] Evaluate two screenshot policies, aligned duplicate verification and actual JPEG byte/SSIM selection with distinct calibration/evaluation sources.
+- [x] Implement O(width × height) sliding regional diagnostics and compare with exhaustive mathematical tests.
+- [x] Measure four fixed quality profiles on all 964 existing human-rated distorted images; disclose invalid outputs and common-record coverage.
+- [x] Independently verify classifications, AUROCs and SciPy ranks; retain paired content bootstrap intervals and source-checked illustrations.
+- [x] Document measured applications and limits in README and the 21-page local wiki; keep all runtime algorithms/dependencies unchanged.
+
+Under the lossless screenshot policy, default mean detects 40/112 planted defects;
+16×16 regional aggregation detects 96/112, both with 0/32 evaluation false alarms.
+The remaining misses are equal-luminance color changes. Regional RGB alone and the
+hybrid both detect 112/112, as do the dedicated pixel tools in this simple policy;
+this pilot demonstrates no superiority or incremental hybrid benefit. Default
+SSIM separates the constructed duplicate cases perfectly, but so do most other
+continuous metrics: harder real-world negatives remain necessary. Across 24 JPEG
+thumbnail sweeps, a .99 SSIM constraint saves median 38.2% of bytes against JPEG
+quality .99; this is not an independent human-acceptability guarantee.
+
+The pinned native MS-SSIM has LIVE/IVC Spearman .950811/.859713 against canonical
+.947904/.901820. Fixed Lab/chroma variants perform worse; Lab/MAD yields 21 invalid
+LIVE outputs, reported explicitly. The full available and common-finite samples
+are both retained; bootstrap comparisons condition on fixed choices and existing
+data. No new algorithm is promoted on these results. Next evidence requires a
+separate human-rated corpus and labeled real-site defects/nuisance captures; the
+controlled synthetic probes cannot establish universal perceptual quality.
+
+All 18 research tests (seven new, eleven existing) and three wiki workflow tests
+pass. Report generators recompute raw aggregates; source/binary hashes, 21 wiki
+sources/links and exact local synchronization pass. Core bundle remains 89e08cd7
+and consumer dependencies remain zero. Full runtime/browser validation retains
+the preceding unchanged-code evidence; packaging is refreshed for README changes.
+See [applications](Applications.md) and [quality directions](Quality-directions.md).
+
+Final follow-up checks: lint, 18 research cases, all three wiki workflow cases,
+21 managed wiki sources/synchronization and repository Markdown targets pass.
+Installed consumers retain all 144 legacy and three author-profile configurations
+across five entry points; the literal README quick start passes. The refreshed
+consumer tarball is 96,206 bytes (420,143 unpacked), with all research/benchmark
+dependencies and reports excluded. No remote writes occurred.

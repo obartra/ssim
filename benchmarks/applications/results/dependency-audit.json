@@ -1,0 +1,28 @@
+{
+  "date": "2026-11-29T22:48:16.900901+00:00",
+  "lockSha256": "689c120a854961821a9ab73b167f3b9df9ff2e8935a6adddb7885431222dd5de",
+  "audit": {
+    "auditReportVersion": 2,
+    "vulnerabilities": {},
+    "metadata": {
+      "vulnerabilities": {
+        "info": 0,
+        "low": 0,
+        "moderate": 0,
+        "high": 0,
+        "critical": 0,
+        "total": 0
+      },
+      "dependencies": {
+        "prod": 10,
+        "dev": 0,
+        "optional": 44,
+        "peer": 0,
+        "peerOptional": 0,
+        "total": 53
+      }
+    }
+  },
+  "consumerDependencies": 0,
+  "canvasOverride": "3.2.3"
+}

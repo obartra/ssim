@@ -16,7 +16,7 @@ local differences, in Node.js or the browser.
 
 <!-- BUNDLE_SIZE:END -->
 
-[Quick start](#quick-start) · [Image files](#compare-image-files) · [Browser loading](#load-images-in-a-browser) · [Interactive demo](demo/README.md) · [Performance](#performance) · [API](docs/Usage.md)
+[Quick start](#quick-start) · [Image files](#compare-image-files) · [Browser loading](#load-images-in-a-browser) · [Applications](#applications) · [Interactive demo](demo/README.md) · [Performance](#performance) · [API](docs/Usage.md)
 
 ## Quick start
 
@@ -117,6 +117,19 @@ console.log(mssim, ssim_map.width, ssim_map.height)
 The default returns the score without allocating a full local map. It still
 computes every required window with the same Gaussian weights and precision.
 
+## Applications
+
+| Task                                    | How SSIM helps                                                                                               | What else matters                                                               |
+| --------------------------------------- | ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------- |
+| Compression and image-processing checks | Measure structural change against the original; select the smallest encoded file meeting your quality target | Calibrate targets for your content; a score is not a human acceptance guarantee |
+| Screenshot diagnostics                  | Inspect a full-resolution map and its worst regions to find small structural defects                         | Add color/pixel checks when exact colors matter; calibrate nuisance tolerance   |
+| Aligned near-duplicate verification     | Compare a retrieved candidate with a reference after resizing/alignment                                      | Retrieval, crops, rotations and semantic matching need additional methods       |
+
+Our [measured application study](docs/Applications.md) includes 704 pairs,
+separate calibration/evaluation images, competing screenshot tools and explicit
+failure cases. Regional diagnostics retain the SSIM map but use different pooling;
+they are separate from the author-reference mean returned by default.
+
 ## Accuracy
 
 The default is the authors’ Gaussian profile: 11×11 windows, sigma 1.5, population
@@ -143,11 +156,11 @@ SSIM does not imply the best possible predictor of human preference on every dat
 
 Default Gaussian SSIM, including normal preparation and score calculation:
 
-| Implementation | 256×256 noise | 1024×768 local edit | 1920×1080 local edit |
-| --- | ---: | ---: | ---: |
-| SSIM.js default · score only | 4.34 ms | 11.89 ms | 24.76 ms |
-| BlazeDiff JS · score only | 10.01 ms | 44.41 ms | 122.68 ms |
-| BlazeDiff Rust · score only | 0.77 ms | 6.00 ms | 18.87 ms |
+| Implementation               | 256×256 noise | 1024×768 local edit | 1920×1080 local edit |
+| ---------------------------- | ------------: | ------------------: | -------------------: |
+| SSIM.js default · score only |       4.34 ms |            11.89 ms |             24.76 ms |
+| BlazeDiff JS · score only    |      10.01 ms |            44.41 ms |            122.68 ms |
+| BlazeDiff Rust · score only  |       0.77 ms |             6.00 ms |             18.87 ms |
 
 Same decoded RGBA inputs; preprocessing, numerical precision and returned output differ.
 Accuracy is validated independently against published scores, not inferred from speed.
@@ -164,11 +177,11 @@ For box-window comparisons, select `{ ssim: 'weber' }` explicitly:
 
 Full-resolution, dense 11×11 box windows (stride 1, mean pooling):
 
-| Implementation | 256×256 dense changes | 1024×768 local edit | 1920×1080 local edit |
-| --- | ---: | ---: | ---: |
-| SSIM.js Weber · numeric map | 1.41 ms | 16.44 ms | 43.32 ms |
-| BlazeDiff JS · score only | 2.59 ms | 34.57 ms | 94.42 ms |
-| BlazeDiff native Rust · Float32 map | 0.95 ms | 13.75 ms | 55.56 ms |
+| Implementation                      | 256×256 dense changes | 1024×768 local edit | 1920×1080 local edit |
+| ----------------------------------- | --------------------: | ------------------: | -------------------: |
+| SSIM.js Weber · numeric map         |               1.41 ms |            16.44 ms |             43.32 ms |
+| BlazeDiff JS · score only           |               2.59 ms |            34.57 ms |             94.42 ms |
+| BlazeDiff native Rust · Float32 map |               0.95 ms |            13.75 ms |             55.56 ms |
 
 ![Dense SSIM timings for SSIM.js, BlazeDiff JS and native Rust](docs/assets/comparison.svg)
 

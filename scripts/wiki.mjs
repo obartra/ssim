@@ -15,6 +15,7 @@ const guides = [
   'Node-and-Browsers',
   'Performance',
   'Comparison',
+  'Applications',
   'Validation',
   'Modernization',
   'Contributors',

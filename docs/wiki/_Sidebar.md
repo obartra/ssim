@@ -2,6 +2,7 @@
 
 - [Home](Home.md)
 - [Usage](../Usage.md)
+- [Measured applications](../Applications.md)
 - [Node, browser and worker examples](../Node-and-Browsers.md)
 - [FAQ](../FAQ.md)
 - [Migration](../Migration.md)

@@ -1,0 +1,107 @@
+{
+  "inputSha256": "67eaf850c611ea7ed5a147a05133c661048183710ebb9e4fc3c043ae2c7f89ad",
+  "analysisSha256": "dfbc62d3b65bd5cff0bba0f51321a86602c0d4da60060334adf6fdb364be6e53",
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "protocol": "500 paired source-content bootstrap samples, seed 20261129. Descriptive intervals conditional on these fixed metric choices; not new external confirmation, simultaneous intervals or a human study. Correlations compare a common finite subset and disclose exclusions.",
+  "results": {
+    "LIVE": {
+      "records": 779,
+      "commonFiniteRecords": 758,
+      "contentGroups": 29,
+      "nonfiniteByProfile": {
+        "author": 0,
+        "native-ms": 0,
+        "native-lab": 0,
+        "native-lab-mad": 21
+      },
+      "spearman": {
+        "author": 0.943773720852866,
+        "native-ms": 0.9468641048019365,
+        "native-lab": 0.9157262546935482,
+        "native-lab-mad": 0.9273375402709529
+      },
+      "availableSpearman": {
+        "author": {
+          "records": 779,
+          "spearman": 0.9479038007933525
+        },
+        "native-ms": {
+          "records": 779,
+          "spearman": 0.9508112721305987
+        },
+        "native-lab": {
+          "records": 779,
+          "spearman": 0.9220373404083885
+        },
+        "native-lab-mad": {
+          "records": 758,
+          "spearman": 0.9273375402709529
+        }
+      },
+      "pairedContentBootstrapDelta95": {
+        "native-ms": [
+          -0.0003572563331149441,
+          0.005994338022083269
+        ],
+        "native-lab": [
+          -0.03439912348879039,
+          -0.02158756902018783
+        ],
+        "native-lab-mad": [
+          -0.02287223213120685,
+          -0.009789612549267641
+        ]
+      }
+    },
+    "IVC": {
+      "records": 185,
+      "commonFiniteRecords": 185,
+      "contentGroups": 10,
+      "nonfiniteByProfile": {
+        "author": 0,
+        "native-ms": 0,
+        "native-lab": 0,
+        "native-lab-mad": 0
+      },
+      "spearman": {
+        "author": 0.9018199822084184,
+        "native-ms": 0.8597129727565029,
+        "native-lab": 0.8256393441791552,
+        "native-lab-mad": 0.851726980867745
+      },
+      "availableSpearman": {
+        "author": {
+          "records": 185,
+          "spearman": 0.9018199822084184
+        },
+        "native-ms": {
+          "records": 185,
+          "spearman": 0.8597129727565029
+        },
+        "native-lab": {
+          "records": 185,
+          "spearman": 0.8256393441791552
+        },
+        "native-lab-mad": {
+          "records": 185,
+          "spearman": 0.851726980867745
+        }
+      },
+      "pairedContentBootstrapDelta95": {
+        "native-ms": [
+          -0.0863351073994977,
+          -0.00446172630913022
+        ],
+        "native-lab": [
+          -0.13963178183483946,
+          -0.017474301016618416
+        ],
+        "native-lab-mad": [
+          -0.08678929607900424,
+          -0.014321437775969928
+        ]
+      }
+    }
+  }
+}

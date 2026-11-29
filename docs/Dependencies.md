@@ -57,3 +57,13 @@ Author-score export and subjective-correlation analysis optionally use the pinne
 `generate/reference-requirements.txt` environment (NumPy/SciPy and xlrd for the
 original filename/MOS spreadsheet). Python is not needed for the committed JSON
 fixtures, normal tests, the Node reference validator, or the library runtime.
+
+The application study isolates ODiff 4.5.0, Resemble.js 5.0.0 and looks-same 10.0.1
+under `benchmarks/applications`. Resemble's obsolete optional Canvas 2 is explicitly
+overridden to supported Canvas 3.2.3. The study's recorded npm audit reports zero
+known vulnerabilities ([recorded audit](../benchmarks/applications/results/dependency-audit.json));
+optional platform bindings are included in its lockfile.
+These tools and their transitive packages are development-only comparators, excluded
+from consumer builds/tarballs. The root eleven development packages and zero
+consumer dependencies are unchanged. See [the study](Applications.md) for API and
+timing-domain differences rather than assuming these packages do identical work.

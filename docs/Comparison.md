@@ -15,6 +15,11 @@ identical pixels. All timings are our own runs of the pinned implementations;
 the changing-pair workload is primary. It avoids treating a reference-reuse result
 as representative of every comparison.
 
+[Measured applications](Applications.md) evaluates planted screenshot defects,
+aligned duplicate verification and JPEG size/quality selection. It adds ODiff,
+Resemble.js and looks-same with separate calibration/evaluation content, and
+distinguishes task utility from raw throughput or author-reference fidelity.
+
 ## What was measured
 
 Warm decoded-RGBA API calls on identical input buffers. Image decoding, process startup,

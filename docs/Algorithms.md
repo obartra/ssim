@@ -36,7 +36,7 @@ did not show a reliable original-mode gain, so that probe was not adopted.
 | Option            | Local weights and locations                                    | Numerical details                                                                                                             |
 | ----------------- | -------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
 | `gaussian`        | Gaussian, sigma 1.5, every valid location                      | Author-reference MATLAB luminance and scale alignment; separable odd/direct even windows                                      |
-| `weber` (default) | Uniform square, every valid pixel location                     | Rounds downsampled luminance to integers; retains legacy 1/1024 variance/covariance truncation; rolling exact integer moments |
+| `weber`          | Uniform square, every valid pixel location                     | Rounds downsampled luminance to integers; retains legacy 1/1024 variance/covariance truncation; rolling exact integer moments |
 | `fast`            | Gaussian, sigma 1.5, every valid location                      | Separable filtering; an even requested window uses the next odd size                                                          |
 | `original`        | Gaussian, sigma 1.5, every valid location                      | Direct two-dimensional reference weights; supports even sizes as requested                                                    |
 | `bezkrovny`       | Uniform non-overlapping squares, including partial edge blocks | Exact byte moments for small default blocks, centered fallback otherwise; no fixed-point truncation; a coarse map             |
@@ -47,9 +47,10 @@ few bits. `weber` and `bezkrovny` share uniform weighting but differ in sampling
 edge coverage, and quantization. Uniform and Gaussian weighting do not generally
 produce equal scores. A smaller/faster map is a different amount of work.
 
-The default integer grayscale coefficients are `(77R + 150G + 29B + 128) >> 8`.
-The original grayscale option retains the rounded MATLAB coefficients. Alpha is
-ignored. Automatic downsampling averages **already converted grayscale bytes**,
+The default author profile uses MATLAB-compatible byte luminance. The legacy
+integer grayscale option uses `(77R + 150G + 29B + 128) >> 8`; the legacy
+original option retains the rounded MATLAB coefficients. Alpha is ignored.
+Automatic downsampling averages **already converted grayscale bytes**,
 with repeated-edge symmetric reflection, then Weber rounds its retained samples.
 Changing the order to average RGB first would change the algorithm's inputs.
 

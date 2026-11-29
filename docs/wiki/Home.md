@@ -13,14 +13,15 @@ MATLAB-compatible luminance and scale alignment. Consumers need no runtime depen
 
 ## Start with the task
 
-| Task                                                   | Read                                                                                                     |
-| ------------------------------------------------------ | -------------------------------------------------------------------------------------------------------- |
-| Compare decoded pixels and understand the result       | [Usage](../Usage.md)                                                                                     |
-| Load files, use Canvas, or move work off the UI thread | [Node and browsers](../Node-and-Browsers.md)                                                             |
-| Choose a reference-faithful or compatible profile      | [Algorithms](../Algorithms.md) and [FAQ](../FAQ.md)                                                      |
-| Check numerical correctness against the papers         | [Author-reference fidelity](../Reference-fidelity.md) and [Results validation](../Results-Validation.md) |
-| Compare throughput without mixing metrics              | [Library comparison](../Comparison.md) and [Performance](../Performance.md)                              |
-| Upgrade from the published package                     | [Migration](../Migration.md)                                                                             |
+| Task                                                     | Read                                                                                                     |
+| -------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| Compare decoded pixels and understand the result         | [Usage](../Usage.md)                                                                                     |
+| Load files, use Canvas, or move work off the UI thread   | [Node and browsers](../Node-and-Browsers.md)                                                             |
+| Choose a reference-faithful or compatible profile        | [Algorithms](../Algorithms.md) and [FAQ](../FAQ.md)                                                      |
+| Check numerical correctness against the papers           | [Author-reference fidelity](../Reference-fidelity.md) and [Results validation](../Results-Validation.md) |
+| Compare throughput without mixing metrics                | [Library comparison](../Comparison.md) and [Performance](../Performance.md)                              |
+| Evaluate screenshot, compression and duplicate workflows | [Measured applications](../Applications.md)                                                              |
+| Upgrade from the published package                       | [Migration](../Migration.md)                                                                             |
 
 ## Choose a profile
 

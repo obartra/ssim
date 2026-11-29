@@ -29,8 +29,8 @@ test('wiki synchronization detects drift and preserves unrelated local pages', a
   const directory = await mkdtemp(join(tmpdir(), 'ssim-wiki-review-'))
   try {
     const first = await syncWiki({ directory, write: true })
-    assert.equal(first.pages, 20)
-    assert.equal(first.changed.length, 20)
+    assert.equal(first.pages, 21)
+    assert.equal(first.changed.length, 21)
     await writeFile(
       join(directory, 'Personal-notes.md'),
       'Unrelated local notes\n'
