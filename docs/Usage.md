@@ -18,19 +18,19 @@ register images, detect objects, or compensate for shifts.
 
 ## Options
 
-| Option            | Default      | Accepted values / behavior                             |
-| ----------------- | ------------ | ------------------------------------------------------ |
-| `ssim`            | `'weber'`    | `'weber'`, `'bezkrovny'`, `'fast'`, `'original'`       |
-| `windowSize`      | `11`         | Local window size; use a positive integer              |
-| `k1`              | `0.01`       | Nonnegative first stability constant                   |
-| `k2`              | `0.03`       | Nonnegative second stability constant                  |
-| `bitDepth`        | `8`          | Channel bit depth used for the dynamic-range constants |
-| `downsample`      | `'original'` | `'original'`, `false`, or legacy `'fast'`              |
-| `maxSize`         | `256`        | Scale parameter used by original downsampling          |
-| `rgb2grayVersion` | `'integer'`  | `'integer'` or `'original'`                            |
+| Option            | Default      | Accepted values / behavior                                     |
+| ----------------- | ------------ | -------------------------------------------------------------- |
+| `ssim`            | `'weber'`    | `'gaussian'`, `'weber'`, `'bezkrovny'`, `'fast'`, `'original'` |
+| `windowSize`      | `11`         | Local window size; use a positive integer                      |
+| `k1`              | `0.01`       | Nonnegative first stability constant                           |
+| `k2`              | `0.03`       | Nonnegative second stability constant                          |
+| `bitDepth`        | `8`          | Channel bit depth used for the dynamic-range constants         |
+| `downsample`      | `'original'` | `'wang'`, `'original'`, `false`, or legacy `'fast'`            |
+| `maxSize`         | `256`        | Scale parameter used by original downsampling                  |
+| `rgb2grayVersion` | `'integer'`  | `'integer'`, `'original'`, or `'matlab'`                       |
 
 The default Weber implementation uses a fast approximation. Bezkrovny is another
-approximation. Original follows the reference MATLAB approach; fast uses an
+approximation. Original retains the historical MATLAB port; fast uses an
 optimized version of that approach. Do not assume equal scores across algorithms.
 For reference comparisons, select the algorithm and grayscale conversion explicitly.
 
@@ -95,3 +95,11 @@ actual kernel without changing its arithmetic or silently choosing another windo
 Large-window Weber comparisons use widened sum buffers in 4.x to prevent signed
 32-bit overflow. Scores for previously overflowing comparisons intentionally change;
 see [Migration](Migration.md) and [performance notes](Performance.md).
+
+## Author-reference profile
+
+Use `{ ssim: 'gaussian' }` to reproduce the authors' Gaussian SSIM configuration.
+This selects `rgb2grayVersion: 'matlab'` and `downsample: 'wang'` unless explicitly
+overridden. Existing option names and the Weber default retain legacy behavior.
+Explicit even Gaussian windows keep the requested size. See [Reference fidelity](Reference-fidelity.md)
+for the full published-score and numerical contract.

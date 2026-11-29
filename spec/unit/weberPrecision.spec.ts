@@ -1,3 +1,4 @@
+import { legacyOptions } from '../helpers/legacyOptions.ts'
 import { assertMapsClose } from '../helpers/statistics.ts'
 import { it } from 'node:test'
 import assert from 'node:assert/strict'
@@ -64,7 +65,7 @@ it('preserves the default-window scores and full maps on a large image', () => {
   }
   const b = { ...a, data: Uint8Array.from(a.data, (v) => (v + 11) % 256) }
   const actual = weberSsim(a, b, defaults)
-  const expected = legacyWeberSsim(a, b, defaults)
+  const expected = legacyWeberSsim(a, b, legacyOptions(defaults))
   assertMapsClose(actual, expected)
   assert(Math.abs(actual.mssim - expected.mssim) < 1e-12)
 })

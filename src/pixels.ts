@@ -2,6 +2,20 @@ import type { ImageData, ImageMatrix, Options } from './types'
 
 const littleEndian = new Uint8Array(new Uint32Array([1]).buffer)[0] === 1
 
+// First row of the inverse NTSC YIQ transform used by MATLAB rgb2gray.
+function grayMatlab(
+  rgba: ImageData['data'],
+  start: number,
+  output: Uint8Array
+) {
+  for (let p = 0, i = start * 4; p < output.length; p++, i += 4)
+    output[p] = Math.round(
+      0.298936021293775 * rgba[i] +
+        0.587043074451121 * rgba[i + 1] +
+        0.114020904255103 * rgba[i + 2]
+    )
+}
+
 function grayPacked(words: Uint32Array, start: number, output: Uint8Array) {
   for (let p = 0; p < output.length; p++) {
     const pixel = words[start + p]
@@ -91,7 +105,7 @@ function storeFractional(
 export function preparePixels(image: ImageData, options: Options): ImageMatrix {
   const { width: sourceWidth, height: sourceHeight, data: rgba } = image
   const factor =
-    options.downsample === 'original'
+    options.downsample === 'original' || options.downsample === 'wang'
       ? Math.round(
           Math.min(sourceWidth, sourceHeight) / (options.maxSize ?? 256)
         )
@@ -106,6 +120,11 @@ export function preparePixels(image: ImageData, options: Options): ImageMatrix {
         )
       : undefined
   if (factor <= 1) {
+    if (options.rgb2grayVersion === 'matlab') {
+      const data = new Uint8Array(sourceWidth * sourceHeight)
+      grayMatlab(rgba, 0, data)
+      return { data, width: sourceWidth, height: sourceHeight }
+    }
     if (options.ssim === 'original') {
       return {
         data: grayDoubles(rgba, packed, integer),
@@ -119,18 +138,27 @@ export function preparePixels(image: ImageData, options: Options): ImageMatrix {
     else grayOriginal(rgba, 0, data)
     return { data, width: sourceWidth, height: sourceHeight }
   }
-  const convert = packed
-    ? (start: number, output: Uint8Array) => grayPacked(packed, start, output)
-    : integer
-      ? (start: number, output: Uint8Array) => grayInteger(rgba, start, output)
-      : (start: number, output: Uint8Array) => grayOriginal(rgba, start, output)
+  const convert =
+    options.rgb2grayVersion === 'matlab'
+      ? (start: number, output: Uint8Array) => grayMatlab(rgba, start, output)
+      : packed
+        ? (start: number, output: Uint8Array) =>
+            grayPacked(packed, start, output)
+        : integer
+          ? (start: number, output: Uint8Array) =>
+              grayInteger(rgba, start, output)
+          : (start: number, output: Uint8Array) =>
+              grayOriginal(rgba, start, output)
   const width = Math.ceil(sourceWidth / factor),
     height = Math.ceil(sourceHeight / factor)
   const data =
     options.ssim === 'weber'
       ? new Uint8Array(width * height)
       : new Float64Array(width * height)
-  const padding = Math.floor(factor / 2),
+  const padding =
+      options.downsample === 'wang'
+        ? Math.floor((factor - 1) / 2)
+        : Math.floor(factor / 2),
     coefficient = 1 / (factor * factor)
   const columns = new Int32Array(width * factor)
   for (let x = 0; x < columns.length; x++) {

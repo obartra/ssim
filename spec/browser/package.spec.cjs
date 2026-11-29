@@ -2,6 +2,7 @@ const { test, expect } = require('@playwright/test')
 const { readFileSync } = require('node:fs')
 const { resolve } = require('node:path')
 const baseline = require('ssim-legacy')
+const candidate = require('../../dist/index.js')
 
 for (const format of ['esm', 'script']) {
   test(`${format} matches reference scores and maps`, async ({ page }) => {
@@ -24,6 +25,17 @@ for (const format of ['esm', 'script']) {
         options
       )
       return { options, mssim: result.mssim, ssim_map: result.ssim_map }
+    })
+    const referenceOptions = { ssim: 'gaussian', maxSize: 12 }
+    const referenceResult = candidate.ssim(
+      { ...a, data: new Uint8Array(a.data) },
+      { ...b, data: new Uint8Array(b.data) },
+      referenceOptions
+    )
+    expected.push({
+      options: referenceOptions,
+      mssim: referenceResult.mssim,
+      ssim_map: referenceResult.ssim_map,
     })
     await page.route('https://ssim.test/**', async (route) => {
       const name = new URL(route.request().url()).pathname.slice(1)

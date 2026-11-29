@@ -49,3 +49,10 @@ and all available standard/vendor browser gates. Three-round Node, scientific,
 and browser/Canvas tracks cover all modes; `fast` remains faster than `original`
 in every matched case and is retained. See [All-mode optimization](All-mode-optimization.md).
 No remote activation or publication was performed.
+
+The author-reference follow-up adds `gaussian`, validated against all 1,167
+published LIVE/IVC records within 7.25e-14, with matching published subjective
+correlations. It passes 114 full tests and 108 unit cases with 100% native coverage,
+packed profiles and available browsers. Defaults remain compatible; canonical
+fidelity is explicit. [Reference fidelity](Reference-fidelity.md) records the
+preexisting port discrepancies, correction, and comparison limits.

@@ -83,7 +83,7 @@ The candidate passes against these official Linux vendor builds:
 | ------------------ | -------------- | --------------- | ------------------------------------- |
 | Chrome for Testing | 158.0.8127.88  | 157.0.8103.78   | Playwright, ESM/script                |
 | Microsoft Edge     | 158.0.4370.45  | 157.0.4341.60   | Playwright, ESM/script                |
-| Firefox            | 161.0          | 160.0.1         | Mozilla WebDriver, 35 cases per build |
+| Firefox            | 161.0          | 160.0.1         | Mozilla WebDriver, 37 cases per build |
 
 `browser-results.json` records versions, artifact URLs/hashes, and results. Edge and
 Firefox archives were checked against published vendor hashes. Chrome artifacts came
@@ -123,7 +123,7 @@ execution of the Windows .cmd shim with execFileSync.
 The centered Bezkrovny path preserves exact published maps across 108
 configurations, including fractional matrices, 1×1 images, partial windows, and
 zero stability constants. The byte-block shortcut is separately compared within
-the 1e-12 compatibility tolerance. The full suite now passes 108 tests; 102 unit cases
+the 1e-12 compatibility tolerance. The full suite now passes 114 tests; 108 unit cases
 also pass on Node 22.14 and Node 26.13.1. Native library coverage remains 100%.
 
 The README quick start, Sharp file loader, and bundled browser Canvas example were
@@ -171,3 +171,19 @@ and 102 unit cases preserve 100% native coverage. Separate complete-call tracks
 cover Node, both grayscale conversions, all browser algorithms, independent
 scikit-image filters, and public scalar/SIMD Canvas APIs. Benchmarks remain outside
 CI timing assertions; scientific sources and requirements are fingerprinted.
+
+## Author-published reference gate
+
+The [reference-fidelity study](Reference-fidelity.md) adds independent published
+LIVE/IVC goldens and a corrected `gaussian` profile. These are separate from
+compatibility with 3.5.0 and the historical Octave recreation. Run
+`npm run validate:reference -- --output /tmp/reference.json` for the full gate,
+or add `--competitors` after installing the isolated benchmark project. Source
+MAT hashes and filename/MOS ordering are verified before decoding. The new
+profile also has independent centered full-map moment, preparation-origin,
+zero-constant and even-window regressions; all five packed entry points and
+three browser engines exercise it. Existing numerical fixtures are unchanged.
+
+The final author-reference candidate passes 114 full tests and 108 unit cases
+with 100% native coverage on Node 22/24/26. CI and the guarded manual release
+workflow now require the full author-score gate in addition to legacy compatibility.

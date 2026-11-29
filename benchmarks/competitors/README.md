@@ -57,3 +57,11 @@ reflected full map (valid-crop mean), unlike the candidate's valid map. Canvas
 comparisons include getImageData and WASM copying; its initialization-only Buffer
 shim and dedicated scalar/SIMD builds are recorded. Outputs/precision differ.
 See docs/All-mode-optimization.md for results and the discarded candidates.
+
+The author-reference profile is now included in the main isolated throughput run.
+`npm run validate:reference -- --competitors --output /tmp/reference.json` separately
+checks 1,167 unmodified published LIVE/IVC scores. Optional analysis uses
+`generate/reference-requirements.txt`; `npm run benchmark:report-reference` refreshes
+fidelity/opinion/speed claims only when reports match the current source bundle,
+fixtures and lockfile. See `docs/Reference-fidelity.md`. The earlier all-mode paired
+tracks are historical evidence for commit 9882415, not the canonical-profile run.

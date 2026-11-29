@@ -34,6 +34,7 @@ jobs:
       - run: npm ci
       - run: npm run build
       - run: npm run validate:corpus -- --output /tmp/ssim-corpus.json
+      - run: npm run validate:reference -- --output /tmp/ssim-author-reference.json
 
   browsers:
     runs-on: ubuntu-latest

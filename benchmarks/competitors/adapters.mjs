@@ -48,6 +48,17 @@ function grayscale(image) {
 }
 export const adapters = [
   ssimAdapter(
+    'ssim-author',
+    'SSIM.js candidate · author Gaussian',
+    {
+      group: 'automatic',
+      sampling:
+        'author-reference Gaussian, MATLAB luminance and aligned scale selection',
+      output: 'mean + numeric map',
+    },
+    (a, b) => () => current(a, b, { ssim: 'gaussian' })
+  ),
+  ssimAdapter(
     'ssim-default',
     'SSIM.js candidate · default',
     {

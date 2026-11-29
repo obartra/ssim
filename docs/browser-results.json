@@ -14,7 +14,10 @@
       "source": "https://storage.googleapis.com/chrome-for-testing-public/158.0.8127.88/linux64/chrome-linux64.zip",
       "sha256": "59e3b43f8b3aaa292238fbdcfb36a93127debd53e212510dcdc2cc8812b4b57e",
       "runner": "Playwright",
-      "cases": ["esm", "script"],
+      "cases": [
+        "esm",
+        "script"
+      ],
       "status": "passed"
     },
     {
@@ -24,7 +27,10 @@
       "source": "https://storage.googleapis.com/chrome-for-testing-public/157.0.8103.78/linux64/chrome-linux64.zip",
       "sha256": "9223832977a13db3646201b1341c1f9cf08afa3ceae92540116d7b0c062364fb",
       "runner": "Playwright",
-      "cases": ["esm", "script"],
+      "cases": [
+        "esm",
+        "script"
+      ],
       "status": "passed"
     },
     {
@@ -34,7 +40,10 @@
       "sha256": "cff51a8f3f86515ac406aa0fdd59cf74bd35b4e5a497fd40fdd8df92fa34f91c",
       "reportedVersion": "Microsoft Edge 158.0.4370.45 unknown",
       "runner": "Playwright",
-      "cases": ["esm", "script"],
+      "cases": [
+        "esm",
+        "script"
+      ],
       "status": "passed",
       "browser": "MicrosoftEdge"
     },
@@ -45,7 +54,10 @@
       "sha256": "492b2d336d9c337814db72c51293807038ee0104654427f283fd344bca17c500",
       "reportedVersion": "Microsoft Edge 157.0.4341.60 unknown",
       "runner": "Playwright",
-      "cases": ["esm", "script"],
+      "cases": [
+        "esm",
+        "script"
+      ],
       "status": "passed",
       "browser": "MicrosoftEdge"
     },
@@ -57,8 +69,11 @@
       "sha256": "3e9b1e5132d7b53b1ad968c7300281e90e6a0ef57d0656b1516202d686d25733",
       "platform": "linux",
       "userAgent": "Mozilla/5.0 (X11; Linux x86_64; rv:161.0) Gecko/20100101 Firefox/161.0",
-      "casesPerBuild": 35,
-      "builds": ["esm", "script"],
+      "casesPerBuild": 37,
+      "builds": [
+        "esm",
+        "script"
+      ],
       "largeWindowFormulaChecks": 3,
       "status": "passed"
     },
@@ -70,8 +85,11 @@
       "sha256": "844d8a77aa4672a08ded949b6206f84d91bb82f6637c090fd58c3126e9d44119",
       "platform": "linux",
       "userAgent": "Mozilla/5.0 (X11; Linux x86_64; rv:160.0) Gecko/20100101 Firefox/160.0",
-      "casesPerBuild": 35,
-      "builds": ["esm", "script"],
+      "casesPerBuild": 37,
+      "builds": [
+        "esm",
+        "script"
+      ],
       "largeWindowFormulaChecks": 3,
       "status": "passed"
     }
@@ -81,17 +99,28 @@
     "version": "158.0.4370.45",
     "platform": "linux",
     "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
-    "casesPerBuild": 35,
-    "builds": ["esm", "script"],
+    "casesPerBuild": 37,
+    "builds": [
+      "esm",
+      "script"
+    ],
     "largeWindowFormulaChecks": 3,
     "status": "passed"
   },
   "actualSafari": "pending macOS CI; not available on this Linux host",
-  "candidateBundleSha256": "1d6190dfee377445d5bf096eabbe00039bad9e488e09dc4fa69cdd1ef13b6d3d",
+  "candidateBundleSha256": "4225b67448fac0ac1b4861f95fce59f1706c220ae9973632ee28905073f1ccab",
   "standardEngines": {
-    "engines": ["Chromium", "Firefox", "WebKit"],
-    "formats": ["esm", "script"],
+    "engines": [
+      "Chromium",
+      "Firefox",
+      "WebKit"
+    ],
+    "formats": [
+      "esm",
+      "script"
+    ],
     "status": "passed",
     "checks": 6
-  }
+  },
+  "authorProfile": "gaussian checked in ESM/script through Chromium/Firefox/WebKit and vendor builds; WebDriver suite adds 2 author-profile configurations"
 }

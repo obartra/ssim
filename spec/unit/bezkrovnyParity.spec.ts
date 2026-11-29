@@ -1,3 +1,4 @@
+import { legacyOptions } from '../helpers/legacyOptions.ts'
 import { it } from 'node:test'
 import assert from 'node:assert/strict'
 import { bezkrovnySsim } from '../../dist/bezkrovnySsim.js'
@@ -34,7 +35,7 @@ it('preserves every Bezkrovny map value across fractional inputs and partial win
         const options = { ...defaults, windowSize, k1, k2 }
         assert.deepEqual(
           bezkrovnySsim(a, b, options),
-          legacy(a, b, options),
+          legacy(a, b, legacyOptions(options)),
           `${width}x${height} window ${windowSize}`
         )
       }

@@ -191,3 +191,57 @@ cases improve in all four modes, with engine-specific regressions retained in th
 report. No new local blocker or unfinished implementation item remains. Prior
 external access/platform/activation steps are unchanged, and no remote write or
 publication was performed. The original periodic automation remains disabled.
+
+## Author-reference fidelity — 2026-11-29
+
+- [x] Verify primary MATLAB source and published LIVE/IVC score files against author downloads, byte for byte.
+- [x] Trace the historical even-box sampling-origin mismatch and rounded luminance coefficients independently.
+- [x] Add an explicit `gaussian` author profile, keeping existing modes/defaults and their historical outputs compatible.
+- [x] Cover aligned preparation, explicit even Gaussian windows, piecewise zero-constant handling, published-score regressions, and centered full-map moments independently.
+- [x] Complete all 1,167 published author-score comparisons, competitor accuracy and human-opinion correlation analysis.
+- [x] Measure final author Gaussian throughput against relevant JavaScript/native alternatives.
+- [x] Finish final runtime/package/browser gates, documentation/wiki, and local review artifacts.
+
+2026-11-29 15:46 UTC checkpoint: the legacy Gaussian path differs from author
+LIVE scores by up to 0.04696. A phase-correct imfilter origin and precise MATLAB
+luminance coefficients remove the discrepancy in the probe cases. The new
+`gaussian` profile selects those settings and the separable kernel; it also honors
+the author's piecewise equation when constants vanish. Existing defaults remain
+compatible. Primary MATLAB and both published score MAT files are byte-identical
+to the author downloads. 113 full tests and 107 unit cases pass with 100% native
+coverage; a further independent centered-map regression is added. Full reference
+validation (including competitor public pipelines) is running; final speed and
+release artifact refresh follow. All work remains local.
+
+2026-11-29 15:51 UTC checkpoint: all 1,167 author-published LIVE/IVC records pass
+(maximum mean-score error 7.25e-14; mean absolute error 6.01e-15). Both published
+subjective correlations reproduce exactly at recorded precision: LIVE SRCC/KRCC
+0.9479038/0.7962907, IVC 0.9018200/0.7223055. IVC order is recovered from original
+MOS.xls Sheet2 and independently checked against every supplied opinion value.
+The legacy Gaussian profile has maximum IVC drift 0.1216 and SRCC 0.8442. Source
+goldens remain unmodified. 114 full tests and 108 unit cases pass with 100% native
+coverage; packed consumers and available standard/vendor browsers pass. Final
+17-profile isolated throughput rounds are running; docs/wiki/artifacts follow.
+
+2026-11-29 16:00 UTC checkpoint: full three-round isolated throughput completes
+17 profiles on seven fixtures. The author Gaussian profile beats tested BlazeDiff
+JS Gaussian on 7/7 (1.39–4.32x); native Rust Gaussian is faster on 7/7. Legacy
+compatibility is rechecked on 269 stratified pairs, both grayscale versions and
+all four old modes, with no mismatch beyond the existing tolerance. Browser
+WebDriver now includes two author-profile configurations (37 per build), passing
+both Firefox versions and Edge alongside current/previous Chrome/Edge and all
+standard engines. Final declaration/coverage/package checks, wiki sync and artifact
+refresh are in progress. No source data, remote state or publication changed.
+
+2026-11-29 16:03 UTC final checkpoint: author-reference scope is complete locally. All
+1,167 published scores pass within 7.25e-14, both published opinion correlations
+reproduce, all 17 benchmark profiles complete, and the current-bundle legacy
+stratified corpus passes. Full suite 114, unit cases 108, native coverage 100%,
+Node 22/24/26, 144 legacy plus three author-profile packed configurations across
+five entry points, all standard/vendor browser gates, expanded WebDriver, typing,
+lint, workflow/release guards, figure/link checks and matching-bundle report guards
+pass. Local wiki, package, source patches/bundles and review summary are refreshed.
+No unfinished local author-reference item remains. Defaults and legacy names stay
+compatible; use `gaussian` for the canonical reference profile. Remote access,
+protected-environment approval, actual Safari/hosted jobs and publication remain
+the previously documented external steps; no remote mutation was performed.

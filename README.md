@@ -8,9 +8,10 @@ Use it for visual regression testing, compression checks, and comparing image-pr
 - **Score + local map** in one synchronous call.
 - **Node, browsers, and TypeScript** with the same RGBA input shape.
 - **Zero runtime dependencies**, native binaries, or WASM initialization.
-- **Four algorithms** for dense maps, coarse windows, and reference comparisons.
+- **Author-reference Gaussian profile** verified against 1,167 published LIVE/IVC scores (4.x candidate).
+- **Four legacy algorithms** for compatible dense maps and coarse windows.
 
-[Quick start](#quick-start) · [Compare files](#compare-two-image-files) · [Browsers](#use-in-a-browser) · [Performance](#performance) · [Choose a library](#which-library-fits-your-task) · [API](#api) · [Algorithm equivalence](docs/Algorithms.md)
+[Quick start](#quick-start) · [Compare files](#compare-two-image-files) · [Browsers](#use-in-a-browser) · [Performance](#performance) · [Choose a library](#which-library-fits-your-task) · [API](#api) · [Reference fidelity](docs/Reference-fidelity.md) · [Algorithm equivalence](docs/Algorithms.md)
 
 > This README describes the **unreleased 4.x candidate** (Node 22.14+ and evergreen browsers).
 > `npm install ssim.js` currently installs stable **3.5.0**. The examples below use the shared API;
@@ -116,6 +117,24 @@ SSIM is **not a percentage or a universal pass/fail threshold**. Choose threshol
 using representative changes from your application. A high mean can hide a small
 local change; inspect the map or use a pixel-diff tool when individual changes matter.
 
+## Match the original SSIM authors
+
+In the **4.x candidate**, use `ssim(a, b, { ssim: 'gaussian' })` for the author-reference Gaussian profile.
+It combines separable filtering with MATLAB-compatible luminance and scale
+alignment. The legacy `original` mode retains the historical port's behavior;
+`ssim(a,b)` remains Weber for compatibility. See the
+[reference-fidelity study](docs/Reference-fidelity.md) for published LIVE/IVC scores,
+independent mathematical checks, human-rating correlations, and scoped speed claims.
+
+<!-- REFERENCE_SUMMARY:START -->
+
+The author Gaussian profile matches all **1,167 published LIVE/IVC scores** with
+maximum mean-score error **7.25e-14**, and reproduces the authors' human-rating
+rank correlations. It was **1.39–4.32× faster** than the tested BlazeDiff JavaScript
+Gaussian path on **7/7 benchmark fixtures**. See the study for configurations and limits.
+
+<!-- REFERENCE_SUMMARY:END -->
+
 ## Performance
 
 <!-- COMPARISON:START -->
@@ -124,17 +143,17 @@ Full-resolution, dense 11×11 box windows (stride 1, mean pooling):
 
 | Implementation | 256×256 dense changes | 1024×768 local edit | 1920×1080 local edit |
 | --- | ---: | ---: | ---: |
-| SSIM.js candidate · numeric map | 1.33 ms | 15.76 ms | 41.39 ms |
-| BlazeDiff JS · score only | 2.74 ms | 37.25 ms | 98.63 ms |
-| BlazeDiff native Rust · Float32 map | 0.95 ms | 15.20 ms | 57.01 ms |
+| SSIM.js candidate · numeric map | 1.28 ms | 15.56 ms | 41.56 ms |
+| BlazeDiff JS · score only | 2.77 ms | 38.48 ms | 99.45 ms |
+| BlazeDiff native Rust · Float32 map | 0.99 ms | 13.96 ms | 57.47 ms |
 
 ![Dense SSIM timings for SSIM.js, BlazeDiff JS and native Rust](docs/assets/comparison.svg)
 
-The candidate had lower median latency than the tested BlazeDiff JS dense-box path on **7/7 fixtures** (52–65% less time on those wins).
-Native Rust was faster than the candidate on **6/7 dense comparisons**.
+The candidate had lower median latency than the tested BlazeDiff JS dense-box path on **7/7 fixtures** (54–63% less time on those wins).
+Native Rust was faster than the candidate on **5/7 dense comparisons**.
 These paths differ in numerical details and returned output; this measures throughput, not equal scores or perceptual quality.
 
-With matching defaults and mean scores within 1e-12, the candidate was **10.7–20.9× faster than ssim.js 3.5.0** across these 7 fixtures.
+With matching defaults and mean scores within 1e-12, the candidate was **10.7–19.8× faster than ssim.js 3.5.0** across these 7 fixtures.
 Decoded RGBA on one shared linux/x64 host with Node v24.22.3; imports and decoding are excluded.
 
 <!-- COMPARISON:END -->
@@ -186,7 +205,7 @@ Disable it when every full-resolution window matters.
 | **`weber`** (default) | Dense box-window maps using the rolling-moment implementation.                  |
 | `bezkrovny`           | Coarse, non-overlapping windows and partial edge windows, including 1×1 images. |
 | `fast`                | The retained optimized Gaussian implementation. The name is historical.         |
-| `original`            | Reference-oriented Gaussian comparisons.                                        |
+| `original`            | Historical direct Gaussian port and legacy preprocessing.                                        |
 
 Sliding-window algorithms require both dimensions **after downsampling** to fit
 their window. Lower `windowSize` for small images or use a suitable partial-window

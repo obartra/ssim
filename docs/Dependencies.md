@@ -52,3 +52,8 @@ The optional scientific track uses a pinned Python environment
 ([requirements](../benchmarks/competitors/python-requirements.txt)); it is separate
 from npm dependencies and the standard build/tests. The npm audit is advisory
 evidence for npm lockfiles, not an audit of those Python wheels or embedded WASM.
+
+Author-score export and subjective-correlation analysis optionally use the pinned
+`generate/reference-requirements.txt` environment (NumPy/SciPy and xlrd for the
+original filename/MOS spreadsheet). Python is not needed for the committed JSON
+fixtures, normal tests, the Node reference validator, or the library runtime.

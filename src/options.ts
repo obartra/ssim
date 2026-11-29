@@ -36,14 +36,20 @@ function validateOptions(options: Options) {
       )
     }
   }
-  if (!['fast', 'original', 'bezkrovny', 'weber'].includes(options.ssim)) {
-    throw new TypeError('ssim must be weber, original, fast, or bezkrovny')
+  if (
+    !['gaussian', 'fast', 'original', 'bezkrovny', 'weber'].includes(
+      options.ssim
+    )
+  ) {
+    throw new TypeError(
+      'ssim must be gaussian, weber, original, fast, or bezkrovny'
+    )
   }
-  if (![false, 'original', 'fast'].includes(options.downsample)) {
-    throw new TypeError('downsample must be false, original, or fast')
+  if (![false, 'wang', 'original', 'fast'].includes(options.downsample)) {
+    throw new TypeError('downsample must be false, wang, original, or fast')
   }
-  if (!['original', 'integer'].includes(options.rgb2grayVersion)) {
-    throw new TypeError('rgb2grayVersion must be original or integer')
+  if (!['original', 'integer', 'matlab'].includes(options.rgb2grayVersion)) {
+    throw new TypeError('rgb2grayVersion must be original, integer, or matlab')
   }
 }
 
@@ -56,7 +62,11 @@ export function getOptions(userOptions?: Partial<Options>): Options {
   ) {
     throw new TypeError('options must be an object')
   }
-  const options = { ...defaults, ...userOptions }
+  const profile =
+    userOptions?.ssim === 'gaussian'
+      ? { rgb2grayVersion: 'matlab' as const, downsample: 'wang' as const }
+      : {}
+  const options = { ...defaults, ...profile, ...userOptions }
   validateOptions(options)
   return options
 }

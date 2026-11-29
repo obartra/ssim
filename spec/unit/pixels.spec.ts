@@ -1,3 +1,4 @@
+import { legacyOptions } from '../helpers/legacyOptions.ts'
 import { it } from 'node:test'
 import assert from 'node:assert/strict'
 import { preparePixels } from '../../dist/pixels.js'
@@ -36,7 +37,7 @@ it('fused RGBA preparation preserves grayscale rounding, reflection, and retaine
             rgb2grayVersion === 'integer'
               ? rgb2grayInteger(image)
               : rgb2gray(image)
-          const [expected] = downsample([gray, gray], options)
+          const [expected] = downsample([gray, gray], legacyOptions(options))
           const actual = preparePixels(image, options)
           assert.deepStrictEqual(
             { ...actual, data: Array.from(actual.data) },
@@ -89,7 +90,7 @@ it('accepts unaligned byte views and chooses the correct representation for ever
           height: 3,
           data: new Uint8ClampedArray(data),
         })
-        const [expected] = downsample([gray, gray], options)
+        const [expected] = downsample([gray, gray], legacyOptions(options))
         const actual = preparePixels({ width: 3, height: 3, data }, options)
         assert.deepEqual(
           Array.from(actual.data),

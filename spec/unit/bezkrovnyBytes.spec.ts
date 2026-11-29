@@ -1,3 +1,4 @@
+import { legacyOptions } from '../helpers/legacyOptions.ts'
 import { it } from 'node:test'
 import assert from 'node:assert/strict'
 import { bezkrovnySsim } from '../../dist/bezkrovnySsim.js'
@@ -9,7 +10,7 @@ function legacy(a: ImageMatrix, b: ImageMatrix, options: Options) {
   return legacyKernel(
     { ...a, data: Array.from(a.data) },
     { ...b, data: Array.from(b.data) },
-    options
+    legacyOptions(options)
   )
 }
 it('byte-block integer moments preserve population SSIM across partial, flat, and low-contrast windows', () => {

@@ -119,3 +119,9 @@ Maps and means are validated within **1e-12 absolute error**, with unchanged
 weights, sampling, grayscale rounding, fixed-point moment quantization, and
 scientific reference scores. See [Algorithms](Algorithms.md) for measured error
 bounds and the distinction between Gaussian/uniform/coarse variants.
+
+The additive `gaussian` author-reference profile corrects the historical even-box
+sampling origin and grayscale coefficient precision. Opt in with `{ ssim: 'gaussian' }`.
+Its scores can differ from the old `fast`/`original` profile by about 0.047 on LIVE;
+review application thresholds when adopting it. Existing defaults and four legacy
+mode names retain their behavior. See [Reference fidelity](Reference-fidelity.md).

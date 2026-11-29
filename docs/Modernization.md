@@ -64,8 +64,8 @@ or WASM runtime in the package. See [Performance](Performance.md) for evidence.
 ## Validation evidence
 
 Final checks on Node 24.22.3 pass after a clean `npm ci`: lint, build, source/test
-TypeScript checks, 108 native tests, and 100% native V8 unit coverage for lines,
-branches, and functions. The 102 unit tests also pass on minimum Node 22.14 and
+TypeScript checks, 114 native tests, and 100% native V8 unit coverage for lines,
+branches, and functions. The 108 unit tests also pass on minimum Node 22.14 and
 Node 26.13.1. IVC scientific cases run separately from the unit coverage gate;
 V8 metrics are not interchangeable with former Istanbul statement coverage.
 
@@ -108,3 +108,8 @@ inputs when appropriate. Small default byte Bezkrovny blocks use rescaled intege
 moments, with centered fallback for other cases. The all-mode study records the
 measured gains and memory/browser tradeoffs. `fast` remains faster than `original`
 on all matched Node/browser cases, so no algorithm is deprecated.
+
+The author-reference follow-up adds an explicit `gaussian` profile, precise MATLAB
+luminance and scale alignment, published LIVE/IVC goldens, and independently
+reproduced subjective correlations. Its full reference gate is separate from
+legacy compatibility. See [Reference fidelity](Reference-fidelity.md).

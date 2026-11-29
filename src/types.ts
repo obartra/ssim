@@ -1,11 +1,11 @@
 export type Options = {
-  rgb2grayVersion: 'original' | 'integer'
+  rgb2grayVersion: 'original' | 'integer' | 'matlab'
   k1: number
   k2: number
-  ssim: 'fast' | 'original' | 'bezkrovny' | 'weber'
+  ssim: 'gaussian' | 'fast' | 'original' | 'bezkrovny' | 'weber'
   windowSize: number
   bitDepth: number
-  downsample: 'original' | 'fast' | false
+  downsample: 'wang' | 'original' | 'fast' | false
   maxSize?: number
 }
 

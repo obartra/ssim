@@ -1,5 +1,6 @@
 /** Actual Safari/Edge tests through their vendor W3C WebDriver; no runtime library dependency. */
 import assert from 'node:assert/strict'
+import { ssim as candidate } from '../dist/index.mjs'
 import { spawn } from 'node:child_process'
 import { readFile } from 'node:fs/promises'
 import { createServer } from 'node:http'
@@ -75,6 +76,16 @@ for (const ssim of ['weber', 'original', 'fast', 'bezkrovny'])
             maxSize: 16,
           },
         })
+cases.push({
+  width: 32,
+  height: 24,
+  options: { ssim: 'gaussian', maxSize: 12 },
+})
+cases.push({
+  width: 32,
+  height: 24,
+  options: { ssim: 'gaussian', windowSize: 2, downsample: false },
+})
 for (const size of [181, 182, 256])
   cases.push({
     width: size + 1,
@@ -96,7 +107,8 @@ const expected = cases.map((spec) => {
       },
     }
   }
-  return legacy(image(spec, 0), image(spec, 11), spec.options)
+  const implementation = spec.options.ssim === 'gaussian' ? candidate : legacy
+  return implementation(image(spec, 0), image(spec, 11), spec.options)
 })
 const scriptBundle = await readFile(
   new URL('../dist/ssim.web.js', import.meta.url)

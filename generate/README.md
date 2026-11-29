@@ -40,3 +40,13 @@ original inputs and settings when reproducing reported results; do not overwrite
 reference JSON files to make a test pass.
 
 For current numerical checks and limitations, see [Validation](../docs/Validation.md).
+
+## Author-reference verification
+
+The new [fidelity study](../docs/Reference-fidelity.md) checks the author-published
+LIVE/IVC scores directly and reproduces their subjective rank correlations. It
+reveals historical preprocessing differences in the old port/Octave recreation;
+compatibility with those outputs is distinct from published-reference fidelity.
+The Node validator uses committed JSON exported unchanged from the original MAT
+files. Optional export/analysis requirements are in `reference-requirements.txt`.
+No historical MATLAB score or image file is overwritten.

@@ -1,6 +1,6 @@
-# What the four SSIM algorithms compute
+# SSIM algorithms and author-reference fidelity
 
-All four compare local luminance, contrast, and structure using the SSIM equation:
+The four legacy modes and the new author-reference Gaussian profile compare local luminance, contrast, and structure using the SSIM equation:
 
 $$
 \operatorname{SSIM}(x,y)=
@@ -15,12 +15,18 @@ second moment minus the squared mean; covariance subtracts the product of means.
 These are population moments, with no sample-variance correction. Constants use
 $C_1=(k_1(2^{\text{bitDepth}}-1))^2$ and similarly for $C_2$.
 
+The `gaussian` profile uses the separable Gaussian core with corrected MATLAB
+preprocessing; see [Reference fidelity](Reference-fidelity.md). `fast` and
+`original` retain their historical preprocessing and differ from published author
+scores despite agreeing closely with each other.
+
 This is the implementation model now: prepare luminance samples, compute five
 moments, evaluate the equation, and pool the local scores. It no longer needs a
 JavaScript imitation of MATLAB's matrix arithmetic API.
 
 | Option            | Local weights and locations                                    | Numerical details                                                                                                             |
 | ----------------- | -------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| `gaussian`        | Gaussian, sigma 1.5, every valid location                      | Author-reference MATLAB luminance and scale alignment; separable odd/direct even windows                                      |
 | `weber` (default) | Uniform square, every valid pixel location                     | Rounds downsampled luminance to integers; retains legacy 1/1024 variance/covariance truncation; rolling exact integer moments |
 | `fast`            | Gaussian, sigma 1.5, every valid location                      | Separable filtering; an even requested window uses the next odd size                                                          |
 | `original`        | Gaussian, sigma 1.5, every valid location                      | Direct two-dimensional reference weights; supports even sizes as requested                                                    |
@@ -74,9 +80,11 @@ The byte-block Bezkrovny shortcut also preserves the equation within this
 tolerance: its scaled-moment evaluation can change the last floating-point bits.
 The large-window overflow correction remains an intentional, much larger fix.
 
-With zero stability constants, degenerate images can have undefined (NaN) scores.
-The Gaussian variants preserve the historical UQI fallback when either constant
-underflows to zero. Do not interpret a non-finite result as an identical image.
+With zero stability constants, legacy modes can produce undefined (NaN) scores.
+`fast` and `original` retain the historical port's handling when either constant
+underflows to zero. The `gaussian` profile follows the author's piecewise
+formula instead, including a score of 1 for two zero-valued patches. See
+[Reference fidelity](Reference-fidelity.md) for the scope and independent checks.
 Scores are not probabilities and can be negative; implementations do not silently
 clamp them to `[0, 1]`.
 

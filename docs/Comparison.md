@@ -1,6 +1,8 @@
 # Image-comparison benchmarks
 
 This report compares the local `4.0.0-next.0` candidate with pinned npm releases.
+[Author-reference fidelity](Reference-fidelity.md) checks published LIVE/IVC scores
+and separates numerical accuracy from subjective quality correlations.
 It reports native alternatives and faster pixel-count paths alongside SSIM.js.
 [The all-mode study](All-mode-optimization.md) adds independent scientific filters,
 scalar/SIMD Canvas APIs, both grayscale conversions, and paired per-mode timings.
@@ -64,22 +66,23 @@ Median milliseconds per call. **Columns are different workloads; rows are differ
 
 | API / mode | tiny-ui | noise-256 | photo-jpeg | ui-1024 | noise-1024 | identical-1024 | ui-1080p |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| SSIM.js candidate · default | 0.068 | 1.358 | 4.628 | 6.599 | 6.733 | 6.609 | 14.984 |
-| SSIM.js candidate · full resolution | 0.073 | 1.329 | 7.792 | 15.760 | 16.232 | 15.287 | 41.393 |
-| SSIM.js candidate · Bezkrovny | 0.029 | 0.399 | 2.577 | 4.865 | 4.795 | 4.789 | 13.881 |
-| SSIM.js candidate · Gaussian fast | 0.363 | 7.130 | 12.647 | 13.655 | 14.493 | 14.027 | 26.201 |
-| SSIM.js candidate · Gaussian original | 0.749 | 14.925 | 26.981 | 25.244 | 25.344 | 25.721 | 44.073 |
-| ssim-grey · RGBA adapter | 0.135 | 1.539 | 9.339 | 19.654 | 20.400 | 19.640 | 49.339 |
-| ssim.js 3.5.0 · default | 0.842 | 14.574 | 63.159 | 77.928 | 78.077 | 79.474 | 313.312 |
-| @blazediff/ssim · Gaussian | 0.626 | 10.260 | 31.087 | 46.408 | 49.281 | 46.915 | 130.020 |
-| @blazediff/ssim · dense boxes | 0.210 | 2.745 | 16.631 | 37.255 | 35.867 | 35.269 | 98.630 |
-| @blazediff/ssim · Hitchhiker default | 0.183 | 2.029 | 12.189 | 27.833 | 27.500 | 27.363 | 78.238 |
-| @blazediff/ssim-native · Gaussian | 0.054 | 0.800 | 3.264 | 5.868 | 5.905 | 5.738 | 18.342 |
-| @blazediff/ssim-native · dense boxes | 0.054 | 0.948 | 6.274 | 15.200 | 15.057 | 14.009 | 57.015 |
-| @4bitlabs/ssim | 0.039 | 0.563 | 3.475 | 6.844 | 6.899 | 6.988 | 18.490 |
-| image-ssim | 0.103 | 1.305 | 7.568 | 12.597 | 21.257 | 17.453 | 49.226 |
-| pixelmatch · OKLab | 0.025 | 4.277 | 14.724 | 2.230 | 52.096 | 0.697 | 6.182 |
-| @blazediff/core · pixelmatch adapter | 0.025 | 2.686 | 11.205 | 1.006 | 31.834 | 0.068 | 2.460 |
+| SSIM.js candidate · author Gaussian | 0.375 | 7.333 | 17.363 | 15.150 | 18.880 | 17.846 | 30.346 |
+| SSIM.js candidate · default | 0.068 | 1.308 | 4.867 | 7.060 | 6.695 | 6.768 | 15.517 |
+| SSIM.js candidate · full resolution | 0.076 | 1.280 | 7.622 | 15.556 | 15.668 | 15.685 | 41.564 |
+| SSIM.js candidate · Bezkrovny | 0.032 | 0.395 | 2.388 | 4.773 | 4.788 | 4.929 | 13.684 |
+| SSIM.js candidate · Gaussian fast | 0.363 | 6.989 | 13.033 | 13.838 | 14.315 | 14.007 | 25.671 |
+| SSIM.js candidate · Gaussian original | 0.700 | 15.757 | 25.514 | 25.235 | 25.289 | 25.983 | 44.011 |
+| ssim-grey · RGBA adapter | 0.119 | 1.443 | 9.129 | 18.876 | 18.382 | 18.782 | 48.049 |
+| ssim.js 3.5.0 · default | 0.840 | 13.970 | 62.338 | 78.082 | 77.489 | 84.564 | 307.561 |
+| @blazediff/ssim · Gaussian | 0.607 | 10.214 | 31.012 | 49.252 | 46.589 | 48.029 | 131.034 |
+| @blazediff/ssim · dense boxes | 0.207 | 2.771 | 18.858 | 38.481 | 38.326 | 35.358 | 99.453 |
+| @blazediff/ssim · Hitchhiker default | 0.182 | 1.964 | 11.809 | 28.428 | 28.730 | 28.095 | 81.915 |
+| @blazediff/ssim-native · Gaussian | 0.050 | 0.764 | 3.286 | 5.481 | 5.529 | 5.547 | 17.302 |
+| @blazediff/ssim-native · dense boxes | 0.057 | 0.990 | 6.444 | 13.955 | 13.998 | 19.433 | 57.475 |
+| @4bitlabs/ssim | 0.035 | 0.554 | 3.360 | 6.629 | 6.812 | 6.736 | 18.152 |
+| image-ssim | 0.110 | 1.401 | 7.622 | 12.240 | 17.938 | 19.042 | 65.308 |
+| pixelmatch · OKLab | 0.020 | 4.104 | 14.202 | 2.148 | 49.475 | 0.682 | 5.825 |
+| @blazediff/core · pixelmatch adapter | 0.021 | 2.627 | 10.848 | 0.909 | 31.710 | 0.066 | 2.398 |
 
 <!-- COMPARISON_TABLE:END -->
 
@@ -89,11 +92,11 @@ Median milliseconds per call. **Columns are different workloads; rows are differ
 
 <!-- COMPARISON_SUMMARY:START -->
 
-The candidate had lower median latency than the tested BlazeDiff JS dense-box path on **7/7 fixtures** (52–65% less time on those wins).
+The candidate had lower median latency than the tested BlazeDiff JS dense-box path on **7/7 fixtures** (54–63% less time on those wins).
 
-Native Rust was faster than the candidate on **6/7 dense comparisons**.
+Native Rust was faster than the candidate on **5/7 dense comparisons**.
 
-With matching defaults and mean scores within 1e-12, the candidate was **10.7–20.9× faster than ssim.js 3.5.0** across these 7 fixtures.
+With matching defaults and mean scores within 1e-12, the candidate was **10.7–19.8× faster than ssim.js 3.5.0** across these 7 fixtures.
 
 <!-- COMPARISON_SUMMARY:END -->
 

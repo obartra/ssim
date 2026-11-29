@@ -1,5 +1,9 @@
 # Broader comparisons and all-mode optimization
 
+Historical measurement: commit `9882415`, bundle `1d6190df`. The later
+[author-reference study](Reference-fidelity.md) corrects preprocessing and adds
+the canonical `gaussian` profile; these paired measurements predate it.
+
 This follow-up uses the preceding local candidate `a2ea375` as its before snapshot.
 It investigates all four SSIM modes and both grayscale conversions, keeping their
 weights, windows, sampling, and documented numerical limits. The results complement

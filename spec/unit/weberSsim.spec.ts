@@ -1,3 +1,4 @@
+import { legacyOptions } from '../helpers/legacyOptions.ts'
 import { assertMapsClose } from '../helpers/statistics.ts'
 import { it } from 'node:test'
 import assert from 'node:assert/strict'
@@ -13,7 +14,7 @@ it('preserves the published small-image and Lena CSV maps with mean tolerance 1e
     [sampleCsv.lena, sampleCsv.lena02876],
   ]) {
     const actual = weberSsim(a, b, defaults),
-      expected = legacy(a, b, defaults)
+      expected = legacy(a, b, legacyOptions(defaults))
     assertMapsClose(actual, expected)
     assert.equal(actual.width, expected.width)
     assert.equal(actual.height, expected.height)

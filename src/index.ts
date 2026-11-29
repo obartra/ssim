@@ -3,6 +3,7 @@ import { ssim as fastSsim } from './ssim'
 import { originalSsim } from './originalSsim'
 import { bezkrovnySsim } from './bezkrovnySsim'
 import { weberSsim } from './weberSsim'
+import { referenceSsim } from './referenceSsim'
 import { prepareComparison } from './prepare'
 import { finishComparison } from './result'
 import type { ImageData, Options, SsimResult } from './types'
@@ -11,6 +12,7 @@ export { getOptions } from './options'
 export type { Options, Matrix, ImageData, SsimResult } from './types'
 
 const kernels = {
+  gaussian: referenceSsim,
   fast: fastSsim,
   original: originalSsim,
   bezkrovny: bezkrovnySsim,
