@@ -91,7 +91,7 @@ for (const size of [181, 182, 256])
     width: size + 1,
     height: size + 1,
     constant: true,
-    options: { windowSize: size, downsample: false },
+    options: { ssim: 'weber', windowSize: size, downsample: false },
   })
 const expected = cases.map((spec) => {
   if (spec.constant) {
@@ -108,7 +108,13 @@ const expected = cases.map((spec) => {
     }
   }
   const implementation = spec.options.ssim === 'gaussian' ? candidate : legacy
-  return implementation(image(spec, 0), image(spec, 11), spec.options)
+  return implementation(
+    image(spec, 0),
+    image(spec, 11),
+    spec.options.ssim === 'gaussian'
+      ? { ...spec.options, map: true }
+      : spec.options
+  )
 })
 const scriptBundle = await readFile(
   new URL('../dist/ssim.web.js', import.meta.url)
@@ -210,7 +216,7 @@ try {
       import(new URL('/index.mjs',location.href).href).then(esm=>{
         const output=['esm','script'].map(format=>{
           const api=format==='esm'?esm:globalThis.ssim;
-          const results=specs.map(spec=>api.ssim(image(spec,spec.constant?255:0),image(spec,spec.constant?128:11),spec.options));
+          const results=specs.map(spec=>api.ssim(image(spec,spec.constant?255:0),image(spec,spec.constant?128:11),{...spec.options,map:true}));
           const a=image({width:16,height:16},0), errors=[];
           for(const options of [{unknown:true},{windowSize:0}]){
             try{api.ssim(a,a,options);errors.push('no error')}catch(e){errors.push(e.name)}

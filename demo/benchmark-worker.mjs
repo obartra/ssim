@@ -38,7 +38,7 @@ self.onmessage = async ({ data: { a, b, profile, build } }) => {
             ? 'Full-resolution coarse blocks + map'
             : 'Automatic-scale Gaussian + map',
       run: () => {
-        const r = ssim(a, b, settings(id))
+        const r = ssim(a, b, { ...settings(id), map: true })
         return { score: r.mssim, map: r.ssim_map }
       },
     }))
@@ -97,7 +97,7 @@ self.onmessage = async ({ data: { a, b, profile, build } }) => {
     const after = await Promise.all([fingerprint(a), fingerprint(b)])
     if (hashes.some((hash, i) => hash !== after[i]))
       throw new Error('A comparator changed its input')
-    const result = ssim(a, b, settings(profile))
+    const result = ssim(a, b, { ...settings(profile), map: true })
     self.postMessage({
       result,
       report: {

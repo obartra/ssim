@@ -51,6 +51,12 @@ Node file example in [Node and browsers](Node-and-Browsers.md). The repository's
 `research` and validation commands are development/reproduction tools, not a
 replacement public image-loading API. Old wiki path/CLI examples are historical.
 
+## Where is the local map?
+
+The default result contains the mean score. Request `{ map: true }` to include
+`ssim_map`. All required local windows still contribute to score-only results;
+this is an output/allocation choice, not a sparse or approximate SSIM algorithm.
+
 ## Is the score a percentage? Can it be negative?
 
 SSIM is a similarity measure, not a percentage or probability. Negative covariance

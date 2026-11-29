@@ -9,6 +9,14 @@ The [generated report](../../docs/Precision-performance.md) summarizes ordinary
 calls, reusable contexts, cached references, different output representations,
 mixed precision, truncated support and scalar/SIMD WASM, including combinations.
 
+## Frozen baseline
+
+The recorded study lives on `research/precision-study` and uses the pre-score-only
+baseline at commit `804eb56`. Reproduce it in a separate checkout of that branch,
+run `npm ci` and `npm run build`, then use the commands below. The public API on
+`main` subsequently makes maps opt-in. Source guards prevent treating these old
+measurements as results for a different build.
+
 ## Reproduce
 
 Use the repository's existing development dependencies and built `dist/`. Compiled

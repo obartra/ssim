@@ -8,13 +8,13 @@ not a universal fastest-library guarantee.
 
 ## Choose a profile
 
-| Need                                                | Profile / setting    | Consequence                                                        |
-| --------------------------------------------------- | -------------------- | ------------------------------------------------------------------ |
-| Match the authors' published Gaussian configuration | `ssim: 'gaussian'`   | Correct MATLAB luminance/scale alignment; numeric valid-window map |
-| Preserve existing default scores                    | `{ ssim: 'weber' }`  | Uniform windows and legacy fixed-point moment quantization         |
-| Retain every input sample                           | `downsample: false`  | More windows/work; scores can change from automatic scaling        |
-| Use a small, coarse map                             | `ssim: 'bezkrovny'`  | Non-overlapping blocks including partial edges                     |
-| Reproduce the old Gaussian pipeline                 | `fast` or `original` | Legacy preprocessing; these are not the canonical author profile   |
+| Need                                                | Profile / setting    | Consequence                                                                  |
+| --------------------------------------------------- | -------------------- | ---------------------------------------------------------------------------- |
+| Match the authors' published Gaussian configuration | `ssim: 'gaussian'`   | Correct MATLAB luminance/scale alignment; mean and optional valid-window map |
+| Preserve existing default scores                    | `{ ssim: 'weber' }`  | Uniform windows and legacy fixed-point moment quantization                   |
+| Retain every input sample                           | `downsample: false`  | More windows/work; scores can change from automatic scaling                  |
+| Use a small, coarse map                             | `ssim: 'bezkrovny'`  | Non-overlapping blocks including partial edges                               |
+| Reproduce the old Gaussian pipeline                 | `fast` or `original` | Legacy preprocessing; these are not the canonical author profile             |
 
 The author Gaussian profile is the default in version 4. Explicit Weber retains the previous default pipeline.
 See [Reference fidelity](Reference-fidelity.md) for its published-score checks and
@@ -44,7 +44,7 @@ use a [worker](Node-and-Browsers.md#browser-worker), not the timing result field
 
 Weber's five Float64 column buffers use `5 * retainedWidth * 8` bytes: **40 KiB** at
 width 1024. That excludes grayscale planes, caller RGBA buffers, the returned map,
-decoder memory, JavaScript headers and peak RSS. The public map remains a number
+decoder memory, JavaScript headers and peak RSS. The requested public map remains a number
 array, not a compact image buffer.
 
 The separable Gaussian uses a bounded ring of horizontal-moment rows. Fractional

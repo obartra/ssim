@@ -66,24 +66,24 @@ Median milliseconds per call. **Columns are different workloads; rows are differ
 
 | API / mode | tiny-ui | noise-256 | photo-jpeg | ui-1024 | noise-1024 | identical-1024 | ui-1080p |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| SSIM.js · default author Gaussian | 0.237 | 4.487 | 13.646 | 12.762 | 16.210 | 15.029 | 25.659 |
-| SSIM.js · author Gaussian | 0.274 | 4.536 | 13.143 | 12.066 | 15.294 | 13.967 | 24.779 |
-| SSIM.js · Weber (3.x-compatible) | 0.069 | 1.244 | 4.596 | 6.716 | 6.465 | 6.512 | 14.894 |
-| SSIM.js · full resolution | 0.068 | 1.286 | 7.587 | 15.240 | 16.008 | 15.259 | 40.765 |
-| SSIM.js · Bezkrovny | 0.029 | 0.393 | 2.273 | 4.588 | 4.775 | 4.813 | 13.022 |
-| SSIM.js · Gaussian fast | 0.373 | 6.877 | 12.451 | 13.966 | 13.499 | 13.429 | 25.478 |
-| SSIM.js · Gaussian original | 0.748 | 15.081 | 24.553 | 25.307 | 24.830 | 25.145 | 42.918 |
-| ssim-grey · RGBA adapter | 0.117 | 1.454 | 9.913 | 18.970 | 19.185 | 19.348 | 46.990 |
-| ssim.js 3.5.0 · default | 0.815 | 13.359 | 62.864 | 79.286 | 76.050 | 77.238 | 306.657 |
-| @blazediff/ssim · Gaussian | 0.605 | 9.936 | 28.883 | 44.449 | 44.974 | 45.182 | 125.378 |
-| @blazediff/ssim · dense boxes | 0.208 | 2.675 | 16.235 | 35.173 | 36.750 | 34.010 | 95.463 |
-| @blazediff/ssim · Hitchhiker default | 0.184 | 2.078 | 13.844 | 28.060 | 26.802 | 26.597 | 78.082 |
-| @blazediff/ssim-native · Gaussian | 0.050 | 0.766 | 3.547 | 5.447 | 5.709 | 5.708 | 17.823 |
-| @blazediff/ssim-native · dense boxes | 0.054 | 0.927 | 6.069 | 20.481 | 20.721 | 20.672 | 56.621 |
-| @4bitlabs/ssim | 0.037 | 0.562 | 3.418 | 6.696 | 6.802 | 6.688 | 18.089 |
-| image-ssim | 0.112 | 1.181 | 7.254 | 13.079 | 23.180 | 14.418 | 50.298 |
-| pixelmatch · OKLab | 0.028 | 3.993 | 14.414 | 2.183 | 47.676 | 0.670 | 5.683 |
-| @blazediff/core · pixelmatch adapter | 0.027 | 2.692 | 10.923 | 0.912 | 30.111 | 0.066 | 2.393 |
+| SSIM.js · default author Gaussian score | 0.238 | 4.336 | 13.792 | 11.895 | 15.189 | 13.870 | 24.757 |
+| SSIM.js · author Gaussian | 0.232 | 4.495 | 13.432 | 11.756 | 15.101 | 14.161 | 24.560 |
+| SSIM.js · Weber (3.x-compatible) | 0.070 | 1.309 | 4.627 | 6.565 | 6.551 | 6.547 | 14.823 |
+| SSIM.js · full resolution | 0.071 | 1.414 | 8.048 | 16.437 | 15.628 | 15.688 | 43.316 |
+| SSIM.js · Bezkrovny | 0.029 | 0.396 | 2.370 | 4.776 | 4.793 | 4.807 | 13.401 |
+| SSIM.js · Gaussian fast | 0.366 | 6.891 | 12.822 | 14.161 | 13.664 | 13.502 | 24.841 |
+| SSIM.js · Gaussian original | 0.727 | 14.526 | 25.366 | 24.991 | 24.609 | 24.259 | 41.493 |
+| ssim-grey · RGBA adapter | 0.119 | 1.510 | 9.132 | 20.528 | 18.914 | 18.721 | 47.913 |
+| ssim.js 3.5.0 · default | 0.829 | 13.317 | 62.323 | 77.803 | 78.132 | 80.587 | 298.275 |
+| @blazediff/ssim · Gaussian | 0.604 | 10.011 | 29.519 | 44.407 | 46.012 | 46.959 | 122.676 |
+| @blazediff/ssim · dense boxes | 0.205 | 2.587 | 16.070 | 34.574 | 34.693 | 33.998 | 94.416 |
+| @blazediff/ssim · Hitchhiker default | 0.176 | 1.948 | 12.061 | 25.375 | 25.831 | 24.963 | 82.187 |
+| @blazediff/ssim-native · Gaussian | 0.051 | 0.774 | 3.219 | 5.996 | 6.085 | 6.568 | 18.872 |
+| @blazediff/ssim-native · dense boxes | 0.056 | 0.948 | 6.081 | 13.755 | 14.069 | 19.376 | 55.562 |
+| @4bitlabs/ssim | 0.034 | 0.543 | 3.303 | 6.598 | 6.541 | 6.522 | 17.643 |
+| image-ssim | 0.102 | 1.411 | 6.916 | 12.007 | 25.403 | 13.990 | 55.154 |
+| pixelmatch · OKLab | 0.022 | 3.976 | 13.938 | 2.146 | 47.551 | 0.664 | 5.693 |
+| @blazediff/core · pixelmatch adapter | 0.020 | 2.600 | 10.887 | 0.872 | 30.412 | 0.065 | 2.376 |
 
 <!-- COMPARISON_TABLE:END -->
 
@@ -93,11 +93,11 @@ Median milliseconds per call. **Columns are different workloads; rows are differ
 
 <!-- COMPARISON_SUMMARY:START -->
 
-SSIM.js had lower median latency than the tested BlazeDiff JS dense-box path on **7/7 fixtures** (52–67% less time on those wins).
+SSIM.js had lower median latency than the tested BlazeDiff JS dense-box path on **7/7 fixtures** (45–66% less time on those wins).
 
-Native Rust was faster than SSIM.js on **3/7 dense comparisons**.
+Native Rust was faster than SSIM.js on **5/7 dense comparisons**.
 
-With explicit Weber settings and mean scores within 1e-12, SSIM.js was **10.7–20.6× faster than ssim.js 3.5.0** across these 7 fixtures.
+With explicit Weber settings and mean scores within 1e-12, SSIM.js was **10.2–20.1× faster than ssim.js 3.5.0** across these 7 fixtures.
 
 <!-- COMPARISON_SUMMARY:END -->
 

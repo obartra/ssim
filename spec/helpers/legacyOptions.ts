@@ -11,5 +11,7 @@ export function legacyOptions(options: Options): LegacyOptions {
     throw new Error(
       'Author-reference settings require the published reference oracle'
     )
-  return options as LegacyOptions
+  const legacy = { ...options }
+  delete (legacy as Partial<Options>).map
+  return legacy as LegacyOptions
 }

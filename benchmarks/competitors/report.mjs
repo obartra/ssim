@@ -124,12 +124,12 @@ function section(text, id, body) {
 let readme = await read('../../README.md')
 readme = section(readme, 'COMPARISON', lines.join('\n'))
 const authorLines = [
-  'Default Gaussian SSIM, including normal preparation and numeric map output:',
+  'Default Gaussian SSIM, including normal preparation and score calculation:',
   '',
   '| Implementation | 256×256 noise | 1024×768 local edit | 1920×1080 local edit |',
   '| --- | ---: | ---: | ---: |',
   ...[
-    ['ssim-default', 'SSIM.js default · numeric map'],
+    ['ssim-default', 'SSIM.js default · score only'],
     ['blaze-gaussian', 'BlazeDiff JS · score only'],
     ['native-gaussian', 'BlazeDiff Rust · score only'],
   ]

@@ -1,6 +1,7 @@
 import type { Options } from './types'
 
 export const legacyDefaults: Options = {
+  map: false,
   windowSize: 11,
   k1: 0.01,
   k2: 0.03,

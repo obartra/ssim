@@ -25,7 +25,7 @@ function mapped(score, data) {
   return score
 }
 function current(a, b, options) {
-  const result = ssim(a, b, options)
+  const result = ssim(a, b, { ...options, map: true })
   return mapped(result.mssim, result.ssim_map.data)
 }
 function previous(a, b) {
@@ -49,14 +49,14 @@ function grayscale(image) {
 export const adapters = [
   ssimAdapter(
     'ssim-default',
-    'SSIM.js · default author Gaussian',
+    'SSIM.js · default author Gaussian score',
     {
       group: 'automatic',
       sampling:
         'author-reference Gaussian, MATLAB luminance and aligned scale selection',
-      output: 'mean + numeric map',
+      output: 'score only',
     },
-    (a, b) => () => current(a, b)
+    (a, b) => () => ssim(a, b).mssim
   ),
   ssimAdapter(
     'ssim-author',

@@ -20,7 +20,8 @@ import type { ImageMatrix, MSSIMMatrix, Options } from './types'
 export function weberSsim(
   pixels1: ImageMatrix,
   pixels2: ImageMatrix,
-  options: Options
+  options: Options,
+  map = true
 ): MSSIMMatrix {
   const data1 =
     pixels1.data instanceof Uint8Array
@@ -58,7 +59,7 @@ export function weberSsim(
   }
   const width = pixels1.width - windowSize + 1
   const height = pixels1.height - windowSize + 1
-  const ssims = new Array<number>(width * height)
+  const ssims = map ? new Array<number>(width * height) : []
   let total = 0
   let correction = 0
   let index = 0
@@ -109,7 +110,7 @@ export function weberSsim(
       const da = meanx * meanx + meany * meany + c1
       const db = varx + vary + c2
       const score = (na * nb) / (da * db)
-      ssims[index] = score
+      if (map) ssims[index] = score
       rowSum += score
       // Slide horizontally through exact integer moments. The legacy
       // 1/1024 truncation remains; pooling uses compensated row sums.
@@ -127,5 +128,5 @@ export function weberSsim(
     correction = nextTotal - total - corrected
     total = nextTotal
   }
-  return { data: ssims, width, height, mssim: total / ssims.length }
+  return { data: ssims, width, height, mssim: total / (width * height) }
 }

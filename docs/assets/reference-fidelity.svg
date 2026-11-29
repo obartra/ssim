@@ -8,7 +8,7 @@
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
     <dc:title>Published SSIM reference agreement</dc:title>
-    <dc:date>2026-11-29T20:39:43.116Z</dc:date>
+    <dc:date>2026-11-29T21:42:02.234Z</dc:date>
     <dc:description>Absolute mean score errors for 779 LIVE and 185 IVC distorted images; lower error is closer to the published authors values.</dc:description>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>

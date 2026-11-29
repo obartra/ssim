@@ -1,4 +1,5 @@
 export type Options = {
+  map: boolean
   rgb2grayVersion: 'original' | 'integer' | 'matlab'
   k1: number
   k2: number
@@ -41,6 +42,7 @@ export type MSSIMMatrix = Matrix & {
 
 export type SsimResult = {
   mssim: number
-  ssim_map: Matrix
+  ssim_map?: Matrix
   performance: number
 }
+export type SsimMapResult = SsimResult & { ssim_map: Matrix }

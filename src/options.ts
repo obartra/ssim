@@ -2,6 +2,8 @@ import { defaults, legacyDefaults } from './defaults'
 import type { Options } from './types'
 
 function validateOptions(options: Options) {
+  if (typeof options.map !== 'boolean')
+    throw new TypeError('map must be a boolean')
   for (const option of Object.keys(options)) {
     if (!Object.hasOwn(defaults, option)) {
       throw new TypeError(`"${option}" is not a valid option`)

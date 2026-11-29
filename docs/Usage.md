@@ -2,7 +2,9 @@
 
 ```js
 import { ssim } from 'ssim.js'
-const { mssim, ssim_map, performance } = ssim(image1, image2, options)
+const { mssim, performance } = ssim(image1, image2, options)
+// Request local scores when needed:
+const { ssim_map } = ssim(image1, image2, { ...options, map: true })
 ```
 
 `image1` and `image2` are decoded RGBA objects with matching positive integer
@@ -24,10 +26,14 @@ retain their historical preprocessing defaults. To keep the previous default
 pipeline, select `{ ssim: 'weber' }`. See [Migration](Migration.md) and
 [Reference fidelity](Reference-fidelity.md).
 
+The default returns the mean score. `map: true` adds the local numeric map;
+omitting it does not change the score calculation or precision.
+
 ## Options
 
 | Option            | Default      | Accepted values / behavior                                     |
 | ----------------- | ------------ | -------------------------------------------------------------- |
+| `map`             | `false`      | Boolean; allocate and return the local map only when true      |
 | `ssim`            | `'gaussian'` | `'gaussian'`, `'weber'`, `'bezkrovny'`, `'fast'`, `'original'` |
 | `windowSize`      | `11`         | Local window size; use a positive integer                      |
 | `k1`              | `0.01`       | Nonnegative first stability constant                           |
@@ -70,11 +76,11 @@ unscaled; perform any desired resize explicitly before comparison.
 
 ## Results
 
-| Field         | Meaning                                                                       |
-| ------------- | ----------------------------------------------------------------------------- |
-| `mssim`       | Mean structural similarity score; not the separate multi-scale MS-SSIM metric |
-| `ssim_map`    | `{ width, height, data }` with local scores in row-major order                |
-| `performance` | Elapsed comparison time in milliseconds, excluding decoding                   |
+| Field         | Meaning                                                                                       |
+| ------------- | --------------------------------------------------------------------------------------------- |
+| `mssim`       | Mean structural similarity score; not the separate multi-scale MS-SSIM metric                 |
+| `ssim_map`    | `{ width, height, data }` with local scores in row-major order, present only with `map: true` |
+| `performance` | Elapsed comparison time in milliseconds, excluding decoding                                   |
 
 Map dimensions depend on downsampling and implementation. Do not assume the map
 has the same dimensions as the input. A score of `1` indicates maximum similarity

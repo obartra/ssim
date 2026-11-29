@@ -1,8 +1,8 @@
 {
-  "date": "2026-11-29T20:39:44.511Z",
+  "date": "2026-11-29T21:42:03.278Z",
   "source": {
-    "bundleSha256": "ed1d0fa354613564e2f71bb00cc13e1cb3dfc0517e3c6cda2bd59ae216bfcd4e",
-    "adapterSha256": "4a8fbfea0406837b9b853e35b8dda3b7430c30091153df18e6bf467f40eaafb9",
+    "bundleSha256": "89e08cd7153cbffc036cd528a4a8535b927d320202352c978764859513fb148f",
+    "adapterSha256": "cc2e2346e3feb2ae79a14666844271b833c160edc87cef33afb8bf46c3f1000e",
     "lockSha256": "7ca7e9197853b7cf5f0b70d5bf43e51452772455b5724a0064a5b8a9d371f2ff",
     "harnessSha256": "040a4dc04aaff75ccdbd20004fa56a79f356d2fcf2db7ec7b150809557390387"
   },
@@ -21,7 +21,7 @@
           "profile": "ssim-default",
           "score": 1,
           "sampling": "author-reference Gaussian, MATLAB luminance and aligned scale selection",
-          "output": "mean + numeric map",
+          "output": "score only",
           "absoluteError": 0
         },
         {
@@ -146,7 +146,7 @@
           "profile": "ssim-default",
           "score": 0.8018927660613884,
           "sampling": "author-reference Gaussian, MATLAB luminance and aligned scale selection",
-          "output": "mean + numeric map",
+          "output": "score only",
           "absoluteError": 3.5416114485542494e-14
         },
         {
@@ -271,7 +271,7 @@
           "profile": "ssim-default",
           "score": -0.9964064683569316,
           "sampling": "author-reference Gaussian, MATLAB luminance and aligned scale selection",
-          "output": "mean + numeric map",
+          "output": "score only",
           "negative": true
         },
         {

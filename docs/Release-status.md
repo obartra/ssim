@@ -7,15 +7,15 @@ CLA activation or publication has been performed. The last checked registry
 
 ## Current version-4 behavior
 
-The default is now the author-reference Gaussian profile. Explicit Weber retains
+The default is now the author-reference Gaussian mean score; `{ map: true }` opts into the local map. Explicit Weber retains
 previous default behavior; legacy kernels remain unchanged. The optional browser
 entry loads URLs/File/Blob/images with zero runtime dependencies. The local static
 demo includes Einstein/custom images, maps, isolated worker benchmarks, raw exports
-and pinned browser comparators. Core ESM is 4.72 KiB gzip (11.26 KiB minified); the consumer tarball is about 91 KiB with development documentation and comparators excluded.
+and pinned browser comparators. Core ESM is 4.91 KiB gzip (11.70 KiB minified); the consumer tarball is about 93 KiB with development documentation and comparators excluded.
 
 ## Current local evidence
 
-- 118 full native tests; 112 unit cases on Node 24 for the current build, with 100% native
+- 121 full native tests; 115 unit cases on Node 24 for the current build, with 100% native
   line/branch/function coverage.
 - 144 legacy compatibility configurations plus three author-profile configurations
   across five packed entry points, including declaration consumers.

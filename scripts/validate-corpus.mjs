@@ -99,7 +99,7 @@ for (let index = 0; index < pairs.length; index++) {
     const outputs = {}
     for (const algorithm of Object.keys(summaries)) {
       const options = { ssim: algorithm, rgb2grayVersion }
-      const current = ssim(a, b, options),
+      const current = ssim(a, b, { ...options, map: true }),
         previous = legacy(a, b, options)
       const summary = summaries[algorithm]
       summary.comparisons++

@@ -6,10 +6,18 @@ function mean2d(map: Matrix): number {
   return sum / map.data.length
 }
 
-export function finishComparison(map: Matrix, start: number): SsimResult {
+export function finishComparison(
+  map: Matrix,
+  start: number,
+  includeMap = true
+): SsimResult {
   const mssim =
     (map as MSSIMMatrix).mssim !== undefined
       ? (map as MSSIMMatrix).mssim
       : mean2d(map)
-  return { mssim, ssim_map: map, performance: Date.now() - start }
+  return {
+    mssim,
+    ...(includeMap ? { ssim_map: map } : {}),
+    performance: Date.now() - start,
+  }
 }

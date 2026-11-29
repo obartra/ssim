@@ -24,9 +24,13 @@ for (const format of ['esm', 'script']) {
         { ...b, data: new Uint8ClampedArray(b.data) },
         options
       )
-      return { options, mssim: result.mssim, ssim_map: result.ssim_map }
+      return {
+        options: { ...options, map: true },
+        mssim: result.mssim,
+        ssim_map: result.ssim_map,
+      }
     })
-    const referenceOptions = { ssim: 'gaussian', maxSize: 12 }
+    const referenceOptions = { ssim: 'gaussian', maxSize: 12, map: true }
     const referenceResult = candidate.ssim(
       { ...a, data: new Uint8Array(a.data) },
       { ...b, data: new Uint8Array(b.data) },
@@ -63,6 +67,17 @@ for (const format of ['esm', 'script']) {
       },
       { a, b, expected, format }
     )
+    const defaultResult = await page.evaluate(
+      async ({ format, a }) => {
+        const api =
+          format === 'esm' ? await import('/index.mjs') : globalThis.ssim
+        a.data = new Uint8ClampedArray(a.data)
+        const result = api.ssim(a, a)
+        return { mean: result.mssim, hasMap: Object.hasOwn(result, 'ssim_map') }
+      },
+      { format, a }
+    )
+    expect(defaultResult).toEqual({ mean: 1, hasMap: false })
     const largeWindowScore = await page.evaluate(async (format) => {
       const api =
         format === 'esm' ? await import('/index.mjs') : globalThis.ssim

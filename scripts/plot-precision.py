@@ -8,7 +8,7 @@ import matplotlib.pyplot as plt
 root=Path(__file__).resolve().parent.parent
 report=json.loads((root/'benchmarks/precision/results/timing.json').read_text())
 rows={p['id']:{r['fixture']:r['medianMs'] for r in p['results']} for p in report['summary']}
-items=[('baseline','Current default','#929fae'),('workspace','Reusable JavaScript','#5080b7'),('wasm-indexed64','F64 SIMD · number array','#356baf'),('wasm-typed64','F64 SIMD · Float64 map','#214d89'),('wasm-cached-indexed64','Cached F64 SIMD · number array','#5d9a65'),('wasm-cached-typed64','Cached F64 SIMD · Float64 map','#397a45'),('wasm-cached-score64','Cached F64 SIMD · score only','#1d592a')]
+items=[('baseline','Study full-map baseline','#929fae'),('workspace','Reusable JavaScript','#5080b7'),('wasm-indexed64','F64 SIMD · number array','#356baf'),('wasm-typed64','F64 SIMD · Float64 map','#214d89'),('wasm-cached-indexed64','Cached F64 SIMD · number array','#5d9a65'),('wasm-cached-typed64','Cached F64 SIMD · Float64 map','#397a45'),('wasm-cached-score64','Cached F64 SIMD · score only','#1d592a')]
 plt.rcParams.update({'font.family':'DejaVu Sans','font.size':10,'svg.fonttype':'none','svg.hashsalt':'ssim-precision'})
 fig,axes=plt.subplots(1,2,figsize=(12,4.7),sharey=True)
 for ax,(fixture,title) in zip(axes,[('noise-256','256 × 256 · dense changes'),('ui-1080p','1920 × 1080 · UI edit')]):

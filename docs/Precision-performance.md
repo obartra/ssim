@@ -1,6 +1,6 @@
 # Precision and performance exploration
 
-Recorded 2026-11-29T21:27:51.870Z. Research-only implementations; the public library and its default are unchanged.
+Recorded 2026-11-29T21:27:51.870Z. This is a frozen research study against the full-map baseline at commit `804eb56` (bundle `ed1d0fa3`). The complete study is preserved on local branch `research/precision-study`. A subsequent change makes public maps opt-in; these timings remain scoped to the recorded full-map baseline.
 
 The strongest measured exact ordinary-number-map configuration on this host is **wasm-indexed64** (1.00–2.28× across the seven fixtures). This ranking uses the geometric mean of per-fixture speedups, not a universal performance guarantee. Owned typed maps, score-only output and fixed references are separate contracts below. All exact variants retain the current published-author precision; approximations are unnecessary to obtain the demonstrated exact-result gains.
 
@@ -16,33 +16,33 @@ These are fixed-default prototypes: 11-pixel Gaussian, sigma 1.5, default consta
 
 Speed above 1× is faster. Bounds below are observed maxima on the evaluated data, not universal error guarantees.
 
-| Experiment            | Warm speed vs current default | Largest mean drift | Largest local-map drift | Output / workload                  |
-| --------------------- | ----------------------------: | -----------------: | ----------------------: | ---------------------------------- |
-| baseline              |                    1.00–1.00× |                  0 |                       0 | fresh numeric map                  |
-| fused-prepare         |                    0.79–1.03× |                  0 |                       0 | fresh numeric map                  |
-| unrolled11            |                    0.88–1.10× |                  0 |                       0 | fresh numeric map                  |
-| combined              |                    0.83–1.15× |                  0 |                       0 | fresh numeric map                  |
-| workspace             |                    0.85–1.17× |                  0 |                       0 | fresh numeric map                  |
-| score-only            |                    0.88–1.15× |                  0 |                       — | score only                         |
-| typed-map             |                    0.89–1.18× |                  0 |                       0 | fresh Float64 map                  |
-| mixed-rows            |                    0.88–1.10× |            1.02e-5 |                 9.43e-5 | fresh numeric map                  |
-| mixed-inputs          |                    0.88–1.16× |           4.30e-10 |                 1.06e-7 | fresh numeric map                  |
-| mixed-both            |                    0.88–1.14× |            1.02e-5 |                 9.43e-5 | fresh numeric map                  |
-| truncated9            |                    0.92–1.39× |            2.47e-2 |                 3.54e-1 | fresh numeric map                  |
-| cached-reference      |                    1.51–2.15× |                  0 |                       0 | fixed reference, fresh map         |
-| cached-score          |                    1.58–2.37× |                  0 |                       — | fixed reference, score only        |
-| wasm-scalar64         |                    0.85–1.24× |                  0 |                       0 | fresh numeric map                  |
-| wasm-simd64           |                    0.90–1.52× |                  0 |                       0 | fresh numeric map                  |
-| wasm-indexed64        |                    1.00–2.28× |                  0 |                       0 | fresh numeric map                  |
-| wasm-score64          |                    1.06–2.58× |                  0 |                       — | score only                         |
-| wasm-typed64          |                    1.03–2.37× |                  0 |                       0 | fresh Float64 map                  |
-| wasm-resident64       |                    0.97–1.55× |                  0 |                       0 | resident WASM inputs, fresh map    |
-| wasm-simd32           |                    0.92–1.68× |            1.97e-5 |                 5.43e-4 | fresh numeric map                  |
-| wasm-score32          |                    1.10–3.51× |            1.97e-5 |                       — | score only                         |
-| wasm-cached64         |                    1.67–2.28× |                  0 |                       0 | fixed reference, fresh numeric map |
-| wasm-cached-indexed64 |                    1.95–3.59× |                  0 |                       0 | fixed reference, fresh numeric map |
-| wasm-cached-typed64   |                    1.99–3.58× |                  0 |                       0 | fixed reference, fresh Float64 map |
-| wasm-cached-score64   |                    1.99–4.11× |                  0 |                       — | fixed reference, score only        |
+| Experiment            | Warm speed vs study full-map baseline | Largest mean drift | Largest local-map drift | Output / workload                  |
+| --------------------- | ------------------------------------: | -----------------: | ----------------------: | ---------------------------------- |
+| baseline              |                            1.00–1.00× |                  0 |                       0 | fresh numeric map                  |
+| fused-prepare         |                            0.79–1.03× |                  0 |                       0 | fresh numeric map                  |
+| unrolled11            |                            0.88–1.10× |                  0 |                       0 | fresh numeric map                  |
+| combined              |                            0.83–1.15× |                  0 |                       0 | fresh numeric map                  |
+| workspace             |                            0.85–1.17× |                  0 |                       0 | fresh numeric map                  |
+| score-only            |                            0.88–1.15× |                  0 |                       — | score only                         |
+| typed-map             |                            0.89–1.18× |                  0 |                       0 | fresh Float64 map                  |
+| mixed-rows            |                            0.88–1.10× |            1.02e-5 |                 9.43e-5 | fresh numeric map                  |
+| mixed-inputs          |                            0.88–1.16× |           4.30e-10 |                 1.06e-7 | fresh numeric map                  |
+| mixed-both            |                            0.88–1.14× |            1.02e-5 |                 9.43e-5 | fresh numeric map                  |
+| truncated9            |                            0.92–1.39× |            2.47e-2 |                 3.54e-1 | fresh numeric map                  |
+| cached-reference      |                            1.51–2.15× |                  0 |                       0 | fixed reference, fresh map         |
+| cached-score          |                            1.58–2.37× |                  0 |                       — | fixed reference, score only        |
+| wasm-scalar64         |                            0.85–1.24× |                  0 |                       0 | fresh numeric map                  |
+| wasm-simd64           |                            0.90–1.52× |                  0 |                       0 | fresh numeric map                  |
+| wasm-indexed64        |                            1.00–2.28× |                  0 |                       0 | fresh numeric map                  |
+| wasm-score64          |                            1.06–2.58× |                  0 |                       — | score only                         |
+| wasm-typed64          |                            1.03–2.37× |                  0 |                       0 | fresh Float64 map                  |
+| wasm-resident64       |                            0.97–1.55× |                  0 |                       0 | resident WASM inputs, fresh map    |
+| wasm-simd32           |                            0.92–1.68× |            1.97e-5 |                 5.43e-4 | fresh numeric map                  |
+| wasm-score32          |                            1.10–3.51× |            1.97e-5 |                       — | score only                         |
+| wasm-cached64         |                            1.67–2.28× |                  0 |                       0 | fixed reference, fresh numeric map |
+| wasm-cached-indexed64 |                            1.95–3.59× |                  0 |                       0 | fixed reference, fresh numeric map |
+| wasm-cached-typed64   |                            1.99–3.58× |                  0 |                       0 | fixed reference, fresh Float64 map |
+| wasm-cached-score64   |                            1.99–4.11× |                  0 |                       — | fixed reference, score only        |
 
 All exact configurations (baseline, fused-prepare, unrolled11, combined, workspace, score-only, typed-map, cached-reference, cached-score, wasm-scalar64, wasm-simd64, wasm-indexed64, wasm-score64, wasm-typed64, wasm-resident64, wasm-cached64, wasm-cached-indexed64, wasm-cached-typed64, wasm-cached-score64) produced bit-identical mean scores and all available map values on the evaluated pairs. Their maximum published-author error is 8.17e-14, inherited from the current implementation. Score-only rows cannot establish map equality because they do not return a map.
 

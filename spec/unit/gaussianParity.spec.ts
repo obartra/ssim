@@ -34,9 +34,9 @@ it('preserves every Gaussian map value for odd/even windows, fractions, and UQI'
           for (const [actual, reference] of [
             [ssim, oldFast],
             [originalSsim, oldOriginal],
-          ]) {
+          ] as const) {
             assert.deepStrictEqual(
-              actual(a, b, legacyOptions(options)),
+              actual(a, b, options),
               reference(a, b, legacyOptions(options)),
               JSON.stringify({ windowSize, fractional, k1, k2, constant })
             )

@@ -1,7 +1,7 @@
 {
   "source": "docs/benchmarks/author-reference-node24.json",
-  "sourceSha256": "ce637a90e7513672bf7207ee1be67e732657edb694e1e1f40a6a4db5adc6cad8",
-  "bundleSha256": "ed1d0fa354613564e2f71bb00cc13e1cb3dfc0517e3c6cda2bd59ae216bfcd4e",
+  "sourceSha256": "0c1fea1613bd1a6486c2f4a432049dc4ba578016535ad5790938e54f20a4432a",
+  "bundleSha256": "89e08cd7153cbffc036cd528a4a8535b927d320202352c978764859513fb148f",
   "analysisScriptSha256": "b6053e5cacef8ebacd05ab59746b0e496c0c0cb0922ff28b0585c1637a3c08c4",
   "requirementsSha256": "ac06a2e07b1a9a48ca78e3bec2b4559403612c438dd5d098e0bee6ba840fcb3c",
   "environment": {

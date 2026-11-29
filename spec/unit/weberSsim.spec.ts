@@ -6,7 +6,7 @@ import { weberSsim } from '../../dist/weberSsim.js'
 import { weberSsim as legacy } from 'ssim-legacy/dist/weberSsim.js'
 import { legacyDefaults as defaults } from '../../dist/defaults.js'
 import { sampleCsv, samples } from '../helpers/matrices.ts'
-import { ssim } from '../../dist/index.js'
+import { ssimWithMap as ssim } from '../helpers/ssimWithMap.ts'
 
 it('preserves the published small-image and Lena CSV maps with mean tolerance 1e-12', () => {
   for (const [a, b] of [

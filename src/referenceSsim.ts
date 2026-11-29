@@ -6,13 +6,14 @@ import { gaussianSsim } from './gaussian'
 export function referenceSsim(
   a: ImageMatrix,
   b: ImageMatrix,
-  options: Options
+  options: Options,
+  map = true
 ): Matrix {
   const L = 2 ** options.bitDepth - 1
   const c1 = (options.k1 * L) ** 2,
     c2 = (options.k2 * L) ** 2
   if (c1 > 0 && c2 > 0)
-    return gaussianSsim(a, b, options, options.windowSize % 2 === 1, true)
+    return gaussianSsim(a, b, options, options.windowSize % 2 === 1, true, map)
 
   // Cold path for zero/underflowed constants: preserve the author's piecewise
   // equation, including 1 for two zero-valued patches, without changing legacy modes.
@@ -27,7 +28,8 @@ export function referenceSsim(
   for (let i = 0; i < weights.length; i++) weights[i] /= total
   const width = a.width - size + 1,
     height = a.height - size + 1
-  const data = new Array<number>(width * height)
+  const data = map ? new Array<number>(width * height) : []
+  let sum = 0
   for (let y = 0; y < height; y++)
     for (let x = 0; x < width; x++) {
       let sx = 0,
@@ -51,12 +53,19 @@ export function referenceSsim(
       const numerator2 = 2 * (xy - sx * sy) + c2
       const denominator1 = sx * sx + sy * sy + c1
       const denominator2 = xx - sx * sx + (yy - sy * sy) + c2
-      data[y * width + x] =
+      const value =
         denominator1 * denominator2 > 0
           ? (numerator1 * numerator2) / (denominator1 * denominator2)
           : denominator1 !== 0 && denominator2 === 0
             ? numerator1 / denominator1
             : 1
+      if (map) data[y * width + x] = value
+      else sum += value
     }
-  return { data, width, height }
+  return {
+    data,
+    width,
+    height,
+    ...(map ? {} : { mssim: sum / (width * height) }),
+  }
 }

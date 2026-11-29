@@ -116,6 +116,7 @@ async function main() {
             for (const b of [a, image(width, height, 11)]) {
               const options = { ssim, downsample, rgb2grayVersion, maxSize: 32 }
               const expected = normalize(baseline.ssim(a, b, options))
+              options.map = true
               for (const implementation of implementations) {
                 const actual = normalize(implementation.ssim(a, b, options))
                 assert(Math.abs(actual.mssim - expected.mssim) < 1e-12)
@@ -147,7 +148,7 @@ async function main() {
     ]) {
       const a = image(width, height, 0),
         b = image(width, height, 11)
-      const options = { ssim: 'gaussian', maxSize: 32 }
+      const options = { ssim: 'gaussian', maxSize: 32, map: true }
       const expected = normalize(local.ssim(a, b, options))
       for (const implementation of implementations) {
         const actual = normalize(implementation.ssim(a, b, options))
@@ -185,6 +186,7 @@ async function main() {
       const b = { ...a, data: new Uint8Array(size * size * 4).fill(128) }
       for (const implementation of implementations) {
         const result = implementation.ssim(a, b, {
+          map: true,
           windowSize: size,
           downsample: false,
         })
@@ -228,12 +230,12 @@ async function main() {
       ['--input-type=module', '-e', quickStart],
       { cwd: directory, encoding: 'utf8' }
     )
-    assert.deepEqual(quickStartOutput.trim().split(/\r?\n/), ['1', '6 6'])
+    assert.deepEqual(quickStartOutput.trim().split(/\r?\n/), ['1'])
     const esmConsumer = join(directory, 'consumer.mts')
     const cjsConsumer = join(directory, 'consumer.cts')
     writeFileSync(
       esmConsumer,
-      "import ssim, { ssim as named, type ImageData } from 'ssim.js'; const fn: typeof named = ssim; const image: ImageData = { width: 16, height: 16, data: new Uint8Array(1024) }; fn(image, image, {ssim: 'gaussian'})"
+      "import ssim, { ssim as named, type ImageData } from 'ssim.js'; const fn: typeof named = ssim; const image: ImageData = { width: 16, height: 16, data: new Uint8Array(1024) }; fn(image, image, {ssim: 'gaussian'}); const mapped = fn(image, image, {map:true}); mapped.ssim_map.data[0]; const score = fn(image, image);\n// @ts-expect-error score-only calls cannot assume a map\nscore.ssim_map.data[0]"
     )
     writeFileSync(
       cjsConsumer,

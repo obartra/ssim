@@ -16,7 +16,8 @@ import type { Options, ImageMatrix } from './types'
 export function bezkrovnySsim(
   pixels1: ImageMatrix,
   pixels2: ImageMatrix,
-  options: Options
+  options: Options,
+  map = true
 ) {
   const { windowSize, bitDepth, k1, k2 } = options
   if (
@@ -27,11 +28,12 @@ export function bezkrovnySsim(
     k2 === 0.03 &&
     bitDepth === 8
   ) {
-    return byteBlocks(pixels1, pixels2, options)
+    return byteBlocks(pixels1, pixels2, options, map)
   }
   const width = Math.ceil(pixels1.width / windowSize)
   const height = Math.ceil(pixels1.height / windowSize)
-  const data = new Array<number>(width * height)
+  const data = map ? new Array<number>(width * height) : []
+  let sum = 0
   const L = 2 ** bitDepth - 1
   const c1 = (k1 * L) ** 2
   const c2 = (k2 * L) ** 2
@@ -74,10 +76,18 @@ export function bezkrovnySsim(
       const numerator = (2 * meanX * meanY + c1) * (2 * covariance + c2)
       const denom1 = meanX ** 2 + meanY ** 2 + c1
       const denom2 = varianceX + varianceY + c2
-      data[counter++] = numerator / (denom1 * denom2)
+      const value = numerator / (denom1 * denom2)
+      if (map) data[counter] = value
+      else sum += value
+      counter++
     }
   }
-  return { data, width, height }
+  return {
+    data,
+    width,
+    height,
+    ...(map ? {} : { mssim: sum / (width * height) }),
+  }
 }
 
 /** Small byte-block sums/products are exact, including N*sumSquares-sum^2.
@@ -86,14 +96,16 @@ export function bezkrovnySsim(
 function byteBlocks(
   pixels1: ImageMatrix,
   pixels2: ImageMatrix,
-  options: Options
+  options: Options,
+  map = true
 ) {
   const { windowSize, bitDepth, k1, k2 } = options
   const { width: sourceWidth, height: sourceHeight, data: a } = pixels1
   const b = pixels2.data
   const width = Math.ceil(sourceWidth / windowSize),
     height = Math.ceil(sourceHeight / windowSize)
-  const data = new Array<number>(width * height)
+  const data = map ? new Array<number>(width * height) : []
+  let sum = 0
   const L = 2 ** bitDepth - 1,
     c1 = (k1 * L) ** 2,
     c2 = (k2 * L) ** 2
@@ -126,10 +138,18 @@ function byteBlocks(
       const meanSquares = sx * sx + sy * sy
       const covariance = count * xy - meanProduct
       const variances = count * (xx + yy) - meanSquares
-      data[index++] =
+      const value =
         ((2 * meanProduct + c1n) * (2 * covariance + c2n)) /
         ((meanSquares + c1n) * (variances + c2n))
+      if (map) data[index] = value
+      else sum += value
+      index++
     }
   }
-  return { width, height, data }
+  return {
+    width,
+    height,
+    data,
+    ...(map ? {} : { mssim: sum / (width * height) }),
+  }
 }

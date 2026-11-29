@@ -248,3 +248,16 @@ worker integration check is separate from a hosted visual browser review.
 The managed preview relay could not open port 4173 here; the demo's visual layout
 and complete UI flow are not browser-QA verified. No alternative preview or
 publication was substituted. Prepared CI includes a dedicated demo job.
+
+## Score-default API validation
+
+The default result retains `.mssim` and the comparison timing but omits `ssim_map`.
+All kernels skip full-map allocation unless `{ map: true }` is requested. Internal
+map-producing kernel APIs remain available for numerical validation. The explicit
+flag has a required-map TypeScript overload; default/generic calls expose an
+optional map. Tests reject nonboolean flags and assert exact score equality for
+all five algorithms, odd/even windows, scaling and zero-constant paths. The suite
+now contains 121 full tests and 115 unit cases, retaining 100% native core coverage.
+The original 25-configuration precision study is archived on `research/precision-study`;
+its full-map baseline and raw fingerprints are historical, not silently relabeled
+as timings for the new score-only default.

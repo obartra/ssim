@@ -1,5 +1,5 @@
 import { ssim } from './index'
-import type { ImageData, Options, SsimResult } from './types'
+import type { ImageData, Options, SsimResult, SsimMapResult } from './types'
 
 export type ImageSource = string | URL | Blob | HTMLImageElement
 
@@ -29,6 +29,16 @@ export async function loadImage(source: ImageSource): Promise<ImageData> {
 }
 
 /** Convenient async browser entry; result.performance still excludes decoding. */
+export function compareImages(
+  first: ImageSource,
+  second: ImageSource,
+  options: Partial<Options> & { map: true }
+): Promise<SsimMapResult>
+export function compareImages(
+  first: ImageSource,
+  second: ImageSource,
+  options?: Partial<Options>
+): Promise<SsimResult>
 export async function compareImages(
   first: ImageSource,
   second: ImageSource,

@@ -374,3 +374,24 @@ variants are documented separately; the core is unchanged at this study checkpoi
 
 The user explicitly chose score-by-default with an opt-in local map. That follow-up
 will preserve the mean-score calculation and keep full-map validation available.
+
+## Score-only default (user-selected follow-up)
+
+- [x] Return `.mssim` by default and make `{ map: true }` opt into a typed, required-map result.
+- [x] Skip full-map allocation for every algorithm while preserving its pooling arithmetic.
+- [x] Pass 121 full numerical tests and 115 native unit cases with 100% core coverage.
+- [x] Finish current-bundle author, legacy-map, package/browser/demo and performance checks.
+- [x] Update current guides, bundle sizes, evidence and local review artifacts.
+
+Final score-default verification: all 1,167 published means are bit-identical to
+the frozen full-map baseline; maximum author-score error remains 8.18e-14.
+All 269 current legacy-map pairs, 121 full tests / 115 unit cases with 100% native
+coverage, 12 engine checks and the Einstein demo worker pass. Node 22/26 each pass
+11 targeted score/Gaussian/legacy tests and installed-package/type checks. Explicit
+maps retain their previous values; default calls avoid full-map allocation for all
+five modes. Current core bundle is 89e08cd7, 11,985 minified / 5,030 gzip bytes,
+with zero runtime dependencies. The WASM/cache prototypes remain research only.
+
+The final score-default consumer tarball is 95,685 bytes (418,199 unpacked);
+research, documentation and comparator payloads remain excluded. The frozen
+precision study is preserved at 83fd733 on `research/precision-study`.

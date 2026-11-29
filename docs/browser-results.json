@@ -94,7 +94,7 @@
     "bundleSha256": "4225b67448fac0ac1b4861f95fce59f1706c220ae9973632ee28905073f1ccab"
   },
   "actualSafari": "pending macOS CI; not available on this Linux host",
-  "candidateBundleSha256": "ed1d0fa354613564e2f71bb00cc13e1cb3dfc0517e3c6cda2bd59ae216bfcd4e",
+  "candidateBundleSha256": "89e08cd7153cbffc036cd528a4a8535b927d320202352c978764859513fb148f",
   "standardEngines": {
     "engines": ["Chromium", "Firefox", "WebKit"],
     "formats": ["esm", "script"],
@@ -103,7 +103,8 @@
     "libraryChecks": 6,
     "documentationChecks": 3,
     "imageLoaderChecks": 3,
-    "bundleSha256": "ed1d0fa354613564e2f71bb00cc13e1cb3dfc0517e3c6cda2bd59ae216bfcd4e"
+    "bundleSha256": "89e08cd7153cbffc036cd528a4a8535b927d320202352c978764859513fb148f",
+    "scoreDefault": "Passed: mssim returned without own ssim_map property; explicit maps remain checked in both formats"
   },
   "authorProfile": "gaussian checked in ESM/script through Chromium/Firefox/WebKit and vendor builds; WebDriver suite adds 2 author-profile configurations",
   "documentationExamples": {
@@ -136,5 +137,15 @@
     "visualUi": "unverified: supported managed preview relay failed readiness on port 4173",
     "published": false
   },
-  "scopeNote": "Standard engine, documentation and loading checks use the current bundle. Vendor/WebDriver records retain their earlier bundle fingerprints and are historical evidence."
+  "scopeNote": "Standard engine, documentation and loading checks use the current bundle. Vendor/WebDriver records retain their earlier bundle fingerprints and are historical evidence.",
+  "scoreOnlyApi": {
+    "default": true,
+    "optInMap": "map:true",
+    "engines": ["Chromium", "Firefox", "WebKit"],
+    "numericTests": 121,
+    "unitTests": 115,
+    "coreCoveragePercent": 100,
+    "publishedMeansBitIdenticalToFullMapBaseline": 1167,
+    "node22and26TargetedTestsEach": 11
+  }
 }

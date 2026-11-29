@@ -5,7 +5,8 @@ import type { ImageMatrix, Options } from './types'
 export function originalSsim(
   pixels1: ImageMatrix,
   pixels2: ImageMatrix,
-  options: Options
+  options: Options,
+  map = true
 ) {
-  return gaussianSsim(pixels1, pixels2, options, false)
+  return gaussianSsim(pixels1, pixels2, options, false, false, map)
 }

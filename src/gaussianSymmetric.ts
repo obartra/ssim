@@ -6,7 +6,8 @@ export function symmetricKernel(
   b: ImageMatrix,
   weights: number[],
   c1: number,
-  c2: number
+  c2: number,
+  map = true
 ): Matrix {
   const size = weights.length,
     half = size >> 1,
@@ -14,10 +15,11 @@ export function symmetricKernel(
     height = a.height - size + 1
   const rows = new Float64Array(size * width * 5),
     slots = new Int32Array(size)
-  const data = new Array<number>(width * height),
+  const data = map ? new Array<number>(width * height) : [],
     av = a.data,
     bv = b.data
-  let nextRow = 0
+  let nextRow = 0,
+    sum = 0
   for (let y = 0; y < height; y++) {
     for (; nextRow < y + size; nextRow++) {
       const rowOffset = (nextRow % size) * width * 5,
@@ -77,10 +79,17 @@ export function symmetricKernel(
       const mx2 = sx * sx,
         my2 = sy * sy,
         mxy = sx * sy
-      data[y * width + x] =
+      const value =
         ((2 * mxy + c1) * (2 * (xy - mxy) + c2)) /
         ((mx2 + my2 + c1) * (xx - mx2 + (yy - my2) + c2))
+      if (map) data[y * width + x] = value
+      else sum += value
     }
   }
-  return { width, height, data }
+  return {
+    width,
+    height,
+    data,
+    ...(map ? {} : { mssim: sum / (width * height) }),
+  }
 }

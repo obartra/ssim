@@ -10,6 +10,12 @@ retained on `codex/modernize-ssim`.
 Browser image-loading helpers are available through `ssim.js/browser`, separately
 from the dependency-free core. Both entries have zero runtime dependencies.
 
+Version 4 also returns the score without a local map by default. Existing
+`.mssim` consumers keep the same result shape. Add `{ map: true }` when reading
+`result.ssim_map`; TypeScript narrows that explicit call to a result with a map.
+This removes full-map allocation from score-only calls for every algorithm while
+preserving each algorithm's pooling order, including Weber's compensated rows.
+
 ## Supported platforms
 
 - Maintained Node LTS releases starting with Node 22.14; CI covers Node 22, 24, and 26.

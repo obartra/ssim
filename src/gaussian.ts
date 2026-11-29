@@ -51,17 +51,19 @@ function separableKernel(
   pixels2: ImageMatrix,
   kernel: number[],
   c1: number,
-  c2: number
+  c2: number,
+  map: boolean
 ): Matrix {
   const size = kernel.length,
     width = pixels1.width - size + 1,
     height = pixels1.height - size + 1
-  const data = new Array<number>(width * height),
+  const data = map ? new Array<number>(width * height) : [],
     a = pixels1.data,
     b = pixels2.data
   const rows = new Float64Array(size * width * 5),
     slots = new Float64Array(size)
-  let nextRow = 0
+  let nextRow = 0,
+    sum = 0
   for (let y = 0; y < height; y++) {
     for (; nextRow < y + size; nextRow++) {
       const rowOffset = (nextRow % size) * width * 5
@@ -107,10 +109,17 @@ function separableKernel(
         yy += rows[offset + 3] * weight
         xy += rows[offset + 4] * weight
       }
-      data[y * width + x] = score(sx, sy, xx, yy, xy, c1, c2)
+      const value = score(sx, sy, xx, yy, xy, c1, c2)
+      if (map) data[y * width + x] = value
+      else sum += value
     }
   }
-  return { data, width, height }
+  return {
+    data,
+    width,
+    height,
+    ...(map ? {} : { mssim: sum / (width * height) }),
+  }
 }
 function directKernel(
   pixels1: ImageMatrix,
@@ -118,11 +127,12 @@ function directKernel(
   kernel: number[],
   size: number,
   c1: number,
-  c2: number
+  c2: number,
+  map: boolean
 ): Matrix {
   const width = pixels1.width - size + 1,
     height = pixels1.height - size + 1
-  const data = new Array<number>(width * height)
+  const data = map ? new Array<number>(width * height) : []
   const a =
     pixels1.data instanceof Float64Array
       ? pixels1.data
@@ -131,6 +141,7 @@ function directKernel(
     pixels2.data instanceof Float64Array
       ? pixels2.data
       : Float64Array.from(pixels2.data)
+  let sum = 0
   for (let y = 0; y < height; y++)
     for (let x = 0; x < width; x++) {
       let sx = 0,
@@ -182,16 +193,24 @@ function directKernel(
             xy += av * bv * weight
           }
       }
-      data[y * width + x] = score(sx, sy, xx, yy, xy, c1, c2)
+      const value = score(sx, sy, xx, yy, xy, c1, c2)
+      if (map) data[y * width + x] = value
+      else sum += value
     }
-  return { data, width, height }
+  return {
+    data,
+    width,
+    height,
+    ...(map ? {} : { mssim: sum / (width * height) }),
+  }
 }
 export function gaussianSsim(
   pixels1: ImageMatrix,
   pixels2: ImageMatrix,
   options: Options,
   separable: boolean,
-  paired = false
+  paired = false,
+  map = true
 ): Matrix {
   const kernel = weights(options.windowSize, separable)
   const L = 2 ** options.bitDepth - 1
@@ -202,8 +221,8 @@ export function gaussianSsim(
     c2 = 0
   }
   if (separable && paired)
-    return symmetricKernel(pixels1, pixels2, kernel, c1, c2)
+    return symmetricKernel(pixels1, pixels2, kernel, c1, c2, map)
   return separable
-    ? separableKernel(pixels1, pixels2, kernel, c1, c2)
-    : directKernel(pixels1, pixels2, kernel, options.windowSize, c1, c2)
+    ? separableKernel(pixels1, pixels2, kernel, c1, c2, map)
+    : directKernel(pixels1, pixels2, kernel, options.windowSize, c1, c2, map)
 }

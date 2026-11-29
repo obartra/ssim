@@ -1,17 +1,18 @@
 {
-  "date": "2026-11-29T20:39:43.116Z",
+  "date": "2026-11-29T21:42:02.234Z",
   "node": "v24.22.3",
-  "bundleSha256": "ed1d0fa354613564e2f71bb00cc13e1cb3dfc0517e3c6cda2bd59ae216bfcd4e",
+  "bundleSha256": "89e08cd7153cbffc036cd528a4a8535b927d320202352c978764859513fb148f",
   "fixtureSha256": "e96b0e9a8df9eb32dcb76016e896c742e168bd3c9b45b79d229a5a18ba6f0b2a",
   "harnessSha256": "867babbaedf342fc118940d7b6e65800473a86bad0aaf5624434891033f7a484",
   "sourceHashes": {
     "scripts/validate-reference.mjs": "867babbaedf342fc118940d7b6e65800473a86bad0aaf5624434891033f7a484",
     "spec/samples/reference/author-scores.json": "e96b0e9a8df9eb32dcb76016e896c742e168bd3c9b45b79d229a5a18ba6f0b2a",
-    "benchmarks/competitors/adapters.mjs": "4a8fbfea0406837b9b853e35b8dda3b7430c30091153df18e6bf467f40eaafb9",
+    "benchmarks/competitors/adapters.mjs": "cc2e2346e3feb2ae79a14666844271b833c160edc87cef33afb8bf46c3f1000e",
     "benchmarks/competitors/package-lock.json": "7ca7e9197853b7cf5f0b70d5bf43e51452772455b5724a0064a5b8a9d371f2ff"
   },
   "profileSettings": {
     "gaussian": {
+      "map": false,
       "windowSize": 11,
       "k1": 0.01,
       "k2": 0.03,
@@ -22,6 +23,7 @@
       "rgb2grayVersion": "matlab"
     },
     "fast-legacy": {
+      "map": false,
       "windowSize": 11,
       "k1": 0.01,
       "k2": 0.03,
@@ -32,6 +34,7 @@
       "rgb2grayVersion": "original"
     },
     "original-legacy": {
+      "map": false,
       "windowSize": 11,
       "k1": 0.01,
       "k2": 0.03,
@@ -42,6 +45,7 @@
       "rgb2grayVersion": "original"
     },
     "weber-legacy": {
+      "map": false,
       "windowSize": 11,
       "k1": 0.01,
       "k2": 0.03,
@@ -52,6 +56,7 @@
       "rgb2grayVersion": "original"
     },
     "bezkrovny-legacy": {
+      "map": false,
       "windowSize": 11,
       "k1": 0.01,
       "k2": 0.03,
@@ -102,6 +107,7 @@
   },
   "protocol": {
     "profile": {
+      "map": false,
       "windowSize": 11,
       "k1": 0.01,
       "k2": 0.03,

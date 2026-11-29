@@ -165,15 +165,15 @@ with human ratings while differing from the authors' numerical algorithm.
 <!-- REFERENCE_SPEED:START -->
 
 The author Gaussian profile has lower median latency than the tested BlazeDiff
-JavaScript Gaussian path on **7/7 fixtures** (2.19–5.06× speedup).
+JavaScript Gaussian path on **7/7 fixtures** (2.20–4.99× speedup).
 These are three isolated rounds of full calls including preparation and map output.
 Native Rust Gaussian is faster on **7/7**; preprocessing and output contracts differ.
 
 | Gaussian profile | 256×256 noise | 1024×768 UI | 1080p UI |
 | --- | ---: | ---: | ---: |
-| SSIM.js author Gaussian | 4.54 ms | 12.07 ms | 24.78 ms |
-| BlazeDiff JS Gaussian | 9.94 ms | 44.45 ms | 125.38 ms |
-| BlazeDiff Rust Gaussian | 0.77 ms | 5.45 ms | 17.82 ms |
+| SSIM.js author Gaussian | 4.49 ms | 11.76 ms | 24.56 ms |
+| BlazeDiff JS Gaussian | 10.01 ms | 44.41 ms | 122.68 ms |
+| BlazeDiff Rust Gaussian | 0.77 ms | 6.00 ms | 18.87 ms |
 
 Accuracy is measured on LIVE/IVC above; timing uses the seven separately described
 [benchmark fixtures](Comparison.md). The fastest uniform/block/pixel-count path

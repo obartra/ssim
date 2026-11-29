@@ -1,6 +1,6 @@
 import { it } from 'node:test'
 import assert from 'node:assert/strict'
-import { ssim } from '../../dist/index.js'
+import { ssimWithMap as ssim } from '../helpers/ssimWithMap.ts'
 
 it('all four algorithms reduce to the independent luminance formula for one-pixel windows', () => {
   const width = 17,

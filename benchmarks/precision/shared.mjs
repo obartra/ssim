@@ -19,6 +19,14 @@ export async function profiles() {
   return catalog(bytes)
 }
 export async function snapshot(driver) {
+  if (
+    driver &&
+    sha(await readFile(new URL('dist/index.mjs', root))) !==
+      'ed1d0fa354613564e2f71bb00cc13e1cb3dfc0517e3c6cda2bd59ae216bfcd4e'
+  )
+    throw new Error(
+      'This frozen full-map study requires a built checkout of research/precision-study. The main API now defaults to score-only; do not label that different workload as the old baseline.'
+    )
   const paths = [
     'dist/index.mjs',
     'spec/samples/reference/author-scores.json',

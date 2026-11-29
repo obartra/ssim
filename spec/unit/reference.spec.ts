@@ -1,6 +1,7 @@
 import { it } from 'node:test'
 import assert from 'node:assert/strict'
-import { ssim, getOptions } from '../../dist/index.js'
+import { ssimWithMap as ssim } from '../helpers/ssimWithMap.ts'
+import { getOptions } from '../../dist/index.js'
 import { preparePixels } from '../../dist/pixels.js'
 import { referenceSsim } from '../../dist/referenceSsim.js'
 import { readpixels } from '../helpers/readpixels.ts'

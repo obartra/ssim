@@ -5,7 +5,9 @@ import assert from 'node:assert/strict'
 import type { ImageData } from '../../dist/types.js'
 import arScores from '../samples/aspectratio.json' with { type: 'json' }
 import { getJSONScores } from '../helpers/getJSONScores.ts'
-import * as lib from '../../dist/index.js'
+import * as api from '../../dist/index.js'
+import { ssimWithMap } from '../helpers/ssimWithMap.ts'
+const lib = { ...api, ssim: ssimWithMap }
 import lenaScores from '../samples/lena.json' with { type: 'json' }
 import { join, resolve } from 'path'
 import { roundTo } from '../helpers/round.ts'

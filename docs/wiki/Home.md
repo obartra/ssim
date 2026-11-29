@@ -1,13 +1,14 @@
 # SSIM.js
 
 Compare two decoded RGBA images synchronously and get a structural-similarity
-score plus a local map. The same API works in Node.js and evergreen browsers,
-with TypeScript declarations and no runtime dependencies.
+score and an optional local map. The same API works in Node.js and evergreen browsers,
+with TypeScript declarations and no runtime dependencies. Use `{ map: true }`
+when you need local scores; the default returns the mean score.
 
 [Quick start](../../README.md#quick-start) · [Interactive demo](../../demo/README.md) · [API](../Usage.md)
 
 Version 4 defaults to the original authors' Gaussian SSIM reference, with
-MATLAB-compatible luminance and scale alignment. Consumers need no runtime dependencies. The complete core is 4.72 KiB gzip;
+MATLAB-compatible luminance and scale alignment. Consumers need no runtime dependencies. The complete core is 4.91 KiB gzip;
 [measured bundle sizes](../bundle-size.json) include the optional browser entry.
 
 ## Start with the task
