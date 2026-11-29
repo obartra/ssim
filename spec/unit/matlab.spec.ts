@@ -1,4 +1,6 @@
-import * as matlab from '../../src/matlab'
+import { describe, test } from 'node:test'
+import assert from 'node:assert/strict'
+import * as matlab from '../../dist/matlab/index.js'
 
 const methods: Array<keyof typeof matlab> = [
   'conv2',
@@ -16,10 +18,10 @@ const methods: Array<keyof typeof matlab> = [
 
 describe('matlab', () => {
   test('should expose matlab related methods', () => {
-    expect(matlab).toEqual(expect.any(Object))
+    assert.strictEqual(typeof matlab, 'object')
 
     methods.forEach((method) =>
-      expect(matlab[method]).toEqual(expect.any(Function))
+      assert.strictEqual(typeof matlab[method], 'function')
     )
   })
 })

@@ -1,4 +1,4 @@
-import { Matrix, ImageData } from '../../src/types'
+import type { Matrix, ImageData } from '../../dist/types.js'
 
 type AnyMatrix =
   | Matrix

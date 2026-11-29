@@ -1,4 +1,4 @@
-import { Matrix } from '../../src/types'
+import type { Matrix } from '../../dist/types.js'
 
 export function roundTo(num: number, precision = 3): number {
   return Math.round(num * 10 ** precision) / 10 ** precision

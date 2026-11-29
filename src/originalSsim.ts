@@ -1,5 +1,4 @@
-/* eslint-disable max-statements */
-// Exceeding max-statements to preserve the structure of the original Matlab script
+// Preserve the structure of the original Matlab script
 import {
   add2d,
   divide2d,

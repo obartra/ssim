@@ -5,7 +5,12 @@
  */
 import { ImageMatrix, MSSIMMatrix, Options } from './types'
 
-function edgeHandler(w: number, h: number, sumArray: any, matrixWidth: number) {
+function edgeHandler(
+  w: number,
+  h: number,
+  sumArray: ArrayLike<number>,
+  matrixWidth: number
+) {
   const rightEdge = sumArray[h * matrixWidth + w + 1]
   const bottomEdge = sumArray[(h + 1) * matrixWidth + w]
   const bottomRightEdge = sumArray[(h + 1) * matrixWidth + w + 1]
@@ -19,7 +24,8 @@ export function partialSumMatrix1(
   const { width, height, data } = pixels
   const matrixWidth = width + 1
   const matrixHeight = height + 1
-  const sumArray = new Int32Array(matrixWidth * matrixHeight)
+  // Squared 8-bit pixel sums overflow Int32 above 33,025 bright pixels.
+  const sumArray = new Float64Array(matrixWidth * matrixHeight)
   for (let h = height - 1; h >= 0; --h) {
     for (let w = width - 1; w >= 0; --w) {
       const { rightEdge, bottomEdge, bottomRightEdge } = edgeHandler(
@@ -45,7 +51,8 @@ export function partialSumMatrix2(
   const { data: data2 } = pixels2
   const matrixWidth = width + 1
   const matrixHeight = height + 1
-  const sumArray = new Int32Array(matrixWidth * matrixHeight)
+  // Squared 8-bit pixel sums overflow Int32 above 33,025 bright pixels.
+  const sumArray = new Float64Array(matrixWidth * matrixHeight)
   for (let h = height - 1; h >= 0; --h) {
     for (let w = width - 1; w >= 0; --w) {
       const { rightEdge, bottomEdge, bottomRightEdge } = edgeHandler(
@@ -66,7 +73,7 @@ export function partialSumMatrix2(
 }
 
 export function windowMatrix(
-  sumMatrix: any,
+  sumMatrix: ImageMatrix,
   windowSize: number,
   divisor: number
 ) {
@@ -75,7 +82,7 @@ export function windowMatrix(
   const imageHeight = matrixHeight - 1
   const windowWidth = imageWidth - windowSize + 1
   const windowHeight = imageHeight - windowSize + 1
-  const windows = new Int32Array(windowWidth * windowHeight)
+  const windows = new Float64Array(windowWidth * windowHeight)
   for (let h = 0; h < imageHeight; ++h) {
     for (let w = 0; w < imageWidth; ++w) {
       if (w < windowWidth && h < windowHeight) {
@@ -89,7 +96,7 @@ export function windowMatrix(
           // value at (w+windowSize, h+windowSize) == bottomRight corner
           sumArray[matrixWidth * (h + windowSize) + w + windowSize]
 
-        windows[h * windowWidth + w] = sum / divisor
+        windows[h * windowWidth + w] = Math.trunc(sum / divisor)
       }
     }
   }
@@ -106,7 +113,7 @@ export function windowSums(pixels: ImageMatrix, windowSize: number) {
 
 export function windowVariance(
   pixels: ImageMatrix,
-  sums: any,
+  sums: ImageMatrix,
   windowSize: number
 ) {
   const varianceCalculation = (v: number) => v * v
@@ -121,7 +128,8 @@ export function windowVariance(
     const sumSquares = varX.data[i] / windowSquared
 
     const squareMeans = mean * mean
-    varX.data[i] = 1024 * (sumSquares - squareMeans)
+    // Retain legacy fixed-point quantization without 32-bit wrapping.
+    varX.data[i] = Math.trunc(1024 * (sumSquares - squareMeans))
   }
   return varX
 }
@@ -129,8 +137,8 @@ export function windowVariance(
 export function windowCovariance(
   pixels1: ImageMatrix,
   pixels2: ImageMatrix,
-  sums1: any,
-  sums2: any,
+  sums1: ImageMatrix,
+  sums2: ImageMatrix,
   windowSize: number
 ) {
   const covarianceCalculation = (a: number, b: number) => a * b
@@ -141,20 +149,20 @@ export function windowCovariance(
     1
   )
   for (let i = 0; i < sums1.data.length; ++i) {
-    covXY.data[i] =
+    covXY.data[i] = Math.trunc(
       1024 *
-      (covXY.data[i] / windowSquared -
-        (sums1.data[i] / windowSquared) * (sums2.data[i] / windowSquared))
+        (covXY.data[i] / windowSquared -
+          (sums1.data[i] / windowSquared) * (sums2.data[i] / windowSquared))
+    )
   }
   return covXY
 }
 
 /**
  * Generates a SSIM map based on two input image matrices.
- * Weber SSIM is an SSIM algorithm that operates in linear time by building
- * partial sum arrays of values, variances, and covariances, making each lookup
- * performable in constant time and each variance calculation, only performed
- * once.
+ * Weber SSIM operates in linear time with sliding sums, squared sums, and
+ * cross-products. Five vertical column moments serve every window in a row;
+ * only O(image width) temporary moment storage is needed.
  *
  * Images must be a 2-Dimensional grayscale image.
  *
@@ -177,48 +185,91 @@ export function weberSsim(
   const c1 = k1 * L * (k1 * L)
   const c2 = k2 * L * (k2 * L)
   const windowSquared = windowSize * windowSize
-  const pixels1Rounded = {
-    ...pixels1,
-    data: Int32Array.from(pixels1.data, (v) => v + 0.5),
-  }
-  const pixels2Rounded = {
-    ...pixels2,
-    data: Int32Array.from(pixels2.data, (v) => v + 0.5),
-  }
-  const sums1 = windowSums(pixels1Rounded, windowSize)
-  const variance1 = windowVariance(pixels1Rounded, sums1, windowSize)
-
-  const sums2 = windowSums(pixels2Rounded, windowSize)
-  const variance2 = windowVariance(pixels2Rounded, sums2, windowSize)
-  const covariance = windowCovariance(
-    pixels1Rounded,
-    pixels2Rounded,
-    sums1,
-    sums2,
-    windowSize
-  )
-  const size = sums1.data.length
-
-  let mssim = 0
-  const ssims = new Array(size)
-  for (let i = 0; i < size; ++i) {
-    const meanx = sums1.data[i] / windowSquared
-    const meany = sums2.data[i] / windowSquared
-    const varx = variance1.data[i] / 1024
-    const vary = variance2.data[i] / 1024
-    const cov = covariance.data[i] / 1024
-    const na = 2 * meanx * meany + c1
-    const nb = 2 * cov + c2
-    const da = meanx * meanx + meany * meany + c1
-    const db = varx + vary + c2
-    const ssim = (na * nb) / da / db
-    ssims[i] = ssim
-    if (i == 0) {
-      mssim = ssim
-    } else {
-      mssim = mssim + (ssim - mssim) / (i + 1)
+  // Five vertical column moments, updated by removing the outgoing row and
+  // adding the incoming row. Storage depends on width, not image area.
+  // Rounded byte moments are exact integers; sliding does not accumulate drift.
+  const columns = new Float64Array(pixels1.width * 5)
+  const sumX = columns.subarray(0, pixels1.width)
+  const sumY = columns.subarray(pixels1.width, pixels1.width * 2)
+  const squareX = columns.subarray(pixels1.width * 2, pixels1.width * 3)
+  const squareY = columns.subarray(pixels1.width * 3, pixels1.width * 4)
+  const product = columns.subarray(pixels1.width * 4)
+  for (let y = 0; y < windowSize; y++) {
+    for (let x = 0; x < pixels1.width; x++) {
+      const input = y * pixels1.width + x
+      const a = (pixels1.data[input] + 0.5) | 0
+      const b = (pixels2.data[input] + 0.5) | 0
+      sumX[x] += a
+      sumY[x] += b
+      squareX[x] += a * a
+      squareY[x] += b * b
+      product[x] += a * b
     }
   }
-
-  return { data: ssims, width: sums1.width, height: sums1.height, mssim }
+  const width = pixels1.width - windowSize + 1
+  const height = pixels1.height - windowSize + 1
+  const ssims = new Array<number>(width * height)
+  let mssim = 0
+  let index = 0
+  for (let y = 0; y < height; y++) {
+    if (y > 0) {
+      for (let x = 0; x < pixels1.width; x++) {
+        const top = (y - 1) * pixels1.width + x
+        const bottom = top + windowSize * pixels1.width
+        const a = (pixels1.data[top] + 0.5) | 0
+        const b = (pixels2.data[top] + 0.5) | 0
+        const c = (pixels1.data[bottom] + 0.5) | 0
+        const d = (pixels2.data[bottom] + 0.5) | 0
+        sumX[x] += c - a
+        sumY[x] += d - b
+        squareX[x] += c * c - a * a
+        squareY[x] += d * d - b * b
+        product[x] += c * d - a * b
+      }
+    }
+    let sx = 0,
+      sy = 0,
+      xx = 0,
+      yy = 0,
+      xy = 0
+    for (let x = 0; x < windowSize; x++) {
+      sx += sumX[x]
+      sy += sumY[x]
+      xx += squareX[x]
+      yy += squareY[x]
+      xy += product[x]
+    }
+    for (let x = 0; x < width; x++, index++) {
+      const meanx = sx / windowSquared
+      const meany = sy / windowSquared
+      // Preserve the reference fixed-point truncation and arithmetic order.
+      const varx =
+        Math.trunc(1024 * (xx / windowSquared - meanx * meanx)) / 1024
+      const vary =
+        Math.trunc(1024 * (yy / windowSquared - meany * meany)) / 1024
+      const cov =
+        Math.trunc(
+          1024 *
+            (xy / windowSquared - (sx / windowSquared) * (sy / windowSquared))
+        ) / 1024
+      const na = 2 * meanx * meany + c1
+      const nb = 2 * cov + c2
+      const da = meanx * meanx + meany * meany + c1
+      const db = varx + vary + c2
+      const score = (na * nb) / da / db
+      ssims[index] = score
+      mssim = index === 0 ? score : mssim + (score - mssim) / (index + 1)
+      // Slide horizontally through those same moments. Preserve score and
+      // mean accumulation order, including the reference 1/1024 truncation.
+      const next = x + windowSize
+      if (next < pixels1.width) {
+        sx += sumX[next] - sumX[x]
+        sy += sumY[next] - sumY[x]
+        xx += squareX[next] - squareX[x]
+        yy += squareY[next] - squareY[x]
+        xy += product[next] - product[x]
+      }
+    }
+  }
+  return { data: ssims, width, height, mssim }
 }

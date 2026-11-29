@@ -1,7 +1,7 @@
 import { join } from 'path'
 import { readFileSync } from 'fs'
 
-const testPath = join(__dirname, '../')
+const testPath = join(import.meta.dirname, '../')
 
 function toMx(txt: Buffer): number[][] {
   return txt

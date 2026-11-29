@@ -1,7 +1,9 @@
-import { defaults } from '../../src/defaults'
-import { downsample } from '../../src/downsample'
-import { samples } from '../helpers/matrices'
-import { Options } from '../../src/types'
+import { describe, test, beforeEach } from 'node:test'
+import assert from 'node:assert/strict'
+import { defaults } from '../../dist/defaults.js'
+import { downsample } from '../../dist/downsample.js'
+import { samples } from '../helpers/matrices.ts'
+import type { Options } from '../../dist/types.js'
 
 describe('downsample', () => {
   let options: Options
@@ -20,19 +22,15 @@ describe('downsample', () => {
 
     const resized = downsample([A, B], limMaxSize)
 
-    expect(resized[0]).toEqual(
-      expect.objectContaining({
-        width: 24,
-        height: 18,
-      })
-    )
-    expect(resized[1]).toEqual(
-      expect.objectContaining({
-        width: 24,
-        height: 18,
-      })
-    )
-    expect(resized.length).toBe(2)
+    assert.partialDeepStrictEqual(resized[0], {
+      width: 24,
+      height: 18,
+    })
+    assert.partialDeepStrictEqual(resized[1], {
+      width: 24,
+      height: 18,
+    })
+    assert.strictEqual(resized.length, 2)
   })
 
   test('should honor max size parameter if it is at least half the size', () => {
@@ -46,19 +44,15 @@ describe('downsample', () => {
 
     const resized = downsample([A, B], limMaxSize)
 
-    expect(resized[0]).toEqual(
-      expect.objectContaining({
-        width: 12,
-        height: 9,
-      })
-    )
-    expect(resized[1]).toEqual(
-      expect.objectContaining({
-        width: 12,
-        height: 9,
-      })
-    )
-    expect(resized.length).toBe(2)
+    assert.partialDeepStrictEqual(resized[0], {
+      width: 12,
+      height: 9,
+    })
+    assert.partialDeepStrictEqual(resized[1], {
+      width: 12,
+      height: 9,
+    })
+    assert.strictEqual(resized.length, 2)
   })
 
   test('should default max size parameter to 256', () => {
@@ -71,18 +65,14 @@ describe('downsample', () => {
     }
     const resized = downsample([A, B], limMaxSize)
 
-    expect(resized[0]).toEqual(
-      expect.objectContaining({
-        width: 24,
-        height: 18,
-      })
-    )
-    expect(resized[1]).toEqual(
-      expect.objectContaining({
-        width: 24,
-        height: 18,
-      })
-    )
-    expect(resized.length).toBe(2)
+    assert.partialDeepStrictEqual(resized[0], {
+      width: 24,
+      height: 18,
+    })
+    assert.partialDeepStrictEqual(resized[1], {
+      width: 24,
+      height: 18,
+    })
+    assert.strictEqual(resized.length, 2)
   })
 })

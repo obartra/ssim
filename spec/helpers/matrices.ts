@@ -1,6 +1,6 @@
-import imageSamples from './imageSamples.json'
-import { loadCsv } from './sampleloader'
-import { flatMxToData } from './util'
+import imageSamples from './imageSamples.json' with { type: 'json' }
+import { loadCsv } from './sampleloader.ts'
+import { flatMxToData } from './util.ts'
 
 const sampleCsv = loadCsv({
   lena: './samples/lena/q1.csv',

@@ -1,0 +1,112 @@
+# Migrating from 3.5.0 to 4.x
+
+Version 4 raises the platform baseline so obsolete browser support no longer dictates
+the implementation or toolchain. The current branch uses `4.0.0-next.0` and is not
+published. The core call, option defaults, four algorithms, and result fields remain.
+
+## Supported platforms
+
+- Maintained Node LTS releases starting with Node 22.14; CI covers Node 22, 24, and 26.
+- Current and previous stable Chrome, Edge, Firefox, and Safari releases.
+- ES2022 output. Older engines, Internet Explorer, and AMD loaders are unsupported.
+
+Use a supported Node version or remain on 3.x. The ES2022 target is a syntax baseline,
+not a promise to maintain every older browser that happens to parse that syntax.
+There are no legacy-browser polyfills or Babel transforms in the production build.
+
+## Imports
+
+ESM (Node, browsers, or bundlers):
+
+```js
+import ssim, { ssim as compare } from 'ssim.js'
+```
+
+CommonJS:
+
+```js
+const { ssim } = require('ssim.js')
+```
+
+For a plain script tag, keep `dist/ssim.web.js` and call `ssim.ssim(image1, image2)`.
+The file is now an IIFE global build, not UMD. Replace AMD `define`/`require` loading
+with an ESM import or a plain script. Native browser imports can use the version-pinned
+`dist/index.mjs` bundle URL. TypeScript declarations are provided for both module systems.
+
+The export map supports the package root, `package.json`, and explicit `dist/*` paths.
+Private `src/*` imports and extensionless deep imports are unsupported. Prefer the
+package root; low-level internal modules are not a stable public API.
+
+## Development and release tooling
+
+Run `npm ci` instead of Yarn Classic. Webpack/ts-loader, the Airbnb/React ESLint
+plugins, unused core-js/request/image-type/benchmark/nodemon dependencies, Commitizen,
+semantic-release and its obsolete setup CLI, CircleCI, and Code Climate integration
+have been removed. esbuild, TypeScript, TypeScript-aware ESLint flat config, Prettier, and Playwright
+handle build, verification, and browser checks. Tests use Node's native TypeScript
+stripping, `node:test`, and `node:assert`. Jest, ts-jest, and their Babel transformer
+dependencies have been removed.
+
+The compiler stays on supported 6.0.x because the installed typescript-eslint
+version declares support for TypeScript <6.1; ts-jest no longer constrains it. Renovate proposes reviewed updates;
+it cannot silently replace the frozen 3.5.0 numerical baseline.
+
+`canvas` is kept as a test-only decoder so an image-library change does not silently
+alter the scientific inputs. Application decoders remain separate from SSIM.js.
+
+## Input validation
+
+Version 4 reports malformed inputs before they reach the numerical kernels. Use
+positive safe integer dimensions and exactly `width * height * 4` bytes in a
+`Uint8ClampedArray`, `Uint8Array`, or Node `Buffer`. Plain arrays, encoded image
+buffers used as an image object, other typed-array formats, and mismatched lengths
+are rejected. Cross-realm byte arrays and subarray views are supported.
+
+Unknown/inherited option names and invalid enum values are rejected. Numeric options
+must be finite, window/max sizes must be positive safe integers, and `bitDepth` is
+limited to 1–32. `k1`/`k2` remain nonnegative but may not overflow their stability
+constants. Most explicit `undefined` numeric overrides are invalid; omit the option
+to use its default. `maxSize: undefined` retains its existing fallback behavior.
+
+For `weber`, `fast`, and `original`, ensure both dimensions **after downsampling**
+are at least `windowSize`. For example, a 10x10 image with the default 11-pixel window
+now produces a clear `RangeError`. Supply a smaller window or choose a suitable
+algorithm. Bezkrovny continues to accept partial windows and 1x1 images.
+
+These are deliberate validation changes, not silent resizing, padding, or option
+coercion. See [Usage](Usage.md) for error types and numerical caveats.
+
+## Numerical behavior and WASM
+
+Option defaults are preserved. Tests compare full maps and means against 3.5.0
+and historical reference fixtures for unaffected configurations. The large-window
+Weber overflow correction below intentionally changes affected scores. Alpha remains
+ignored, and loading paths/URLs is still the application's responsibility.
+
+WASM and a local Go executable were evaluated and excluded because measured
+complete-call performance did not justify shipping them. The package remains
+synchronous JavaScript with no runtime dependencies, automatic asset download,
+server, or native process. See [Performance](Performance.md).
+
+For the legacy `fast` implementation, an even `windowSize` uses the next odd kernel
+size. For example, `windowSize: 2` requires an effective image of at least 3x3.
+Other implementations use the configured size directly. Validation follows the
+actual kernel without changing its arithmetic or silently choosing another window.
+
+## Large-window Weber correction
+
+The Weber implementation now uses Float64 sum buffers instead of signed 32-bit
+buffers, while preserving the existing 1/1024 variance/covariance quantization.
+Large windows could overflow in 3.5.0. With constant images at intensities 255 and
+128, a 182x182 window previously returned approximately -0.000362 instead of the
+closed-form SSIM value 0.801893. Version 4 returns the corrected result. This is a
+deliberate score change for affected large-window comparisons, not blanket numerical
+parity with 3.5.0 for every configuration. Default-window compatibility is checked
+separately with full-map comparisons and historical image fixtures.
+
+Internal moment/window buffers use 8 bytes per entry instead of 4, increasing their
+memory cost. Public `ssim_map.data` remains a number array. Applications importing
+low-level Weber helpers should expect Float64Array rather than Int32Array storage.
+The final fused implementation eliminates rounded input copies and materialized
+window maps; wide moment buffers remain. See [performance notes](Performance.md)
+for the measured allocation reduction and reproducible timing harness.

@@ -1,7 +1,9 @@
+import type { ImageData } from '../../dist/types.js'
+
+export type DecodedImage = ImageData & { readonly data: Uint8ClampedArray }
 import fs from 'fs'
 import http from 'https'
 import Canvas from 'canvas'
-import imageType from 'image-type'
 
 /**
  * If `limit` is set, it will return proportional dimensions to `width` and `height` with the
@@ -46,26 +48,24 @@ export function getLimitDimensions(
  * @memberOf readpixels
  * @since 0.0.1
  */
-function parse(data: Buffer, limit: number): Promise<ImageData> {
-  const { ext = '' } = imageType(data) || {}
-
+function parse(data: Buffer, limit: number): Promise<DecodedImage> {
   return new Promise((resolve, reject) => {
-      Canvas.loadImage(data)
-        .then((img) => {
-          const { width, height } = getLimitDimensions(
-            img.width,
-            img.height,
-            limit
-          )
-          const canvas = Canvas.createCanvas(width, height)
-          const ctx = canvas.getContext('2d')
+    Canvas.loadImage(data)
+      .then((img) => {
+        const { width, height } = getLimitDimensions(
+          img.width,
+          img.height,
+          limit
+        )
+        const canvas = Canvas.createCanvas(width, height)
+        const ctx = canvas.getContext('2d')
 
-          ctx.drawImage(img, 0, 0, img.width, img.height, 0, 0, width, height)
+        ctx.drawImage(img, 0, 0, img.width, img.height, 0, 0, width, height)
 
-          return ctx.getImageData(0, 0, width, height)
-        })
-        .then(resolve)
-        .catch(reject)
+        return ctx.getImageData(0, 0, width, height)
+      })
+      .then(resolve)
+      .catch(reject)
   })
 }
 
@@ -101,7 +101,7 @@ function loadFs(path: string): Promise<Buffer> {
 export function readpixels(
   url: string | Buffer,
   limit = 0
-): Promise<ImageData> {
+): Promise<DecodedImage> {
   let bufferPromise
 
   if (Buffer.isBuffer(url)) {

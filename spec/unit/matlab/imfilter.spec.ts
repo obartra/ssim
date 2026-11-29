@@ -1,4 +1,6 @@
-import { imfilter } from '../../../src/matlab/imfilter'
+import { describe, test } from 'node:test'
+import assert from 'node:assert/strict'
+import { imfilter } from '../../../dist/matlab/imfilter.js'
 
 describe('imfilter', () => {
   test('should match Matlab symmetric, same imfilter', () => {
@@ -18,7 +20,7 @@ describe('imfilter', () => {
       height: 4,
     }
 
-    expect(imfilter(A, f)).toEqual(C)
+    assert.deepStrictEqual(imfilter(A, f), C)
   })
 
   test('should return a matrix of the same dimensions when resSize is "same"', () => {
@@ -47,12 +49,12 @@ describe('imfilter', () => {
     const imfilter2 = imfilter(B, f)
     const imfilter3 = imfilter(C, f)
 
-    expect(imfilter1.height).toEqual(A.height)
-    expect(imfilter1.width).toEqual(A.width)
-    expect(imfilter2.height).toEqual(B.height)
-    expect(imfilter2.width).toEqual(B.width)
-    expect(imfilter3.height).toEqual(C.height)
-    expect(imfilter3.width).toEqual(C.width)
+    assert.deepStrictEqual(imfilter1.height, A.height)
+    assert.deepStrictEqual(imfilter1.width, A.width)
+    assert.deepStrictEqual(imfilter2.height, B.height)
+    assert.deepStrictEqual(imfilter2.width, B.width)
+    assert.deepStrictEqual(imfilter3.height, C.height)
+    assert.deepStrictEqual(imfilter3.width, C.width)
   })
 
   test('should produce the same output when resSize is "same", "valid" and omitted', () => {
@@ -72,10 +74,10 @@ describe('imfilter', () => {
       height: 4,
     }
 
-    expect(imfilter(mx, f)).toEqual(C)
-    expect(imfilter(mx, f, 'symmetric')).toEqual(C)
-    expect(imfilter(mx, f, 'symmetric', 'same')).toEqual(C)
-    expect(imfilter(mx, f, 'symmetric', 'valid')).toEqual(C)
+    assert.deepStrictEqual(imfilter(mx, f), C)
+    assert.deepStrictEqual(imfilter(mx, f, 'symmetric'), C)
+    assert.deepStrictEqual(imfilter(mx, f, 'symmetric', 'same'), C)
+    assert.deepStrictEqual(imfilter(mx, f, 'symmetric', 'valid'), C)
   })
 
   test('should produce different resSize is "same" from when it is "full"', () => {
@@ -95,8 +97,9 @@ describe('imfilter', () => {
       height: 4,
     }
 
-    expect(imfilter(A, f, 'symmetric', 'same')).toEqual(C)
-    expect(imfilter(A, f, 'symmetric', 'full')).not.toEqual(
+    assert.deepStrictEqual(imfilter(A, f, 'symmetric', 'same'), C)
+    assert.notDeepStrictEqual(
+      imfilter(A, f, 'symmetric', 'full'),
       imfilter(A, f, 'symmetric', 'same')
     )
   })
@@ -113,7 +116,7 @@ describe('imfilter', () => {
       height: 2,
     }
 
-    expect(imfilter(A, f).height).toEqual(3)
+    assert.deepStrictEqual(imfilter(A, f).height, 3)
   })
 
   test('should not remove the last column when the number of columns is odd', () => {
@@ -128,6 +131,12 @@ describe('imfilter', () => {
       height: 2,
     }
 
-    expect(imfilter(A, f).width).toEqual(3)
+    assert.deepStrictEqual(imfilter(A, f).width, 3)
   })
+})
+
+test('an odd-sized identity filter preserves boundary pixels and dimensions', () => {
+  const image = { width: 2, height: 2, data: [10, 20, 30, 40] }
+  const identity = { width: 3, height: 3, data: [0, 0, 0, 0, 1, 0, 0, 0, 0] }
+  assert.deepStrictEqual(imfilter(image, identity), image)
 })

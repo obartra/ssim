@@ -1,4 +1,6 @@
-import { skip2d } from '../../../src/matlab/skip2d'
+import { describe, test } from 'node:test'
+import assert from 'node:assert/strict'
+import { skip2d } from '../../../dist/matlab/skip2d.js'
 
 describe('skip2d', () => {
   test('should get a window of a matrix', () => {
@@ -12,7 +14,7 @@ describe('skip2d', () => {
       [1, 1, 2]
     )
 
-    expect(w.data).toEqual([5])
+    assert.deepStrictEqual(w.data, [5])
   })
 
   test('should skip every n elements for the new matrix', () => {
@@ -26,6 +28,6 @@ describe('skip2d', () => {
       [0, 2, 3]
     )
 
-    expect(w).toEqual({ data: [1, 3, 7, 9], width: 2, height: 2 })
+    assert.deepStrictEqual(w, { data: [1, 3, 7, 9], width: 2, height: 2 })
   })
 })

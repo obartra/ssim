@@ -1,62 +1,127 @@
-[![CircleCI](https://circleci.com/gh/obartra/ssim/tree/master.svg?style=shield)](https://circleci.com/gh/obartra/ssim/tree/master) [![Test Coverage](https://codeclimate.com/github/obartra/ssim/badges/coverage.svg)](https://codeclimate.com/github/obartra/ssim/coverage) [![license](https://img.shields.io/github/license/mashape/apistatus.svg)](https://opensource.org/licenses/MIT) [![npm](https://img.shields.io/npm/v/ssim.js.svg)](https://www.npmjs.com/package/ssim.js)
+# SSIM.js
 
-# SSIM.JS
+Compare the structure of two images in JavaScript. Runs in Node.js and browsers,
+with TypeScript declarations and no runtime dependencies.
 
-> Get a `0` to `1` score on how similar two images are
+This branch prepares **4.0.0**: Node.js 22.14+ and evergreen browsers, using ES2022.
+The published npm package remains 3.5.0 until a release is made.
 
-The closer [SSIM](https://en.wikipedia.org/wiki/Structural_similarity) is to `1` the higher the similarity. It correlates better with subjective ratings than other measures like [PSNR](https://en.wikipedia.org/wiki/Peak_signal-to-noise_ratio) and [MSE](https://en.wikipedia.org/wiki/Mean_squared_error). For instance:
-
-|                                                                                            |                                                                                            |                                                                                            |
-| ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ |
-| ![](https://raw.githubusercontent.com/obartra/ssim/master/spec/samples/einstein/Q1.gif)    | ![](https://raw.githubusercontent.com/obartra/ssim/master/spec/samples/einstein/Q0988.gif) | ![](https://raw.githubusercontent.com/obartra/ssim/master/spec/samples/einstein/Q0913.gif) |
-| Original, MSE = 0, SSIM = 1                                                                | MSE = 144, SSIM = 0.988                                                                    | MSE = 144, SSIM = 0.913                                                                    |
-| ![](https://raw.githubusercontent.com/obartra/ssim/master/spec/samples/einstein/Q0840.gif) | ![](https://raw.githubusercontent.com/obartra/ssim/master/spec/samples/einstein/Q0694.gif) | ![](https://raw.githubusercontent.com/obartra/ssim/master/spec/samples/einstein/Q0662.gif) |
-| MSE = 144, SSIM = 0.840                                                                    | MSE = 144, SSIM = 0.694                                                                    | MSE = 142, SSIM = 0.662                                                                    |
-
-_Table extracted from http://www.cns.nyu.edu/~lcv/ssim/_
-
-## 🖥 Install
-
-```shell
+```sh
 npm install ssim.js
 ```
 
-You can also use the web version directly from [unpkg](https://unpkg.com)'s CDN: `https://unpkg.com/ssim.js@{{version}}/dist/ssim.web.js`.
+SSIM measures local luminance, contrast, and structure. A score of `1` means maximum
+similarity under the selected settings; lower scores indicate less similarity.
+Scores can be negative. SSIM is not a percentage, a probability, or a universal
+pass/fail threshold. Choose thresholds using examples from your application.
 
-## 📝 Usage
+## Quick start
 
-Check out the [playground](https://ssim-comparison.gomix.me/) for node and web usage examples.
-
-SSIM.js takes in 2 image buffers and optional options parameter. You can find all options available [here](https://github.com/obartra/ssim/wiki/Usage#options).
-
-For examples on how to implement image loading strategies for both node and the web, check out [this wiki page](https://github.com/obartra/ssim/wiki/Node-and-Browsers).
+Pass two **decoded RGBA images**, each with `width`, `height`, and `data` containing
+four channel values per pixel in row-major order (`Uint8ClampedArray`, `Uint8Array`,
+or a Node `Buffer`). File paths, URLs, and encoded
+PNG/JPEG buffers must be decoded first. Images must have matching positive integer dimensions and exactly
+`width * height * 4` bytes.
 
 ```js
-import ssim from "ssim.js";
+const { ssim } = require('ssim.js')
 
-const img1 = loadImage("./img1.jpg");
-const img2 = loadImage("./img2.jpg");
-
-const { mssim, performance } = ssim(img1, img2);
-
-console.log(`SSIM: ${mssim} (${performance}ms)`);
+const data = new Uint8ClampedArray(16 * 16 * 4).fill(255)
+const image = { width: 16, height: 16, data }
+const { mssim, ssim_map, performance } = ssim(image, image)
+console.log(mssim) // 1
+console.log(ssim_map.width, ssim_map.height)
+console.log(performance) // computation time in milliseconds
 ```
 
-## 📖 Documentation
+Named imports also work in Node ESM and bundlers:
 
-If you run into any issues or want a more info, check the [wiki](https://github.com/obartra/ssim/wiki).
+```js
+import { ssim } from 'ssim.js'
+```
 
-The code is fully documented but feel free to create an issue [here](https://github.com/obartra/ssim/issues/new) if you have any questions.
+Native ESM uses `dist/index.mjs`; CommonJS uses `dist/index.js`. Both preserve the
+named function and default export. A plain script build at `dist/ssim.web.js`
+exposes `ssim.ssim` and `ssim.default`. AMD and UMD module loading are retired;
+use ESM imports or the script global. Pin the package version on a CDN.
 
-## 🏁 Metrics
+Support targets are maintained Node LTS releases from 22.14 onward and the current
+and previous stable Chrome, Edge, Firefox, and Safari releases. No ES5 output,
+legacy-browser polyfills, or Babel compatibility transforms are shipped.
+See the [migration guide](docs/Migration.md).
 
-| Process      | Status                                                                                                                                                                                                                                                                                                |
-| ------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Versioning   | [![semantic-release](https://img.shields.io/badge/%20%20%F0%9F%93%A6%F0%9F%9A%80-semantic--release-e10079.svg)](https://github.com/semantic-release/semantic-release) [![Commitizen friendly](https://img.shields.io/badge/commitizen-friendly-brightgreen.svg)](http://commitizen.github.io/cz-cli/) |
-| Dependencies | [![Known Vulnerabilities](https://snyk.io/test/github/obartra/ssim/badge.svg)](https://snyk.io/test/github/obartra/ssim) [![DavidDM](https://david-dm.org/obartra/ssim.svg)](https://david-dm.org/obartra/ssim)                                                                                       |
+See [Node and browser examples](docs/Node-and-Browsers.md) for complete loaders.
 
-## 💡 Credits
+## API and options
 
-This project is a direct port of algorithms published by [Wang, et al. 2004](/assets/ssim.pdf) on "Image Quality Assessment: From Error Visibility to Structural Similarity". The original Matlab scripts are available [here](https://ece.uwaterloo.ca/~z70wang/research/iwssim/) with their datasets. To view the steps taken to validate `ssim.js` results, check the [wiki](https://github.com/obartra/ssim/wiki/Results-Validation).
+```js
+const result = ssim(image1, image2, { ssim: 'weber', downsample: 'original' })
+```
 
-The current (default) implementation uses the Weber algorithm, originally developed by Dan Weber, 2020 at [notatypical.agency](https://notatypical.agency/).
+The call is synchronous. `result.mssim` is the mean score, `result.ssim_map` contains
+the local scores, and `result.performance` measures computation time in milliseconds.
+The map dimensions depend on the algorithm, window size, and downsampling.
+
+| Option            | Default      | Purpose                                                          |
+| ----------------- | ------------ | ---------------------------------------------------------------- |
+| `ssim`            | `'weber'`    | `'weber'`, `'bezkrovny'`, `'fast'`, or `'original'`              |
+| `windowSize`      | `11`         | Local comparison window size                                     |
+| `k1`              | `0.01`       | First stability constant                                         |
+| `k2`              | `0.03`       | Second stability constant                                        |
+| `bitDepth`        | `8`          | Dynamic range used in stability constants                        |
+| `downsample`      | `'original'` | Original prefilter/downsampling, `false`, or legacy `'fast'`     |
+| `maxSize`         | `256`        | Scale parameter for original downsampling, not a strict size cap |
+| `rgb2grayVersion` | `'integer'`  | Integer or `'original'` grayscale conversion                     |
+
+`'fast'` downsampling is retained for compatibility but does not resize decoded
+pixels. Resize explicitly before comparison, or use `'original'`. Alpha is ignored
+by grayscale conversion; composite transparent images onto the same background
+before comparison if their rendered appearance matters. The sliding-window implementations (`weber`, `fast`, `original`) require the
+effective width and height to be at least `windowSize`; otherwise comparison throws
+a `RangeError`. Bezkrovny retains partial-window support, including 1x1 images.
+
+Read [Usage](docs/Usage.md) for algorithm choices and reproducibility details,
+and [performance notes](docs/Performance.md) for timings and the large-window
+Weber precision correction.
+The [wiki](https://github.com/obartra/ssim/wiki) provides the same usage and loading
+guides. Repository docs are reviewed with code changes.
+
+## Development
+
+Use Node.js 22.14+ and npm:
+
+```sh
+npm ci
+npm run lint
+npm run build
+npm run typecheck
+npm test
+npm run test:coverage
+npm run test:package
+npx playwright install --with-deps chromium firefox webkit
+npm run test:browser
+```
+
+esbuild bundles ESM and the browser script; TypeScript emits the CommonJS files
+and declarations. TypeScript tests run directly in Node with its native type stripping,
+`node:test`, and `node:assert`; Jest and ts-jest are not dependencies.
+The package check installs a tarball and compares its numerical outputs against `ssim.js@3.5.0`. Playwright checks both browser builds in Chromium,
+Firefox, and WebKit. See [Contributing](CONTRIBUTING.md) and the
+[completion report](docs/Completion.md) and [release notes](docs/Release.md).
+WASM and a native Go executable were evaluated and excluded after complete-call
+measurements failed to justify them; see [performance results](docs/Performance.md).
+
+## Credits and validation
+
+Based on Wang et al. (2004), _Image Quality Assessment: From Error Visibility to
+Structural Similarity_ ([paper](assets/ssim.pdf),
+[reference code](https://ece.uwaterloo.ca/~z70wang/research/iwssim/)).
+The default Weber implementation was developed by Dan Weber in 2020 at
+[notatypical.agency](https://notatypical.agency/).
+
+The implementations make different speed/accuracy tradeoffs. Historical validation
+against reference scripts does not imply every algorithm produces identical values.
+See [Results Validation](https://github.com/obartra/ssim/wiki/Results-Validation).
+Licensed under [MIT](LICENSE); retain third-party notices in [LICENSES](LICENSES).
+External contributions use the [existing individual CLA](CLA.md). See
+[Contributing](CONTRIBUTING.md) and [automated contributor setup](docs/Contributors.md).

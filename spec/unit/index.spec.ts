@@ -1,27 +1,31 @@
-import arScores from '../samples/aspectratio.json'
-import { getJSONScores } from '../helpers/getJSONScores'
-import * as lib from '../../src'
-import lenaScores from '../samples/lena.json'
+import { ssim as legacySsim } from 'ssim-legacy'
+import { describe, test, beforeEach } from 'node:test'
+import assert from 'node:assert/strict'
+import type { ImageData } from '../../dist/types.js'
+import arScores from '../samples/aspectratio.json' with { type: 'json' }
+import { getJSONScores } from '../helpers/getJSONScores.ts'
+import * as lib from '../../dist/index.js'
+import lenaScores from '../samples/lena.json' with { type: 'json' }
 import { join, resolve } from 'path'
-import { roundTo } from '../helpers/round'
-import { readpixels } from '../helpers/readpixels'
-import { Options } from '../../src/types'
-import { weberSsim } from '../../src/weberSsim'
+import { roundTo } from '../helpers/round.ts'
+import { readpixels } from '../helpers/readpixels.ts'
+import type { Options } from '../../dist/types.js'
 
 const promiseSamples = Object.entries({
-  '3x3': join(__dirname, '../samples/3x3.jpg'),
-  lena: join(__dirname, '../samples/lena/Q.gif'),
-  avion: join(__dirname, '../samples/IVC_SubQualityDB/color/avion.bmp'),
+  '3x3': join(import.meta.dirname, '../samples/3x3.jpg'),
+  lena: join(import.meta.dirname, '../samples/lena/Q.gif'),
+  avion: join(
+    import.meta.dirname,
+    '../samples/IVC_SubQualityDB/color/avion.bmp'
+  ),
   avion_j2000_r1: join(
-    __dirname,
+    import.meta.dirname,
     '../samples/IVC_SubQualityDB/color/avion_j2000_r1.bmp'
   ),
-}).map(
-  async ([key, skey]): Promise<[string, ImageData]> => [
-    key,
-    await readpixels(skey),
-  ]
-)
+}).map(async ([key, skey]): Promise<[string, ImageData]> => [
+  key,
+  await readpixels(skey),
+])
 
 describe('ssim', () => {
   let samples: { [key: string]: ImageData }
@@ -37,45 +41,45 @@ describe('ssim', () => {
   })
 
   test('should be a function', () => {
-    expect(lib.ssim).toEqual(expect.any(Function))
+    assert.strictEqual(typeof lib.ssim, 'function')
   })
 
   test('should expose additional ssim methods', () => {
-    expect(lib.ssim).toEqual(expect.any(Function))
+    assert.strictEqual(typeof lib.ssim, 'function')
   })
 
   test('Missing image parameters', () => {
-    expect(() => (lib as any).ssim()).toThrow()
+    assert.throws(() => (lib as any).ssim())
 
-    expect(() => (lib as any).ssim('path1')).toThrow()
-    expect(() => (lib as any).ssim(undefined, 'path2')).toThrow()
+    assert.throws(() => (lib as any).ssim('path1'))
+    assert.throws(() => (lib as any).ssim(undefined, 'path2'))
   })
 
   test('Invalid options', () => {
-    expect(() => {
+    assert.throws(() => {
       ;(lib as any).ssim(samples.avion, samples.avion_j2000_r1, { apples: 3 })
-    }).toThrow()
-    expect(() =>
+    })
+    assert.throws(() =>
       lib.ssim(samples.avion, samples.avion_j2000_r1, { k1: -4 })
-    ).toThrow()
-    expect(() =>
+    )
+    assert.throws(() =>
       lib.ssim(samples.avion, samples.avion_j2000_r1, { k2: -0.4 })
-    ).toThrow()
+    )
   })
 
   test('Different dimensions', () => {
-    expect(() => lib.ssim(samples['3x3'], samples.lena)).toThrow()
+    assert.throws(() => lib.ssim(samples['3x3'], samples.lena))
   })
 
   test('should produce a SSIM of 1 when compared with itself (3x3)', () => {
     const { mssim } = lib.ssim(samples['3x3'], samples['3x3'], {
       windowSize: 3,
     })
-    expect(mssim).toBe(1)
+    assert.strictEqual(mssim, 1)
   })
 
   test('should be able to destructure params from function', () => {
-    expect(lib.ssim).toEqual(expect.any(Function))
+    assert.strictEqual(typeof lib.ssim, 'function')
   })
 
   test('should produce a comparable SSIM for bmp images as well (avion) between "original" and "weber"', () => {
@@ -92,7 +96,7 @@ describe('ssim', () => {
       { ssim: 'weber' }
     )
 
-    expect(Math.abs(mssimFast - mssimWeber) < 0.05).toBe(true)
+    assert.strictEqual(Math.abs(mssimFast - mssimWeber) < 0.05, true)
   })
 
   test('downsizing should produce comparable results between "fast" and "original"', () => {
@@ -111,7 +115,7 @@ describe('ssim', () => {
       }
     )
 
-    expect(Math.abs(mssimFast - mssimOriginal) < 0.05).toBe(true)
+    assert.strictEqual(Math.abs(mssimFast - mssimOriginal) < 0.05, true)
   })
 
   test('ssim should produce the same output than originalSsim', () => {
@@ -126,7 +130,7 @@ describe('ssim', () => {
       }
     )
 
-    expect(roundTo(fast, 5)).toEqual(roundTo(original, 5))
+    assert.deepStrictEqual(roundTo(fast, 5), roundTo(original, 5))
   })
 
   test('ssim should produce the same output than originalSsim using floating point rgb', () => {
@@ -143,40 +147,51 @@ describe('ssim', () => {
       }
     )
 
-    expect(roundTo(fast, 5)).toEqual(roundTo(original, 5))
+    assert.deepStrictEqual(roundTo(fast, 5), roundTo(original, 5))
   })
 
   test('should fail if an invalid ssim value is specified', () => {
-    expect(() => {
-      lib.ssim(samples.avion, samples.avion_j2000_r1, ({
+    assert.throws(() => {
+      lib.ssim(samples.avion, samples.avion_j2000_r1, {
         ssim: 'invalid',
-      } as unknown) as Options)
-    }).toThrow()
+      } as unknown as Options)
+    })
   })
 
-  type LoadedData = { file: ImageData; mssim: number; reference: ImageData }
-
-  function compare(
-    { file, mssim, reference }: LoadedData,
-    expect: jest.Expect
-  ) {
-    const { mssim: computedMssim } = lib.ssim(reference, file)
-
-    expect(roundTo(computedMssim, 5)).toEqual(mssim)
-  }
-
-  Object.entries(
-    getJSONScores(lenaScores, resolve(__dirname, '../samples/lena'), 'gif')
-  ).forEach(([key, ssim]: [string, LoadedData]) => {
-    test(`should get a mssim of ${ssim.mssim} for ${key}`, () =>
-      compare(ssim, expect))
-  })
-
-  Object.entries(
-    getJSONScores(arScores, resolve(__dirname, '../samples/aspectratio'), 'jpg')
-  ).forEach(([key, ssim]: [string, LoadedData]) => {
-    test(`should get a mssim of ${ssim.mssim} for ${key}`, () =>
-      compare(ssim, expect))
+  test('actually compares all decoded Lena/aspect-ratio fixtures with the published implementation', async () => {
+    const groups = [
+      {
+        scores: lenaScores,
+        path: resolve(import.meta.dirname, '../samples/lena'),
+        extension: 'gif',
+      },
+      {
+        scores: arScores,
+        path: resolve(import.meta.dirname, '../samples/aspectratio'),
+        extension: 'jpg',
+      },
+    ]
+    let compared = 0
+    for (const group of groups) {
+      const decoded = await getJSONScores(
+        group.scores,
+        group.path,
+        group.extension
+      )
+      for (const name of Object.keys(group.scores)) {
+        const entry = decoded[name]
+        assert(entry, `Missing decoded fixture ${name}`)
+        const actual = lib.ssim(entry.reference, entry.file)
+        const expected = legacySsim(entry.reference, entry.file)
+        assert.deepStrictEqual(actual.ssim_map, expected.ssim_map, name)
+        assert.strictEqual(actual.mssim, expected.mssim, name)
+        compared++
+      }
+    }
+    assert.strictEqual(
+      compared,
+      Object.keys(lenaScores).length + Object.keys(arScores).length
+    )
   })
 
   test('should downsample images and produce somewhat similar results', () => {
@@ -187,6 +202,6 @@ describe('ssim', () => {
 
     const difference = Math.abs(ssimResults.mssim - fullSsimResults.mssim)
 
-    expect(difference).toBeLessThan(0.1)
+    assert(difference < 0.1)
   })
 })

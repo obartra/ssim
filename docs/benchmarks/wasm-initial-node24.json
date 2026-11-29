@@ -1,0 +1,62 @@
+{
+  "node": "v24.22.3",
+  "algorithm": "weber",
+  "windowSize": 11,
+  "warmup": 3,
+  "iterations": 10,
+  "wasmBytes": 1184,
+  "wasmInitializationMs": 0.8368740000000017,
+  "results": [
+    {
+      "width": 256,
+      "height": 256,
+      "downsample": false,
+      "effectiveWidth": 256,
+      "effectiveHeight": 256,
+      "medianMs": {
+        "legacy": 18.574140500000027,
+        "javascript": 3.433008500000028,
+        "wasm": 4.390664500000014
+      },
+      "typedBufferEstimates": {
+        "unfusedWideJsAllocationBytes": 5586888,
+        "fusedJsAllocationBytes": 2641960,
+        "wasmRetainedLinearBytes": 4174664
+      }
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "downsample": false,
+      "effectiveWidth": 1024,
+      "effectiveHeight": 768,
+      "medianMs": {
+        "legacy": 187.09141299999965,
+        "javascript": 36.575522499999806,
+        "wasm": 52.513878500000146
+      },
+      "typedBufferEstimates": {
+        "unfusedWideJsAllocationBytes": 68564936,
+        "fusedJsAllocationBytes": 31529000,
+        "wasmRetainedLinearBytes": 50260808
+      }
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "downsample": "original",
+      "effectiveWidth": 342,
+      "effectiveHeight": 256,
+      "medianMs": {
+        "legacy": 82.49698450000005,
+        "javascript": 64.75757550000026,
+        "wasm": 66.80969899999991
+      },
+      "typedBufferEstimates": {
+        "unfusedWideJsAllocationBytes": 7493336,
+        "fusedJsAllocationBytes": 3526040,
+        "wasmRetainedLinearBytes": 5580248
+      }
+    }
+  ]
+}

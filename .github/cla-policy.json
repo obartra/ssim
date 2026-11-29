@@ -1,0 +1,11 @@
+{
+  "repository": "obartra/ssim",
+  "provider": "cla-assistant",
+  "agreementUrl": "https://gist.github.com/obartra/f50bd42db03c3f0b1d1f99faeb78c0f6",
+  "agreementRevision": "461852c18e8502a0e6d83a18e00ebd4a0d6b2db0",
+  "agreementSha256": "d0a9d6157bb0bfa1d299d8924bc3fbecb395d260d2ef8a81b7621399350b127a",
+  "signingUrl": "https://cla-assistant.io/obartra/ssim",
+  "statusContext": "license/cla",
+  "integrationId": 128106,
+  "rulesetName": "Contributor license agreement"
+}

@@ -40,7 +40,7 @@ export function normpdf(
   σ = 1
 ): Matrix {
   // data = ((2 * pi)^(-1 / 2)) * exp(-((x - µ) / σ)^2 / 2) / σ;
-  const SQ2PI = 2.506628274631000502415765284811
+  const SQ2PI = 2.5066282746310007
   const data = new Array(ref.length)
 
   for (let i = 0; i < ref.length; i++) {

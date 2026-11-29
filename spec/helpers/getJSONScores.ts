@@ -1,6 +1,7 @@
+import type { DecodedImage as ImageData } from './readpixels.ts'
 import { resolve, sep } from 'path'
 import { readdirSync } from 'fs'
-import { readpixels } from './readpixels'
+import { readpixels } from './readpixels.ts'
 
 export type LoadedData = {
   file: ImageData

@@ -1,4 +1,6 @@
-import { padarray } from '../../../src/matlab/padarray'
+import { describe, test } from 'node:test'
+import assert from 'node:assert/strict'
+import { padarray } from '../../../dist/matlab/padarray.js'
 
 describe('padarray', () => {
   test('should be able to add padding greater than the matrix dimensions', () => {
@@ -10,76 +12,15 @@ describe('padarray', () => {
     const out = padarray(A, [3, 3])
     const expected = {
       data: [
-        4,
-        4,
-        3,
-        3,
-        4,
-        4,
-        3,
-        3,
-        4,
-        4,
-        3,
-        3,
-        4,
-        4,
-        3,
-        3,
-        2,
-        2,
-        1,
-        1,
-        2,
-        2,
-        1,
-        1,
-        2,
-        2,
-        1,
-        1,
-        2,
-        2,
-        1,
-        1,
-        4,
-        4,
-        3,
-        3,
-        4,
-        4,
-        3,
-        3,
-        4,
-        4,
-        3,
-        3,
-        4,
-        4,
-        3,
-        3,
-        2,
-        2,
-        1,
-        1,
-        2,
-        2,
-        1,
-        1,
-        2,
-        2,
-        1,
-        1,
-        2,
-        2,
-        1,
-        1,
+        4, 4, 3, 3, 4, 4, 3, 3, 4, 4, 3, 3, 4, 4, 3, 3, 2, 2, 1, 1, 2, 2, 1, 1,
+        2, 2, 1, 1, 2, 2, 1, 1, 4, 4, 3, 3, 4, 4, 3, 3, 4, 4, 3, 3, 4, 4, 3, 3,
+        2, 2, 1, 1, 2, 2, 1, 1, 2, 2, 1, 1, 2, 2, 1, 1,
       ],
       width: 2 + 3 * 2,
       height: 2 + 3 * 2,
     }
 
-    expect(out).toEqual(expected)
+    assert.deepStrictEqual(out, expected)
   })
 
   test('should mirror a matrix multiple times if needed', () => {
@@ -91,38 +32,14 @@ describe('padarray', () => {
     const out = padarray(A, [0, 5])
     const expected = {
       data: [
-        2,
-        3,
-        3,
-        2,
-        1,
-        1,
-        2,
-        3,
-        3,
-        2,
-        1,
-        1,
-        2,
-        5,
-        6,
-        6,
-        5,
-        4,
-        4,
-        5,
-        6,
-        6,
-        5,
-        4,
-        4,
-        5,
+        2, 3, 3, 2, 1, 1, 2, 3, 3, 2, 1, 1, 2, 5, 6, 6, 5, 4, 4, 5, 6, 6, 5, 4,
+        4, 5,
       ],
       width: 3 + 5 * 2,
       height: 2 + 0 * 2,
     }
 
-    expect(out).toEqual(expected)
+    assert.deepStrictEqual(out, expected)
   })
 
   test('should mirror fractions of a full matrix', () => {
@@ -138,7 +55,7 @@ describe('padarray', () => {
       height: 2 + 1 * 2,
     }
 
-    expect(out).toEqual(expected)
+    assert.deepStrictEqual(out, expected)
   })
 
   test('should add 1 value padding', () => {
@@ -150,47 +67,13 @@ describe('padarray', () => {
     const out = padarray(A, [1, 1])
     const expected = {
       data: [
-        1,
-        1,
-        2,
-        3,
-        4,
-        4,
-        1,
-        1,
-        2,
-        3,
-        4,
-        4,
-        5,
-        5,
-        6,
-        7,
-        8,
-        8,
-        9,
-        9,
-        0,
-        1,
-        2,
-        2,
-        3,
-        3,
-        4,
-        5,
-        6,
-        6,
-        3,
-        3,
-        4,
-        5,
-        6,
-        6,
+        1, 1, 2, 3, 4, 4, 1, 1, 2, 3, 4, 4, 5, 5, 6, 7, 8, 8, 9, 9, 0, 1, 2, 2,
+        3, 3, 4, 5, 6, 6, 3, 3, 4, 5, 6, 6,
       ],
       width: 4 + 1 * 2,
       height: 4 + 1 * 2,
     }
 
-    expect(out).toEqual(expected)
+    assert.deepStrictEqual(out, expected)
   })
 })

@@ -1,0 +1,33 @@
+{
+  "node": "v24.22.3",
+  "algorithm": "weber",
+  "windowSize": 11,
+  "warmup": 3,
+  "iterations": 10,
+  "results": [
+    {
+      "width": 256,
+      "height": 256,
+      "downsample": false,
+      "legacyMedianMs": 15.070299499999976,
+      "currentMedianMs": 14.642514000000006,
+      "ratio": 0.9716140014337491
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "downsample": false,
+      "legacyMedianMs": 178.54369300000008,
+      "currentMedianMs": 187.56001650000007,
+      "ratio": 1.0504992551039034
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "downsample": "original",
+      "legacyMedianMs": 113.68758350000007,
+      "currentMedianMs": 99.22937700000011,
+      "ratio": 0.8728251049508854
+    }
+  ]
+}

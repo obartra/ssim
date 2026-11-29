@@ -1,9 +1,11 @@
-import { ones } from '../../../src/matlab/ones'
-import { flatDataToMx } from '../../helpers/util'
+import { describe, test } from 'node:test'
+import assert from 'node:assert/strict'
+import { ones } from '../../../dist/matlab/ones.js'
+import { flatDataToMx } from '../../helpers/util.ts'
 
 describe('ones', () => {
   test('should create a matrix of the specified size with all ones', () => {
-    expect(flatDataToMx(ones(4))).toEqual([
+    assert.deepStrictEqual(flatDataToMx(ones(4)), [
       [1, 1, 1, 1],
       [1, 1, 1, 1],
       [1, 1, 1, 1],
@@ -12,6 +14,6 @@ describe('ones', () => {
   })
 
   test('should create a matrix with different width and height when multiple params are set', () => {
-    expect(flatDataToMx(ones(1, 4))).toEqual([[1, 1, 1, 1]])
+    assert.deepStrictEqual(flatDataToMx(ones(1, 4)), [[1, 1, 1, 1]])
   })
 })

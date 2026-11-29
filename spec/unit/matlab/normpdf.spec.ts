@@ -1,5 +1,7 @@
-import { normpdf } from '../../../src/matlab/normpdf'
-import { get } from '../../helpers/round'
+import { describe, test } from 'node:test'
+import assert from 'node:assert/strict'
+import { normpdf } from '../../../dist/matlab/normpdf.js'
+import { get } from '../../helpers/round.ts'
 
 describe('normpdf', () => {
   test('should match matlab results', () => {
@@ -19,7 +21,7 @@ describe('normpdf', () => {
 
     for (let i = 0; i < out.height; i++) {
       for (let j = 0; j < out.width; j++) {
-        expect(get(out, i, j)).toEqual(get(expected, i, j))
+        assert.deepStrictEqual(get(out, i, j), get(expected, i, j))
       }
     }
   })
@@ -33,6 +35,6 @@ describe('normpdf', () => {
     const out = normpdf(A, 0, 1)
     const outDefault = normpdf(A)
 
-    expect(out).toEqual(outDefault)
+    assert.deepStrictEqual(out, outDefault)
   })
 })

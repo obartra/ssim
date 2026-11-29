@@ -1,0 +1,78 @@
+{
+  "node": "v24.22.3",
+  "algorithm": "weber",
+  "windowSize": 11,
+  "warmup": 8,
+  "iterations": 16,
+  "baselineSha256": "a556ce026479aaad3fd9146d103a2b30714989c6f942412daf377b7299498e32",
+  "results": [
+    {
+      "width": 256,
+      "height": 256,
+      "downsample": false,
+      "effectiveWidth": 256,
+      "effectiveHeight": 256,
+      "medianMs": {
+        "legacy": 14.944598499999984,
+        "javascript": 2.3422010000000455,
+        "baseline": 3.1013229999999794
+      },
+      "typedBufferEstimates": {
+        "unfusedWideJsAllocationBytes": 5586888,
+        "prefixJsAllocationBytes": 2641960,
+        "rollingJsAllocationBytes": 10240
+      }
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "downsample": false,
+      "effectiveWidth": 1024,
+      "effectiveHeight": 768,
+      "medianMs": {
+        "legacy": 185.99608899999976,
+        "javascript": 26.959912999999688,
+        "baseline": 31.869108499999584
+      },
+      "typedBufferEstimates": {
+        "unfusedWideJsAllocationBytes": 68564936,
+        "prefixJsAllocationBytes": 31529000,
+        "rollingJsAllocationBytes": 40960
+      }
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "downsample": "original",
+      "effectiveWidth": 342,
+      "effectiveHeight": 256,
+      "medianMs": {
+        "legacy": 91.70780999999988,
+        "javascript": 15.174748500000533,
+        "baseline": 15.829406500000005
+      },
+      "typedBufferEstimates": {
+        "unfusedWideJsAllocationBytes": 7493336,
+        "prefixJsAllocationBytes": 3526040,
+        "rollingJsAllocationBytes": 13680
+      }
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "downsample": false,
+      "effectiveWidth": 1920,
+      "effectiveHeight": 1080,
+      "medianMs": {
+        "legacy": 517.7069534999991,
+        "javascript": 83.10106449999876,
+        "baseline": 124.12246199999936
+      },
+      "typedBufferEstimates": {
+        "unfusedWideJsAllocationBytes": 181400840,
+        "prefixJsAllocationBytes": 83064040,
+        "rollingJsAllocationBytes": 76800
+      }
+    }
+  ]
+}
