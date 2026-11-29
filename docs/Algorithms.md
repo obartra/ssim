@@ -24,7 +24,7 @@ JavaScript imitation of MATLAB's matrix arithmetic API.
 | `weber` (default) | Uniform square, every valid pixel location                     | Rounds downsampled luminance to integers; retains legacy 1/1024 variance/covariance truncation; rolling exact integer moments |
 | `fast`            | Gaussian, sigma 1.5, every valid location                      | Separable filtering; an even requested window uses the next odd size                                                          |
 | `original`        | Gaussian, sigma 1.5, every valid location                      | Direct two-dimensional reference weights; supports even sizes as requested                                                    |
-| `bezkrovny`       | Uniform non-overlapping squares, including partial edge blocks | Two-pass centered moments without Weber's fixed-point truncation; a coarse map                                                |
+| `bezkrovny`       | Uniform non-overlapping squares, including partial edge blocks | Exact byte moments for small default blocks, centered fallback otherwise; no fixed-point truncation; a coarse map             |
 
 `fast` and `original` are mathematically equivalent for the same **odd** window
 and prepared pixels. Floating-point tap order/normalization can change the last
@@ -50,7 +50,7 @@ scores, and maximum errors are in [the corpus report](benchmarks/corpus-node24.j
 | ---------------------------------------------- | ---------------------------: | ----------------------: |
 | Current Weber vs 3.5.0                         |                     2.22e-16 |                1.84e-14 |
 | Each Gaussian mode vs its 3.5.0 implementation |                            0 |                       0 |
-| Bezkrovny vs 3.5.0                             |                            0 |                       0 |
+| Bezkrovny vs 3.5.0                             |                     3.89e-15 |                3.33e-16 |
 | Gaussian `fast` vs `original`, same odd window |                     4.45e-12 |                2.03e-13 |
 
 The last row compares **different evaluation orders**, rather than a rewrite to
@@ -70,6 +70,8 @@ box shortcut. Weber now evaluates the displayed denominator as one product and
 pools row sums with compensated accumulation instead of dividing for every window.
 That preserves its weights, windows, rounding, and moment quantization; compatibility
 checks allow **1e-12 absolute error** for maps and means rather than bitwise equality.
+The byte-block Bezkrovny shortcut also preserves the equation within this
+tolerance: its scaled-moment evaluation can change the last floating-point bits.
 The large-window overflow correction remains an intentional, much larger fix.
 
 With zero stability constants, degenerate images can have undefined (NaN) scores.

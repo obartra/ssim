@@ -122,19 +122,19 @@ local change; inspect the map or use a pixel-diff tool when individual changes m
 
 Full-resolution, dense 11×11 box windows (stride 1, mean pooling):
 
-| Implementation                      | 256×256 dense changes | 1024×768 local edit | 1920×1080 local edit |
-| ----------------------------------- | --------------------: | ------------------: | -------------------: |
-| SSIM.js candidate · numeric map     |               1.33 ms |            15.97 ms |             39.09 ms |
-| BlazeDiff JS · score only           |               2.53 ms |            36.01 ms |             98.45 ms |
-| BlazeDiff native Rust · Float32 map |               0.95 ms |            13.36 ms |             55.44 ms |
+| Implementation | 256×256 dense changes | 1024×768 local edit | 1920×1080 local edit |
+| --- | ---: | ---: | ---: |
+| SSIM.js candidate · numeric map | 1.33 ms | 15.76 ms | 41.39 ms |
+| BlazeDiff JS · score only | 2.74 ms | 37.25 ms | 98.63 ms |
+| BlazeDiff native Rust · Float32 map | 0.95 ms | 15.20 ms | 57.01 ms |
 
 ![Dense SSIM timings for SSIM.js, BlazeDiff JS and native Rust](docs/assets/comparison.svg)
 
-The candidate had lower median latency than the tested BlazeDiff JS dense-box path on **7/7 fixtures** (39–60% less time on those wins).
-Native Rust was faster than the candidate on **4/7 dense comparisons**.
+The candidate had lower median latency than the tested BlazeDiff JS dense-box path on **7/7 fixtures** (52–65% less time on those wins).
+Native Rust was faster than the candidate on **6/7 dense comparisons**.
 These paths differ in numerical details and returned output; this measures throughput, not equal scores or perceptual quality.
 
-With matching defaults and mean scores within 1e-12, the candidate was **6.1–15.1× faster than ssim.js 3.5.0** across these 7 fixtures.
+With matching defaults and mean scores within 1e-12, the candidate was **10.7–20.9× faster than ssim.js 3.5.0** across these 7 fixtures.
 Decoded RGBA on one shared linux/x64 host with Node v24.22.3; imports and decoding are excluded.
 
 <!-- COMPARISON:END -->
@@ -147,6 +147,11 @@ The Weber kernel uses **O(effective image width)** temporary moment storage. Wit
 downsampling disabled, 1024×768 uses **40 KiB**, down from 31.5 MB in the previous local implementation;
 output maps, grayscale data, and other allocations are additional costs.
 See [Performance and numerical precision](docs/Performance.md).
+
+[All-mode optimization study](docs/All-mode-optimization.md) includes paired timings
+for all four algorithms and both grayscale conversions, independent scikit-image
+references, browser scalar/SIMD Canvas comparisons, numerical bounds, and memory
+tradeoffs. `fast` remains the quicker Gaussian mode on the tested matching workloads.
 
 ## Which library fits your task?
 

@@ -34,81 +34,91 @@ for (const [name, engine] of Object.entries({ chromium, firefox, webkit })) {
         let seed = 123456789,
           sink = 0
         const rows = []
-        for (const [width, height, downsample] of [
-          [256, 256, false],
-          [1024, 768, false],
-          [1024, 768, 'original'],
-          [1920, 1080, 'original'],
-        ]) {
-          const a = {
-            width,
-            height,
-            data: Uint8Array.from({ length: width * height * 4 }, (_, i) =>
-              i % 4 === 3 ? 255 : (i * 31 + Math.floor(i / 17)) % 256
-            ),
-          }
-          const b = {
-            ...a,
-            data: Uint8Array.from(a.data, (v, i) =>
-              i % 4 === 3 ? 255 : (v + 11) % 256
-            ),
-          }
-          const options = { downsample },
-            output = Object.fromEntries(
-              Object.entries(implementations).map(([key, fn]) => [
-                key,
-                fn(a, b, options),
-              ])
-            )
-          if (Math.abs(output.before.mssim - output.after.mssim) >= 1e-12)
-            throw new Error('Mean drift')
-          if (
-            output.before.ssim_map.data.length !==
-            output.after.ssim_map.data.length
-          )
-            throw new Error('Map size drift')
-          let maxMapError = 0
-          for (let i = 0; i < output.before.ssim_map.data.length; i++)
-            maxMapError = Math.max(
-              maxMapError,
-              Math.abs(
-                output.before.ssim_map.data[i] - output.after.ssim_map.data[i]
+        for (const algorithm of ['weber', 'fast', 'original', 'bezkrovny']) {
+          const cases =
+            algorithm === 'weber'
+              ? [
+                  [256, 256, false],
+                  [1024, 768, false],
+                  [1024, 768, 'original'],
+                  [1920, 1080, 'original'],
+                ]
+              : [
+                  [256, 256, false],
+                  [1024, 768, 'original'],
+                ]
+          for (const [width, height, downsample] of cases) {
+            const a = {
+              width,
+              height,
+              data: Uint8Array.from({ length: width * height * 4 }, (_, i) =>
+                i % 4 === 3 ? 255 : (i * 31 + Math.floor(i / 17)) % 256
+              ),
+            }
+            const b = {
+              ...a,
+              data: Uint8Array.from(a.data, (v, i) =>
+                i % 4 === 3 ? 255 : (v + 11) % 256
+              ),
+            }
+            const options = { downsample, ssim: algorithm },
+              output = Object.fromEntries(
+                Object.entries(implementations).map(([key, fn]) => [
+                  key,
+                  fn(a, b, options),
+                ])
               )
+            if (Math.abs(output.before.mssim - output.after.mssim) >= 1e-12)
+              throw new Error('Mean drift')
+            if (
+              output.before.ssim_map.data.length !==
+              output.after.ssim_map.data.length
             )
-          if (!(maxMapError < 1e-12)) throw new Error('Map drift')
-          const run = (fn) => {
-            const result = fn(a, b, options)
-            seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0
-            sink +=
-              result.mssim +
-              result.ssim_map.data[seed % result.ssim_map.data.length]
-          }
-          const samples = { before: [], after: [] }
-          for (let warm = 0; warm < 8; warm++)
-            for (const fn of Object.values(implementations)) run(fn)
-          for (let round = 0; round < 3; round++) {
-            for (let sample = 0; sample < 12; sample++) {
-              for (const key of (round + sample) % 2
-                ? ['after', 'before']
-                : ['before', 'after']) {
-                const start = performance.now()
-                run(implementations[key])
-                samples[key].push(performance.now() - start)
+              throw new Error('Map size drift')
+            let maxMapError = 0
+            for (let i = 0; i < output.before.ssim_map.data.length; i++)
+              maxMapError = Math.max(
+                maxMapError,
+                Math.abs(
+                  output.before.ssim_map.data[i] - output.after.ssim_map.data[i]
+                )
+              )
+            if (!(maxMapError < 1e-12)) throw new Error('Map drift')
+            const run = (fn) => {
+              const result = fn(a, b, options)
+              seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0
+              sink +=
+                result.mssim +
+                result.ssim_map.data[seed % result.ssim_map.data.length]
+            }
+            const samples = { before: [], after: [] }
+            for (let warm = 0; warm < 8; warm++)
+              for (const fn of Object.values(implementations)) run(fn)
+            for (let round = 0; round < 3; round++) {
+              for (let sample = 0; sample < 12; sample++) {
+                for (const key of (round + sample) % 2
+                  ? ['after', 'before']
+                  : ['before', 'after']) {
+                  const start = performance.now()
+                  run(implementations[key])
+                  samples[key].push(performance.now() - start)
+                }
               }
             }
+            rows.push({
+              algorithm,
+              width,
+              height,
+              downsample,
+              maxMapError,
+              meanError: Math.abs(output.before.mssim - output.after.mssim),
+              medianMs: {
+                before: median(samples.before),
+                after: median(samples.after),
+              },
+              samplesMs: samples,
+            })
           }
-          rows.push({
-            width,
-            height,
-            downsample,
-            maxMapError,
-            meanError: Math.abs(output.before.mssim - output.after.mssim),
-            medianMs: {
-              before: median(samples.before),
-              after: median(samples.after),
-            },
-            samplesMs: samples,
-          })
         }
         if (!Number.isFinite(sink)) throw new Error('Nonfinite consumption')
         return rows

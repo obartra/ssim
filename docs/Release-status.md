@@ -42,3 +42,10 @@ consumers, and all available standard/vendor browser checks pass again. Unused
 internal matrix helpers/tests are removed, and the full corpus/report work is
 tracked in Completion.md. Access requirements and observed secret-name listing
 403s are in [Setup access](Setup-access.md). Remote blockers remain unchanged.
+
+The broader-library/all-mode follow-up passes 108 full tests and 102 unit cases
+with 100% native line/branch/function coverage, Node 22/24/26, packed consumers,
+and all available standard/vendor browser gates. Three-round Node, scientific,
+and browser/Canvas tracks cover all modes; `fast` remains faster than `original`
+in every matched case and is retained. See [All-mode optimization](All-mode-optimization.md).
+No remote activation or publication was performed.

@@ -1,5 +1,10 @@
 # Performance and numerical precision
 
+For the latest follow-up across all four modes and both grayscale conversions, see
+[All-mode optimization](All-mode-optimization.md). The direct/rolling experiments
+below retain their original bundle hashes and paired reports; they precede that
+follow-up. Current multi-library results live in [Comparison](Comparison.md).
+
 For the current multi-library benchmark, input/method differences, raw samples, and
 reproduction commands, see [Image-comparison benchmarks](Comparison.md). The local
 rolling-kernel numbers below are the earlier 2026-11-28 measurement.
@@ -65,8 +70,9 @@ buffers, and fusing the vertical/horizontal update loops: their complete-call
 measurements did not justify keeping them. The public map remains a number array.
 The native comparison includes Float32 maps, different luminance/quantization,
 and native SIMD; it does not prove all implementations compute identical scores.
-Our current dense path wins three of seven measured native comparisons, with Rust
-still winning four. See [Comparison](Comparison.md) for the exact workload limits.
+The earlier direct-moment run won three of seven native comparisons, with Rust
+winning four in that run. Its raw comparison is retained in commit `a2ea375`;
+see the latest report for the current run. See [Comparison](Comparison.md) for the exact workload limits.
 
 Reproduce before/after checks with an archived dependency-free ESM bundle:
 

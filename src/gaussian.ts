@@ -27,84 +27,117 @@ function weights(size: number, separable: boolean): number[] {
   return result
 }
 
-export function gaussianSsim(
+function score(
+  sx: number,
+  sy: number,
+  xx: number,
+  yy: number,
+  xy: number,
+  c1: number,
+  c2: number
+) {
+  const mx2 = sx * sx,
+    my2 = sy * sy,
+    mxy = sx * sy
+  const vx = xx - mx2,
+    vy = yy - my2,
+    cov = xy - mxy
+  return ((2 * mxy + c1) * (2 * cov + c2)) / ((mx2 + my2 + c1) * (vx + vy + c2))
+}
+
+function separableKernel(
   pixels1: ImageMatrix,
   pixels2: ImageMatrix,
-  options: Options,
-  separable: boolean
+  kernel: number[],
+  c1: number,
+  c2: number
 ): Matrix {
-  const kernel = weights(options.windowSize, separable)
-  const size = separable ? kernel.length : options.windowSize
-  const width = pixels1.width - size + 1
-  const height = pixels1.height - size + 1
-  const data = new Array<number>(width * height)
-  const a = pixels1.data,
+  const size = kernel.length,
+    width = pixels1.width - size + 1,
+    height = pixels1.height - size + 1
+  const data = new Array<number>(width * height),
+    a = pixels1.data,
     b = pixels2.data
-  const L = 2 ** options.bitDepth - 1
-  // Preserve the legacy UQI behavior when either stability constant is zero.
-  let c1 = (options.k1 * L) ** 2
-  let c2 = (options.k2 * L) ** 2
-  if (!(c1 > 0 && c2 > 0)) {
-    c1 = 0
-    c2 = 0
-  }
-  // Horizontal moments live in a ring, rather than five full images.
-  const rows = new Float64Array(separable ? size * width * 5 : 0)
-  const slots = new Float64Array(separable ? size : 0)
+  const rows = new Float64Array(size * width * 5),
+    slots = new Float64Array(size)
   let nextRow = 0
   for (let y = 0; y < height; y++) {
-    if (separable) {
-      for (; nextRow < y + size; nextRow++) {
-        const rowOffset = (nextRow % size) * width * 5
-        for (let x = 0; x < width; x++) {
-          let sx = 0,
-            sy = 0,
-            xx = 0,
-            yy = 0,
-            xy = 0
-          for (let tap = 0; tap < size; tap++) {
-            const index = nextRow * pixels1.width + x + size - 1 - tap
-            const av = a[index],
-              bv = b[index],
-              weight = kernel[tap]
-            sx += av * weight
-            sy += bv * weight
-            xx += av * av * weight
-            yy += bv * bv * weight
-            xy += av * bv * weight
-          }
-          const offset = rowOffset + x * 5
-          rows[offset] = sx
-          rows[offset + 1] = sy
-          rows[offset + 2] = xx
-          rows[offset + 3] = yy
-          rows[offset + 4] = xy
+    for (; nextRow < y + size; nextRow++) {
+      const rowOffset = (nextRow % size) * width * 5
+      for (let x = 0; x < width; x++) {
+        let sx = 0,
+          sy = 0,
+          xx = 0,
+          yy = 0,
+          xy = 0
+        for (let tap = 0; tap < size; tap++) {
+          const index = nextRow * pixels1.width + x + size - 1 - tap
+          const av = a[index],
+            bv = b[index],
+            weight = kernel[tap]
+          sx += av * weight
+          sy += bv * weight
+          xx += av * av * weight
+          yy += bv * bv * weight
+          xy += av * bv * weight
         }
+        const offset = rowOffset + x * 5
+        rows[offset] = sx
+        rows[offset + 1] = sy
+        rows[offset + 2] = xx
+        rows[offset + 3] = yy
+        rows[offset + 4] = xy
       }
     }
-    if (separable) {
-      for (let tap = 0; tap < size; tap++)
-        slots[tap] = ((y + size - 1 - tap) % size) * width * 5
-    }
+    for (let tap = 0; tap < size; tap++)
+      slots[tap] = ((y + size - 1 - tap) % size) * width * 5
     for (let x = 0; x < width; x++) {
       let sx = 0,
         sy = 0,
         xx = 0,
         yy = 0,
         xy = 0
-      if (separable) {
-        for (let tap = 0; tap < size; tap++) {
-          const offset = slots[tap] + x * 5
-          const weight = kernel[tap]
-          sx += rows[offset] * weight
-          sy += rows[offset + 1] * weight
-          xx += rows[offset + 2] * weight
-          yy += rows[offset + 3] * weight
-          xy += rows[offset + 4] * weight
-        }
-      } else if (size === 2) {
-        // A 2x2 Gaussian is uniform. The old box-convolution shortcut summed
-        // vertical columns before scaling, which matters for fractional inputs.
+      for (let tap = 0; tap < size; tap++) {
+        const offset = slots[tap] + x * 5,
+          weight = kernel[tap]
+        sx += rows[offset] * weight
+        sy += rows[offset + 1] * weight
+        xx += rows[offset + 2] * weight
+        yy += rows[offset + 3] * weight
+        xy += rows[offset + 4] * weight
+      }
+      data[y * width + x] = score(sx, sy, xx, yy, xy, c1, c2)
+    }
+  }
+  return { data, width, height }
+}
+function directKernel(
+  pixels1: ImageMatrix,
+  pixels2: ImageMatrix,
+  kernel: number[],
+  size: number,
+  c1: number,
+  c2: number
+): Matrix {
+  const width = pixels1.width - size + 1,
+    height = pixels1.height - size + 1
+  const data = new Array<number>(width * height)
+  const a =
+    pixels1.data instanceof Float64Array
+      ? pixels1.data
+      : Float64Array.from(pixels1.data)
+  const b =
+    pixels2.data instanceof Float64Array
+      ? pixels2.data
+      : Float64Array.from(pixels2.data)
+  for (let y = 0; y < height; y++)
+    for (let x = 0; x < width; x++) {
+      let sx = 0,
+        sy = 0,
+        xx = 0,
+        yy = 0,
+        xy = 0
+      if (size === 2) {
         for (let column = 0; column < size; column++) {
           let ax = 0,
             by = 0,
@@ -134,30 +167,39 @@ export function gaussianSsim(
         yy *= kernel[0]
         xy *= kernel[0]
       } else {
-        for (let row = 0; row < size; row++) {
+        for (let row = 0; row < size; row++)
           for (let column = 0; column < size; column++) {
             const index =
               (y + size - 1 - row) * pixels1.width + x + size - 1 - column
             const av = a[index],
-              bv = b[index]
-            const weight = kernel[kernel.length - 1 - row * size - column]
+              bv = b[index],
+              weight = kernel[kernel.length - 1 - row * size - column]
             sx += av * weight
             sy += bv * weight
             xx += av * av * weight
             yy += bv * bv * weight
             xy += av * bv * weight
           }
-        }
       }
-      const mx2 = sx * sx,
-        my2 = sy * sy,
-        mxy = sx * sy
-      const vx = xx - mx2,
-        vy = yy - my2,
-        cov = xy - mxy
-      data[y * width + x] =
-        ((2 * mxy + c1) * (2 * cov + c2)) / ((mx2 + my2 + c1) * (vx + vy + c2))
+      data[y * width + x] = score(sx, sy, xx, yy, xy, c1, c2)
     }
-  }
   return { data, width, height }
+}
+export function gaussianSsim(
+  pixels1: ImageMatrix,
+  pixels2: ImageMatrix,
+  options: Options,
+  separable: boolean
+): Matrix {
+  const kernel = weights(options.windowSize, separable)
+  const L = 2 ** options.bitDepth - 1
+  let c1 = (options.k1 * L) ** 2,
+    c2 = (options.k2 * L) ** 2
+  if (!(c1 > 0 && c2 > 0)) {
+    c1 = 0
+    c2 = 0
+  }
+  return separable
+    ? separableKernel(pixels1, pixels2, kernel, c1, c2)
+    : directKernel(pixels1, pixels2, kernel, options.windowSize, c1, c2)
 }

@@ -1,5 +1,5 @@
 {
-  "date": "2026-11-29T13:23:29.617Z",
+  "date": "2026-11-29T15:11:00Z",
   "node": "v24.22.3",
   "rootLockSha256": "7be9d2d6449c864ad8ab4869890099ce2b442e5e203cc6ae9d2effd5b6d9ead0",
   "runtimeDependencies": 0,
@@ -61,12 +61,25 @@
       "total": 0
     },
     "dependencies": {
-      "prod": 9,
+      "prod": 12,
       "dev": 0,
       "optional": 6,
       "peer": 0,
       "peerOptional": 0,
-      "total": 14
+      "total": 17
     }
-  }
+  },
+  "competitorDirectDependencies": {
+    "@4bitlabs/ssim": "1.0.1",
+    "@blazediff/core": "2.0.3",
+    "@blazediff/ssim": "2.0.0",
+    "@blazediff/ssim-native": "6.2.1",
+    "@dannadori/image-score-js": "1.0.13",
+    "image-ssim": "0.2.0",
+    "pixelmatch": "8.0.0",
+    "ssim-grey": "0.1.0"
+  },
+  "competitorLockSha256": "7ca7e9197853b7cf5f0b70d5bf43e51452772455b5724a0064a5b8a9d371f2ff",
+  "pythonRequirementsSha256": "a1f3ba9ff81dc11f24d8f4edf0aedc1712204efad490c1cd340ca7683e550654",
+  "pythonAudit": "not performed; requirements are a separate optional benchmark environment"
 }

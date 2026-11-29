@@ -153,3 +153,41 @@ review artifacts are refreshed. No unfinished local implementation item or block
 remains. Actual Safari/hosted platform CI, upstream administration, CLA activation,
 and publishing remain the documented external access/approval steps. Original
 periodic automation remains disabled.
+
+## Broader-library and all-mode optimization — 2026-11-29
+
+- [x] Survey additional independent implementations and inspect API/numerical differences.
+- [x] Prototype and measure shared row streaming, homogeneous Gaussian planes, and exact byte-block moment algebra; discard regressing Gaussian indexing/unrolling probes.
+- [x] Add scikit-image compiled Gaussian/uniform comparisons and browser scalar/SIMD Canvas comparisons; validate adapters on shared inputs.
+- [x] Pass expanded 102-case unit suite, source/test typing, and lint.
+- [x] Complete full isolated timing rounds for Node, scientific references, and browser/Canvas paths across all four algorithms.
+- [x] Rerun full corpus, coverage, packed consumers, minimum/current runtimes and available browser gates.
+- [x] Update numerical/memory/performance docs, local wiki, and review artifacts.
+
+2026-11-29 14:51 UTC checkpoint: shared preparation streams contiguous byte rows;
+Gaussian kernels normalize/reuse Float64 planes for monomorphic loads; small byte
+Bezkrovny blocks use scaled integer moments, with centered fallback for fractional,
+large, or custom-constant cases. Probe gains cover all modes, strongest in the
+reference Gaussian path. Both scientific and scalar/SIMD browser adapters pass
+quick validation. Full measurements and final numerical gates remain. Source and
+wiki edits stay local; prior remote access/policy blockers are unchanged.
+
+2026-11-29 15:17 UTC checkpoint: all four timing tracks complete and fingerprint
+the same final bundle. All modes improve on the larger paired Node automatic
+cases; small cases and some Chromium separable cases regress, and the report
+shows those limits. Retain `fast`: it beats `original` on all seven Node fixtures
+and all six matched browser cases. Full suite 108/108, unit cases 102/102 on
+Node 22/24/26, native coverage 100%, packed configurations 144 across five entry
+points, and all available standard/vendor browsers pass. Full corpus has passed
+940 pairs; numerical report finalization, wiki sync, and local artifacts remain.
+
+2026-11-29 15:20 UTC final checkpoint: all 1,201 corpus pairs pass (9,608
+comparisons; 573,596,420 map values). Both Gaussian modes remain exact against
+3.5.0. Byte-block Bezkrovny maximum map/mean drift is 3.89e-15/3.33e-16; Weber
+remains 2.22e-16/1.84e-14. Independent scientific Gaussian mean drift is at most
+9.44e-15. All available local gates pass; numerical/memory/performance docs, local
+wiki, and source/package/review artifacts are refreshed. The larger paired Node
+cases improve in all four modes, with engine-specific regressions retained in the
+report. No new local blocker or unfinished implementation item remains. Prior
+external access/platform/activation steps are unchanged, and no remote write or
+publication was performed. The original periodic automation remains disabled.

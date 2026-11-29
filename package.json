@@ -22,7 +22,10 @@
     "benchmark:compare": "node benchmarks/competitors/compare.mjs",
     "benchmark:report": "node benchmarks/competitors/report.mjs",
     "validate:corpus": "node scripts/validate-corpus.mjs",
-    "benchmark:browser": "node scripts/benchmark-browsers.mjs"
+    "benchmark:browser": "node scripts/benchmark-browsers.mjs",
+    "benchmark:scientific": "node benchmarks/competitors/scientific.mjs",
+    "benchmark:canvas": "node benchmarks/competitors/browser-wasm.mjs",
+    "benchmark:report-all": "node benchmarks/competitors/all-mode-report.mjs"
   },
   "repository": {
     "url": "https://github.com/obartra/ssim.git",

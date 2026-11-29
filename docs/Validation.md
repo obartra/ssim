@@ -120,9 +120,10 @@ execution of the Windows .cmd shim with execFileSync.
 
 ## README and comparison follow-up
 
-The allocation-free Bezkrovny kernel preserves exact published maps across 108
+The centered Bezkrovny path preserves exact published maps across 108
 configurations, including fractional matrices, 1×1 images, partial windows, and
-zero stability constants. The full suite now passes 105 tests; 99 unit cases
+zero stability constants. The byte-block shortcut is separately compared within
+the 1e-12 compatibility tolerance. The full suite now passes 108 tests; 102 unit cases
 also pass on Node 22.14 and Node 26.13.1. Native library coverage remains 100%.
 
 The README quick start, Sharp file loader, and bundled browser Canvas example were
@@ -158,8 +159,15 @@ is separate from correctness, and has no timing threshold in CI. Actual Safari
 and hosted Windows/macOS jobs remain unrun on this Linux executor.
 
 The final full-index run passes all 1,201 pairs, 9,608 algorithm/grayscale
-comparisons, and 573,596,420 compatibility map values. Gaussian/Bezkrovny outputs
-match their 3.5.0 implementations exactly. Weber maximum map/mean differences are
-2.22e-16/1.84e-14. Gaussian siblings differ by at most 4.45e-12 locally and
+comparisons, and 573,596,420 compatibility map values. Gaussian outputs match
+their 3.5.0 implementations exactly; Bezkrovny maximum map/mean differences are
+3.89e-15/3.33e-16. Weber maximum map/mean differences are 2.22e-16/1.84e-14. Gaussian siblings differ by at most 4.45e-12 locally and
 2.03e-13 in the mean; their separate local-map threshold is 1e-10. See the
 [full report](benchmarks/corpus-node24.json) and [Algorithms](Algorithms.md).
+
+The all-mode follow-up adds explicit small-byte/partial/low-contrast block checks
+and custom-constant/large-window/mixed-matrix fallbacks. The revised 108-test suite
+and 102 unit cases preserve 100% native coverage. Separate complete-call tracks
+cover Node, both grayscale conversions, all browser algorithms, independent
+scikit-image filters, and public scalar/SIMD Canvas APIs. Benchmarks remain outside
+CI timing assertions; scientific sources and requirements are fingerprinted.

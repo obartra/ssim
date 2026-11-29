@@ -1,7 +1,7 @@
 {
-  "date": "2026-11-29T13:49:49.773Z",
+  "date": "2026-11-29T15:19:30.575Z",
   "node": "v24.22.3",
-  "bundleSha256": "46b0b5c3f76eabb8f199e0c18d008cdd214f427e08dce973e9047eaf2262db04",
+  "bundleSha256": "1d6190dfee377445d5bf096eabbe00039bad9e488e09dc4fa69cdd1ef13b6d3d",
   "protocol": {
     "baseline": "ssim.js@3.5.0",
     "windowSize": 11,
@@ -13,9 +13,9 @@
     ],
     "liveSelection": "all",
     "compatibilityTolerance": 1e-12,
-    "pixels": "canvas@3.2.3 decoding, no decoder resize",
     "gaussianSiblingMapTolerance": 1e-10,
-    "gaussianSiblingMeanTolerance": 1e-12
+    "gaussianSiblingMeanTolerance": 1e-12,
+    "pixels": "canvas@3.2.3 decoding, no decoder resize"
   },
   "pairs": 1201,
   "summaries": {
@@ -40,8 +40,8 @@
     "bezkrovny": {
       "comparisons": 2402,
       "mapValues": 1750838,
-      "maxMapError": 0,
-      "maxMeanError": 0
+      "maxMapError": 3.885780586188048e-15,
+      "maxMeanError": 3.3306690738754696e-16
     }
   },
   "differences": {
@@ -5689,7 +5689,7 @@
         "weber/original": 0.7750316142301333,
         "fast/original": 0.7979283223348563,
         "original/original": 0.7979283223347594,
-        "bezkrovny/original": 0.78034735216258
+        "bezkrovny/original": 0.7803473521625801
       }
     },
     {
@@ -5745,7 +5745,7 @@
         "weber/integer": 0.9919235514261489,
         "fast/integer": 0.987711884595543,
         "original/integer": 0.9877118845955407,
-        "bezkrovny/integer": 0.9917131917294852,
+        "bezkrovny/integer": 0.9917131917294854,
         "weber/original": 0.9920622889716523,
         "fast/original": 0.9879032166862735,
         "original/original": 0.9879032166862761,
@@ -5760,11 +5760,11 @@
         "weber/integer": 0.9354837212021246,
         "fast/integer": 0.9097960294718068,
         "original/integer": 0.9097960294717512,
-        "bezkrovny/integer": 0.9341664578626342,
+        "bezkrovny/integer": 0.9341664578626339,
         "weber/original": 0.9355482132261194,
         "fast/original": 0.9098792698899589,
         "original/original": 0.9098792698898979,
-        "bezkrovny/original": 0.9342411231688098
+        "bezkrovny/original": 0.9342411231688095
       }
     },
     {
@@ -5790,11 +5790,11 @@
         "weber/integer": 0.9962633573436231,
         "fast/integer": 0.9936105337654016,
         "original/integer": 0.993610533765403,
-        "bezkrovny/integer": 0.9958394470141536,
+        "bezkrovny/integer": 0.9958394470141535,
         "weber/original": 0.9963448920091127,
         "fast/original": 0.9937627383865306,
         "original/original": 0.9937627383865317,
-        "bezkrovny/original": 0.9959265592283778
+        "bezkrovny/original": 0.9959265592283777
       }
     },
     {
@@ -5805,11 +5805,11 @@
         "weber/integer": 0.6843605675660269,
         "fast/integer": 0.5868966671709326,
         "original/integer": 0.5868966671709119,
-        "bezkrovny/integer": 0.6884928507674035,
+        "bezkrovny/integer": 0.6884928507674034,
         "weber/original": 0.684452970738202,
         "fast/original": 0.5870008350211843,
         "original/original": 0.5870008350211613,
-        "bezkrovny/original": 0.688583729430802
+        "bezkrovny/original": 0.6885837294308021
       }
     },
     {

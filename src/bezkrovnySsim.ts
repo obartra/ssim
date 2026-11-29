@@ -19,6 +19,16 @@ export function bezkrovnySsim(
   options: Options
 ) {
   const { windowSize, bitDepth, k1, k2 } = options
+  if (
+    pixels1.data instanceof Uint8Array &&
+    pixels2.data instanceof Uint8Array &&
+    windowSize <= 64 &&
+    k1 === 0.01 &&
+    k2 === 0.03 &&
+    bitDepth === 8
+  ) {
+    return byteBlocks(pixels1, pixels2, options)
+  }
   const width = Math.ceil(pixels1.width / windowSize)
   const height = Math.ceil(pixels1.height / windowSize)
   const data = new Array<number>(width * height)
@@ -68,4 +78,58 @@ export function bezkrovnySsim(
     }
   }
   return { data, width, height }
+}
+
+/** Small byte-block sums/products are exact, including N*sumSquares-sum^2.
+ * Scale C1/C2 by N^2 to evaluate SSIM without per-block moment divisions.
+ * Fractional inputs, large blocks, and custom constants retain centered moments. */
+function byteBlocks(
+  pixels1: ImageMatrix,
+  pixels2: ImageMatrix,
+  options: Options
+) {
+  const { windowSize, bitDepth, k1, k2 } = options
+  const { width: sourceWidth, height: sourceHeight, data: a } = pixels1
+  const b = pixels2.data
+  const width = Math.ceil(sourceWidth / windowSize),
+    height = Math.ceil(sourceHeight / windowSize)
+  const data = new Array<number>(width * height)
+  const L = 2 ** bitDepth - 1,
+    c1 = (k1 * L) ** 2,
+    c2 = (k2 * L) ** 2
+  let index = 0
+  for (let y = 0; y < sourceHeight; y += windowSize) {
+    for (let x = 0; x < sourceWidth; x += windowSize) {
+      const endY = Math.min(sourceHeight, y + windowSize),
+        endX = Math.min(sourceWidth, x + windowSize)
+      const count = (endX - x) * (endY - y)
+      let sx = 0,
+        sy = 0,
+        xx = 0,
+        yy = 0,
+        xy = 0
+      for (let row = y; row < endY; row++)
+        for (let column = x; column < endX; column++) {
+          const offset = row * sourceWidth + column,
+            av = a[offset],
+            bv = b[offset]
+          sx += av
+          sy += bv
+          xx += av * av
+          yy += bv * bv
+          xy += av * bv
+        }
+      const countSquared = count * count
+      const c1n = c1 * countSquared,
+        c2n = c2 * countSquared
+      const meanProduct = sx * sy
+      const meanSquares = sx * sx + sy * sy
+      const covariance = count * xy - meanProduct
+      const variances = count * (xx + yy) - meanSquares
+      data[index++] =
+        ((2 * meanProduct + c1n) * (2 * covariance + c2n)) /
+        ((meanSquares + c1n) * (variances + c2n))
+    }
+  }
+  return { width, height, data }
 }

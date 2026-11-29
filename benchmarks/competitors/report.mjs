@@ -162,6 +162,8 @@ const packages = [
   'image-ssim',
   'pixelmatch',
   '@blazediff/core',
+  'ssim-grey',
+  '@dannadori/image-score-js',
 ]
 details = section(
   details,

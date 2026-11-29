@@ -14,10 +14,14 @@ const { values } = parseArgs({
     baseline: { type: 'string' },
     algorithm: { type: 'string', default: 'weber' },
     compact: { type: 'boolean' },
+    grayscale: { type: 'string', default: 'integer' },
   },
 })
 if (!['weber', 'fast', 'original', 'bezkrovny'].includes(values.algorithm))
   throw new Error('Unknown algorithm')
+
+if (!['integer', 'original'].includes(values.grayscale))
+  throw new Error('Unknown grayscale conversion')
 
 const implementations = { legacy, javascript: ssim }
 let baselineSha256
@@ -62,7 +66,11 @@ for (const [width, height, downsample] of cases) {
   })
   const a = image(0),
     b = image(11),
-    options = { downsample, ssim: values.algorithm }
+    options = {
+      downsample,
+      ssim: values.algorithm,
+      rgb2grayVersion: values.grayscale,
+    }
   const samples = Object.fromEntries(
     Object.keys(implementations).map((name) => [name, []])
   )
@@ -127,6 +135,7 @@ console.log(
     {
       node: process.version,
       algorithm: values.algorithm,
+      grayscale: values.grayscale,
       windowSize: 11,
       warmup,
       iterations,

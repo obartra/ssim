@@ -19,8 +19,8 @@ Keeping the decoder preserves pixel provenance; removing it would require valida
 another decoder against those images. `ssim-legacy` is deliberately frozen at
 3.5.0 as an independent compatibility oracle. Neither is a runtime requirement.
 
-The six comparison packages and their lockfile are isolated under
-`benchmarks/competitors`. All six pinned versions matched current registry releases
+The eight comparison packages and their lockfile are isolated under
+`benchmarks/competitors`. The pinned versions matched current registry releases
 at audit time, including the old but still latest `image-ssim@0.2.0`. Benchmark
 packages are explicitly excluded from the published tarball. No Rust, Go, or WASM
 compiler is needed to build or use SSIM.js.
@@ -40,6 +40,15 @@ compiler is needed to build or use SSIM.js.
   checked with complete calls in Chromium, Firefox, and WebKit instead.
 
 Earlier modernization already removed Jest/ts-jest, Babel, Webpack/ts-loader,
-legacy polyfills, old release tooling, and unused runtime libraries. No new
-production or development package was added for this optimization pass. The
+legacy polyfills, old release tooling, and unused runtime libraries. No production or root development package was added for the optimization passes. The
 additional corpus/browser checks use existing Node, Canvas, and Playwright tools.
+
+The all-mode follow-up adds `ssim-grey@0.1.0` and the browser-only
+`@dannadori/image-score-js@1.0.13` to the private comparison project. The latter's
+old Buffer initialization assumption is handled explicitly by its benchmark
+adapter, never by the production library. `fast-ssim-wasm@0.1.0` was inspected and
+removed because its published API returns deduplication/clustering decisions.
+The optional scientific track uses a pinned Python environment
+([requirements](../benchmarks/competitors/python-requirements.txt)); it is separate
+from npm dependencies and the standard build/tests. The npm audit is advisory
+evidence for npm lockfiles, not an audit of those Python wheels or embedded WASM.

@@ -38,3 +38,22 @@ Bezkrovny. They return maps; the external JS/native Gaussian adapters return onl
 scores. The report fingerprints the bundle, lockfile, adapters, fixture generator,
 and timing harness, and refuses results if those sources change during measurement.
 Report regeneration also rejects stale harnesses, not just stale compiled bundles.
+
+Additional tracks (all imports/decode/startup excluded; output costs explicit):
+
+```sh
+python -m venv /tmp/ssim-scientific
+/tmp/ssim-scientific/bin/pip install -r benchmarks/competitors/python-requirements.txt
+npm run benchmark:scientific -- --python /tmp/ssim-scientific/bin/python --output docs/benchmarks/scientific-node24.json
+npm run benchmark:browser -- --baseline /path/to/previous/index.mjs --output docs/benchmarks/browser-all-algorithms.json
+npm run benchmark:canvas -- --baseline /path/to/previous/index.mjs --output docs/benchmarks/canvas-wasm.json
+npm run benchmark:report-all
+python scripts/plot-all-modes.py
+```
+
+The `ssim-grey` RGBA adapter includes scalar conversion inside each timed call.
+The scientific worker includes conversion/retained downsampling and returns a
+reflected full map (valid-crop mean), unlike the candidate's valid map. Canvas
+comparisons include getImageData and WASM copying; its initialization-only Buffer
+shim and dedicated scalar/SIMD builds are recorded. Outputs/precision differ.
+See docs/All-mode-optimization.md for results and the discarded candidates.

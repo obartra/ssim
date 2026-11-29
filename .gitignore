@@ -11,3 +11,5 @@ playwright-report/
 test-results/
 
 /generate/bezkrovny/out.dat
+
+__pycache__/

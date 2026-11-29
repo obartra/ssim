@@ -1,5 +1,6 @@
 import { createRequire } from 'node:module'
 import { ssim } from '../../dist/index.mjs'
+import { ssimGrey } from 'ssim-grey'
 import { compare as fourbit } from '@4bitlabs/ssim'
 import blazeGaussian from '@blazediff/ssim'
 import blazeBox from '@blazediff/ssim/hitchhikers-ssim'
@@ -38,6 +39,13 @@ const ssimAdapter = (id, label, comparison, prepare) => ({
   ...comparison,
   prepare,
 })
+function grayscale(image) {
+  const data = new Uint8Array(image.width * image.height),
+    rgba = image.data
+  for (let p = 0, i = 0; p < data.length; p++, i += 4)
+    data[p] = (77 * rgba[i] + 150 * rgba[i + 1] + 29 * rgba[i + 2] + 128) >> 8
+  return data
+}
 export const adapters = [
   ssimAdapter(
     'ssim-default',
@@ -88,6 +96,17 @@ export const adapters = [
       output: 'mean + numeric map',
     },
     (a, b) => () => current(a, b, { ssim: 'original' })
+  ),
+  ssimAdapter(
+    'ssim-grey',
+    'ssim-grey · RGBA adapter',
+    {
+      group: 'dense',
+      sampling:
+        'dense boxes, stride 1, no downsampling, unquantized moments; scalar RGBA-to-gray adapter included',
+      output: 'score only',
+    },
+    (a, b) => () => ssimGrey(grayscale(a), grayscale(b), a.width, a.height)
   ),
   ssimAdapter(
     'ssim-legacy',

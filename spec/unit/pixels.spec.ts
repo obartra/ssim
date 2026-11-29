@@ -73,7 +73,7 @@ it('packed integer grayscale matches the scalar formula for all 16,777,216 RGB c
     }
   }
 })
-it('accepts unaligned byte views and rounds Weber samples after averaging', () => {
+it('accepts unaligned byte views and chooses the correct representation for every algorithm', () => {
   for (const offset of [0, 1, 2, 3]) {
     const data = new Uint8Array(
       new ArrayBuffer(3 * 3 * 4 + 3),
@@ -82,18 +82,22 @@ it('accepts unaligned byte views and rounds Weber samples after averaging', () =
     )
     for (let i = 0; i < data.length; i++) data[i] = (i * 31 + 13) % 256
     for (const maxSize of [2, 256]) {
-      const options = { ...defaults, maxSize }
-      const gray = rgb2grayInteger({
-        width: 3,
-        height: 3,
-        data: new Uint8ClampedArray(data),
-      })
-      const [expected] = downsample([gray, gray], options)
-      const actual = preparePixels({ width: 3, height: 3, data }, options)
-      assert.deepEqual(
-        Array.from(actual.data),
-        expected.data.map((v) => (v + 0.5) | 0)
-      )
+      for (const ssim of ['weber', 'bezkrovny', 'fast', 'original'] as const) {
+        const options = { ...defaults, maxSize, ssim }
+        const gray = rgb2grayInteger({
+          width: 3,
+          height: 3,
+          data: new Uint8ClampedArray(data),
+        })
+        const [expected] = downsample([gray, gray], options)
+        const actual = preparePixels({ width: 3, height: 3, data }, options)
+        assert.deepEqual(
+          Array.from(actual.data),
+          ssim === 'weber'
+            ? expected.data.map((v) => (v + 0.5) | 0)
+            : expected.data
+        )
+      }
     }
   }
 })
