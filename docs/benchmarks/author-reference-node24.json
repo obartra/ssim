@@ -1,9 +1,97 @@
 {
-  "date": "2026-11-29T15:49:57.382Z",
+  "date": "2026-11-29T16:12:19.209Z",
   "node": "v24.22.3",
   "bundleSha256": "4225b67448fac0ac1b4861f95fce59f1706c220ae9973632ee28905073f1ccab",
   "fixtureSha256": "e96b0e9a8df9eb32dcb76016e896c742e168bd3c9b45b79d229a5a18ba6f0b2a",
-  "harnessSha256": "1c3816fc57a938e6cd89d2abdda1e10b94c47d188334a54f4db5125fdaa73a6b",
+  "harnessSha256": "867babbaedf342fc118940d7b6e65800473a86bad0aaf5624434891033f7a484",
+  "sourceHashes": {
+    "scripts/validate-reference.mjs": "867babbaedf342fc118940d7b6e65800473a86bad0aaf5624434891033f7a484",
+    "spec/samples/reference/author-scores.json": "e96b0e9a8df9eb32dcb76016e896c742e168bd3c9b45b79d229a5a18ba6f0b2a",
+    "benchmarks/competitors/adapters.mjs": "1d94af177fb903541cd57f18e6f52c9495cb358e0a7ee0c41fb8be9e94094dbf",
+    "benchmarks/competitors/package-lock.json": "7ca7e9197853b7cf5f0b70d5bf43e51452772455b5724a0064a5b8a9d371f2ff"
+  },
+  "profileSettings": {
+    "gaussian": {
+      "windowSize": 11,
+      "k1": 0.01,
+      "k2": 0.03,
+      "bitDepth": 8,
+      "downsample": "wang",
+      "ssim": "gaussian",
+      "maxSize": 256,
+      "rgb2grayVersion": "matlab"
+    },
+    "fast-legacy": {
+      "windowSize": 11,
+      "k1": 0.01,
+      "k2": 0.03,
+      "bitDepth": 8,
+      "downsample": "original",
+      "ssim": "fast",
+      "maxSize": 256,
+      "rgb2grayVersion": "original"
+    },
+    "original-legacy": {
+      "windowSize": 11,
+      "k1": 0.01,
+      "k2": 0.03,
+      "bitDepth": 8,
+      "downsample": "original",
+      "ssim": "original",
+      "maxSize": 256,
+      "rgb2grayVersion": "original"
+    },
+    "weber-legacy": {
+      "windowSize": 11,
+      "k1": 0.01,
+      "k2": 0.03,
+      "bitDepth": 8,
+      "downsample": "original",
+      "ssim": "weber",
+      "maxSize": 256,
+      "rgb2grayVersion": "original"
+    },
+    "bezkrovny-legacy": {
+      "windowSize": 11,
+      "k1": 0.01,
+      "k2": 0.03,
+      "bitDepth": 8,
+      "downsample": "original",
+      "ssim": "bezkrovny",
+      "maxSize": 256,
+      "rgb2grayVersion": "original"
+    },
+    "blaze-gaussian": {
+      "metric": "SSIM",
+      "sampling": "dense Gaussian, automatic downsampling",
+      "output": "score only"
+    },
+    "native-gaussian": {
+      "metric": "SSIM",
+      "sampling": "dense Gaussian, automatic downsampling",
+      "output": "score only"
+    },
+    "ssim-grey": {
+      "metric": "SSIM",
+      "sampling": "dense boxes, stride 1, no downsampling, unquantized moments; scalar RGBA-to-gray adapter included",
+      "output": "score only"
+    },
+    "fourbit": {
+      "metric": "SSIM",
+      "sampling": "non-overlapping 11x11 boxes + partial edges, f32, Rec.709/alpha",
+      "output": "mean + contrast score"
+    },
+    "image-ssim": {
+      "metric": "SSIM",
+      "sampling": "non-overlapping 11x11 boxes + partial edges, f32, Rec.709/alpha",
+      "output": "mean + contrast score"
+    },
+    "blaze-sparse": {
+      "metric": "SSIM",
+      "sampling": "non-overlapping boxes, CoV pooling, no downsampling",
+      "output": "score only"
+    }
+  },
   "competitorLockSha256": "7ca7e9197853b7cf5f0b70d5bf43e51452772455b5724a0064a5b8a9d371f2ff",
   "sourceFiles": {
     "assets/ssim/ssim.m": "7e41e698b918e56a97dc3dc8e26b1ed4800cca33f48971f966086b691434cbe8",

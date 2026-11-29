@@ -1,0 +1,371 @@
+{
+  "date": "2026-11-29T16:15:36.321Z",
+  "source": {
+    "bundleSha256": "4225b67448fac0ac1b4861f95fce59f1706c220ae9973632ee28905073f1ccab",
+    "adapterSha256": "1d94af177fb903541cd57f18e6f52c9495cb358e0a7ee0c41fb8be9e94094dbf",
+    "lockSha256": "7ca7e9197853b7cf5f0b70d5bf43e51452772455b5724a0064a5b8a9d371f2ff",
+    "harnessSha256": "040a4dc04aaff75ccdbd20004fa56a79f356d2fcf2db7ec7b150809557390387"
+  },
+  "protocol": {
+    "width": 64,
+    "height": 64,
+    "inputs": "opaque RGBA; replicated grayscale RGB avoids color/alpha confounds",
+    "note": "Analytical invariants for mean SSIM, not timing. Float32 implementations can have rounding differences. Alternative CoV pooling measures dispersion of local scores and is not asserted equivalent to their arithmetic mean."
+  },
+  "results": [
+    {
+      "case": "identity",
+      "expected": 1,
+      "profiles": [
+        {
+          "profile": "ssim-author",
+          "score": 1,
+          "sampling": "author-reference Gaussian, MATLAB luminance and aligned scale selection",
+          "output": "mean + numeric map",
+          "absoluteError": 0
+        },
+        {
+          "profile": "ssim-default",
+          "score": 1,
+          "sampling": "dense box, automatic downsampling",
+          "output": "mean + numeric map",
+          "absoluteError": 0
+        },
+        {
+          "profile": "ssim-dense",
+          "score": 1,
+          "sampling": "dense box, stride 1, no downsampling",
+          "output": "mean + numeric map",
+          "absoluteError": 0
+        },
+        {
+          "profile": "ssim-blocks",
+          "score": 1,
+          "sampling": "non-overlapping 11x11 boxes + partial edges, no downsampling",
+          "output": "mean + numeric map",
+          "absoluteError": 0
+        },
+        {
+          "profile": "ssim-gaussian",
+          "score": 1,
+          "sampling": "dense Gaussian, automatic downsampling, sigma 1.5",
+          "output": "mean + numeric map",
+          "absoluteError": 0
+        },
+        {
+          "profile": "ssim-reference",
+          "score": 1,
+          "sampling": "direct 2D Gaussian, automatic downsampling, sigma 1.5",
+          "output": "mean + numeric map",
+          "absoluteError": 0
+        },
+        {
+          "profile": "ssim-grey",
+          "score": 1,
+          "sampling": "dense boxes, stride 1, no downsampling, unquantized moments; scalar RGBA-to-gray adapter included",
+          "output": "score only",
+          "absoluteError": 0
+        },
+        {
+          "profile": "ssim-legacy",
+          "score": 1,
+          "sampling": "dense box, automatic downsampling",
+          "output": "mean + numeric map",
+          "absoluteError": 0
+        },
+        {
+          "profile": "blaze-gaussian",
+          "score": 1,
+          "sampling": "dense Gaussian, automatic downsampling",
+          "output": "score only",
+          "absoluteError": 0
+        },
+        {
+          "profile": "blaze-dense",
+          "score": 1,
+          "sampling": "dense box, stride 1, mean pooling, no downsampling",
+          "output": "score only",
+          "absoluteError": 0
+        },
+        {
+          "profile": "blaze-sparse",
+          "score": 1,
+          "sampling": "non-overlapping boxes, CoV pooling, no downsampling",
+          "output": "score only",
+          "absoluteError": 0
+        },
+        {
+          "profile": "native-gaussian",
+          "score": 1,
+          "sampling": "dense Gaussian, automatic downsampling",
+          "output": "score only",
+          "absoluteError": 0
+        },
+        {
+          "profile": "native-dense",
+          "score": 1,
+          "sampling": "dense box, stride 1, mean pooling, no downsampling",
+          "output": "mean + Float32 map",
+          "absoluteError": 0
+        },
+        {
+          "profile": "fourbit",
+          "score": 1,
+          "sampling": "non-overlapping 11x11 boxes + partial edges, f32, Rec.709/alpha",
+          "output": "mean + contrast score",
+          "absoluteError": 0
+        },
+        {
+          "profile": "image-ssim",
+          "score": 1,
+          "sampling": "non-overlapping 11x11 boxes + partial edges, f32, Rec.709/alpha",
+          "output": "mean + contrast score",
+          "absoluteError": 0
+        },
+        {
+          "profile": "blaze-sparse-mean-control",
+          "score": 1,
+          "sampling": "same public sparse API with covPooling:false; default non-overlapping stride",
+          "output": "score only",
+          "absoluteError": 0
+        }
+      ]
+    },
+    {
+      "case": "constant-luminance-change",
+      "expected": 0.801892766061353,
+      "profiles": [
+        {
+          "profile": "ssim-author",
+          "score": 0.8018927660612689,
+          "sampling": "author-reference Gaussian, MATLAB luminance and aligned scale selection",
+          "output": "mean + numeric map",
+          "absoluteError": 8.404388296412435e-14
+        },
+        {
+          "profile": "ssim-default",
+          "score": 0.8018927660613525,
+          "sampling": "dense box, automatic downsampling",
+          "output": "mean + numeric map",
+          "absoluteError": 4.440892098500626e-16
+        },
+        {
+          "profile": "ssim-dense",
+          "score": 0.8018927660613525,
+          "sampling": "dense box, stride 1, no downsampling",
+          "output": "mean + numeric map",
+          "absoluteError": 4.440892098500626e-16
+        },
+        {
+          "profile": "ssim-blocks",
+          "score": 0.8018927660613533,
+          "sampling": "non-overlapping 11x11 boxes + partial edges, no downsampling",
+          "output": "mean + numeric map",
+          "absoluteError": 3.3306690738754696e-16
+        },
+        {
+          "profile": "ssim-gaussian",
+          "score": 0.8018927660612689,
+          "sampling": "dense Gaussian, automatic downsampling, sigma 1.5",
+          "output": "mean + numeric map",
+          "absoluteError": 8.404388296412435e-14
+        },
+        {
+          "profile": "ssim-reference",
+          "score": 0.801892766061425,
+          "sampling": "direct 2D Gaussian, automatic downsampling, sigma 1.5",
+          "output": "mean + numeric map",
+          "absoluteError": 7.205347429817266e-14
+        },
+        {
+          "profile": "ssim-grey",
+          "score": 0.8018927660613884,
+          "sampling": "dense boxes, stride 1, no downsampling, unquantized moments; scalar RGBA-to-gray adapter included",
+          "output": "score only",
+          "absoluteError": 3.5416114485542494e-14
+        },
+        {
+          "profile": "ssim-legacy",
+          "score": 0.801892766061353,
+          "sampling": "dense box, automatic downsampling",
+          "output": "mean + numeric map",
+          "absoluteError": 0
+        },
+        {
+          "profile": "blaze-gaussian",
+          "score": 0.8018664121627808,
+          "sampling": "dense Gaussian, automatic downsampling",
+          "output": "score only",
+          "absoluteError": 0.00002635389857219561
+        },
+        {
+          "profile": "blaze-dense",
+          "score": 0.8018927574157715,
+          "sampling": "dense box, stride 1, mean pooling, no downsampling",
+          "output": "score only",
+          "absoluteError": 8.645581472954689e-9
+        },
+        {
+          "profile": "blaze-sparse",
+          "score": 1,
+          "sampling": "non-overlapping boxes, CoV pooling, no downsampling",
+          "output": "score only",
+          "absoluteError": 0.19810723393864704
+        },
+        {
+          "profile": "native-gaussian",
+          "score": 0.8017323613166809,
+          "sampling": "dense Gaussian, automatic downsampling",
+          "output": "score only",
+          "absoluteError": 0.00016040474467204913
+        },
+        {
+          "profile": "native-dense",
+          "score": 0.8018927574157715,
+          "sampling": "dense box, stride 1, mean pooling, no downsampling",
+          "output": "mean + Float32 map",
+          "absoluteError": 8.645581472954689e-9
+        },
+        {
+          "profile": "fourbit",
+          "score": 0.8018927660613534,
+          "sampling": "non-overlapping 11x11 boxes + partial edges, f32, Rec.709/alpha",
+          "output": "mean + contrast score",
+          "absoluteError": 4.440892098500626e-16
+        },
+        {
+          "profile": "image-ssim",
+          "score": 0.8018927660613534,
+          "sampling": "non-overlapping 11x11 boxes + partial edges, f32, Rec.709/alpha",
+          "output": "mean + contrast score",
+          "absoluteError": 4.440892098500626e-16
+        },
+        {
+          "profile": "blaze-sparse-mean-control",
+          "score": 0.8018927574157715,
+          "sampling": "same public sparse API with covPooling:false; default non-overlapping stride",
+          "output": "score only",
+          "absoluteError": 8.645581472954689e-9
+        }
+      ]
+    },
+    {
+      "case": "contrast-reversal",
+      "expected": "negative for mean-pooled local SSIM",
+      "profiles": [
+        {
+          "profile": "ssim-author",
+          "score": -0.9964064683569316,
+          "sampling": "author-reference Gaussian, MATLAB luminance and aligned scale selection",
+          "output": "mean + numeric map",
+          "negative": true
+        },
+        {
+          "profile": "ssim-default",
+          "score": -0.9962701480697388,
+          "sampling": "dense box, automatic downsampling",
+          "output": "mean + numeric map",
+          "negative": true
+        },
+        {
+          "profile": "ssim-dense",
+          "score": -0.9962701480697388,
+          "sampling": "dense box, stride 1, no downsampling",
+          "output": "mean + numeric map",
+          "negative": true
+        },
+        {
+          "profile": "ssim-blocks",
+          "score": -0.9962467877029444,
+          "sampling": "non-overlapping 11x11 boxes + partial edges, no downsampling",
+          "output": "mean + numeric map",
+          "negative": true
+        },
+        {
+          "profile": "ssim-gaussian",
+          "score": -0.9964064683569316,
+          "sampling": "dense Gaussian, automatic downsampling, sigma 1.5",
+          "output": "mean + numeric map",
+          "negative": true
+        },
+        {
+          "profile": "ssim-reference",
+          "score": -0.9964064683569316,
+          "sampling": "direct 2D Gaussian, automatic downsampling, sigma 1.5",
+          "output": "mean + numeric map",
+          "negative": true
+        },
+        {
+          "profile": "ssim-grey",
+          "score": -0.996270148075845,
+          "sampling": "dense boxes, stride 1, no downsampling, unquantized moments; scalar RGBA-to-gray adapter included",
+          "output": "score only",
+          "negative": true
+        },
+        {
+          "profile": "ssim-legacy",
+          "score": -0.9962701480697383,
+          "sampling": "dense box, automatic downsampling",
+          "output": "mean + numeric map",
+          "negative": true
+        },
+        {
+          "profile": "blaze-gaussian",
+          "score": -0.9964063763618469,
+          "sampling": "dense Gaussian, automatic downsampling",
+          "output": "score only",
+          "negative": true
+        },
+        {
+          "profile": "blaze-dense",
+          "score": -0.9962701201438904,
+          "sampling": "dense box, stride 1, mean pooling, no downsampling",
+          "output": "score only",
+          "negative": true
+        },
+        {
+          "profile": "blaze-sparse",
+          "score": 1,
+          "sampling": "non-overlapping boxes, CoV pooling, no downsampling",
+          "output": "score only",
+          "negative": false
+        },
+        {
+          "profile": "native-gaussian",
+          "score": -0.9964064359664917,
+          "sampling": "dense Gaussian, automatic downsampling",
+          "output": "score only",
+          "negative": true
+        },
+        {
+          "profile": "native-dense",
+          "score": -0.9962701201438904,
+          "sampling": "dense box, stride 1, mean pooling, no downsampling",
+          "output": "mean + Float32 map",
+          "negative": true
+        },
+        {
+          "profile": "fourbit",
+          "score": -0.9962786674469933,
+          "sampling": "non-overlapping 11x11 boxes + partial edges, f32, Rec.709/alpha",
+          "output": "mean + contrast score",
+          "negative": true
+        },
+        {
+          "profile": "image-ssim",
+          "score": -0.9962786674469933,
+          "sampling": "non-overlapping 11x11 boxes + partial edges, f32, Rec.709/alpha",
+          "output": "mean + contrast score",
+          "negative": true
+        },
+        {
+          "profile": "blaze-sparse-mean-control",
+          "score": -0.9962701201438904,
+          "sampling": "same public sparse API with covPooling:false; default non-overlapping stride",
+          "output": "score only",
+          "negative": true
+        }
+      ]
+    }
+  ]
+}

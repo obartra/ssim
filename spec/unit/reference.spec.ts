@@ -192,3 +192,48 @@ it('matches independently centered Gaussian moments at every valid map position'
       }
   }
 })
+
+it('preserves analytically negative SSIM for contrast-reversed checkerboards without clamping', () => {
+  for (const windowSize of [2, 11]) {
+    const width = windowSize + 1,
+      height = windowSize + 1
+    const image = (reversed: boolean) => ({
+      width,
+      height,
+      data: Uint8Array.from({ length: width * height * 4 }, (_, i) => {
+        if (i % 4 === 3) return 255
+        const pixel = Math.floor(i / 4)
+        const white = (Math.floor(pixel / width) + (pixel % width)) % 2 === 0
+        return white !== reversed ? 255 : 0
+      }),
+    })
+    let expected: number
+    const c1 = (0.01 * 255) ** 2,
+      c2 = (0.03 * 255) ** 2
+    if (windowSize === 2) expected = (c2 - 32512.5) / (c2 + 32512.5)
+    else {
+      // For separable weights, checkerboard parity expectation factors as s*s.
+      const weights = Array.from({ length: 11 }, (_, i) =>
+        Math.exp(-((i - 5) ** 2) / 4.5)
+      )
+      const total = weights.reduce((a, b) => a + b, 0)
+      const parity =
+        weights.reduce((sum, w, i) => sum + (i % 2 ? -w : w), 0) / total
+      const ma = (255 * (1 + parity * parity)) / 2,
+        mb = 255 - ma,
+        variance = ma * mb
+      expected =
+        ((2 * ma * mb + c1) / (ma * ma + mb * mb + c1)) *
+        ((c2 - 2 * variance) / (c2 + 2 * variance))
+    }
+    const result = ssim(image(false), image(true), {
+      ssim: 'gaussian',
+      windowSize,
+      downsample: false,
+    })
+    assert(result.mssim < 0)
+    assert(Math.abs(result.mssim - expected) < 1e-12)
+    for (const value of result.ssim_map.data)
+      assert(Math.abs(value - expected) < 1e-12)
+  }
+})

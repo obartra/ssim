@@ -24,10 +24,34 @@ const fixture = JSON.parse(bytes)
 for (const [path, expected] of Object.entries(fixture.sourceFiles))
   assert.equal(hash(await readFile(new URL(path, root))), expected, path)
 const bundleHash = hash(await readFile(new URL('dist/index.mjs', root)))
+const snapshotPaths = [
+  'scripts/validate-reference.mjs',
+  'spec/samples/reference/author-scores.json',
+]
+if (values.competitors)
+  snapshotPaths.push(
+    'benchmarks/competitors/adapters.mjs',
+    'benchmarks/competitors/package-lock.json'
+  )
+const sourceSnapshot = async () =>
+  Object.fromEntries(
+    await Promise.all(
+      snapshotPaths.map(async (path) => [
+        path,
+        hash(await readFile(new URL(path, root))),
+      ])
+    )
+  )
+const sourceHashes = await sourceSnapshot()
 const profiles = [
-  { id: 'gaussian', score: (a, b) => ssim(a, b, { ssim: 'gaussian' }).mssim },
+  {
+    id: 'gaussian',
+    options: getOptions({ ssim: 'gaussian' }),
+    score: (a, b) => ssim(a, b, { ssim: 'gaussian' }).mssim,
+  },
   ...['fast', 'original', 'weber', 'bezkrovny'].map((id) => ({
     id: id + '-legacy',
+    options: getOptions({ ssim: id, rgb2grayVersion: 'original' }),
     score: (a, b) =>
       ssim(a, b, { ssim: id, rgb2grayVersion: 'original' }).mssim,
   })),
@@ -44,7 +68,15 @@ if (values.competitors) {
   ]) {
     const adapter = adapters.find((a) => a.id === id)
     assert(adapter && !adapter.unavailable, `${id} unavailable`)
-    profiles.push({ id, score: (a, b) => adapter.prepare(a, b)() })
+    profiles.push({
+      id,
+      options: {
+        metric: adapter.metric,
+        sampling: adapter.sampling,
+        output: adapter.output,
+      },
+      score: (a, b) => adapter.prepare(a, b)(),
+    })
   }
 }
 const inputHashes = {},
@@ -118,12 +150,19 @@ assert.equal(
   bundleHash,
   'bundle changed during validation'
 )
+assert.deepEqual(
+  await sourceSnapshot(),
+  sourceHashes,
+  'Reference harness or inputs changed during validation'
+)
 const report = {
   date: new Date().toISOString(),
   node: process.version,
   bundleSha256: bundleHash,
   fixtureSha256: hash(bytes),
-  harnessSha256: hash(await readFile(new URL(import.meta.url))),
+  harnessSha256: sourceHashes['scripts/validate-reference.mjs'],
+  sourceHashes,
+  profileSettings: Object.fromEntries(profiles.map((p) => [p.id, p.options])),
   competitorLockSha256: values.competitors
     ? hash(
         await readFile(

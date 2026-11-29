@@ -123,7 +123,7 @@ execution of the Windows .cmd shim with execFileSync.
 The centered Bezkrovny path preserves exact published maps across 108
 configurations, including fractional matrices, 1×1 images, partial windows, and
 zero stability constants. The byte-block shortcut is separately compared within
-the 1e-12 compatibility tolerance. The full suite now passes 114 tests; 108 unit cases
+the 1e-12 compatibility tolerance. The full suite now passes 118 tests; 112 unit cases
 also pass on Node 22.14 and Node 26.13.1. Native library coverage remains 100%.
 
 The README quick start, Sharp file loader, and bundled browser Canvas example were
@@ -184,6 +184,22 @@ profile also has independent centered full-map moment, preparation-origin,
 zero-constant and even-window regressions; all five packed entry points and
 three browser engines exercise it. Existing numerical fixtures are unchanged.
 
-The final author-reference candidate passes 114 full tests and 108 unit cases
+The final author-reference candidate passes 118 full tests and 112 unit cases
 with 100% native coverage on Node 22/24/26. CI and the guarded manual release
 workflow now require the full author-score gate in addition to legacy compatibility.
+
+## Evidence and analytical conformance
+
+The report writers independently recompute timing medians from all raw samples,
+require each full worker round, and recompute every accuracy aggregate from the
+per-image scores. Reference, opinion and distortion flags must match the exported
+author fixture. Source scripts, adapters and inputs are fingerprinted before and
+after validation; subjective analysis fingerprints its script and requirements.
+Regression tests deliberately remove rounds/samples, alter hashes/ratings, weaken
+the tolerance and falsify summaries, and require those reports to be rejected.
+
+An independent checkerboard derivation checks negative SSIM values for both even
+and odd Gaussian windows. Optional `npm run validate:conformance` (after the private
+comparison install) distinguishes alternative CoV pooling from mean SSIM using
+opaque identity, uniform-luminance-change and contrast-reversal inputs. Its mean
+pooling control changes only the public comparator option. See [Reference fidelity](Reference-fidelity.md).

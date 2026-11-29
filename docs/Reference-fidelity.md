@@ -106,6 +106,35 @@ are recorded in the fingerprinted adapters.
 Different grayscale, scale selection, stride, weights and pooling can explain a
 reference-score deviation; it does not by itself prove a competitor has a bug.
 
+## Analytical checks reveal different pooling contracts
+
+Opaque grayscale RGBA probes isolate the pooling behavior from color, alpha and
+image decoding. A constant luminance change has a closed-form mean SSIM of
+approximately 0.801893; a contrast-reversed checkerboard has negative mean SSIM.
+
+<!-- REFERENCE_CONFORMANCE:START -->
+
+| Analytical case | Author Gaussian | BlazeDiff default CoV | Same sparse API, mean pooling |
+| --- | ---: | ---: | ---: |
+| identity | 1.000000 | 1.000000 | 1.000000 |
+| constant-luminance-change | 0.801893 | 1.000000 | 0.801893 |
+| contrast-reversal | -0.996406 | 1.000000 | -0.996270 |
+
+<!-- REFERENCE_CONFORMANCE:END -->
+
+In pinned BlazeDiff 2.0.0, default CoV pooling describes dispersion of local
+scores instead of their arithmetic mean. It can therefore return 1 for these
+non-identical inputs. Configuring the same public sparse API with
+`{ hitchhikers: { covPooling: false } }` restores mean-pooling behavior; remaining
+small differences come from weights, stride and precision. This is a concrete
+reason to distinguish pooling contracts rather than calling every result a
+reference-equivalent SSIM score, or declaring the entire library incorrect.
+
+The new canonical regression also checks the exact negative checkerboard result
+analytically at every map position for 2×2 and 11×11 windows. No score clamping
+or fabricated human-opinion label is introduced.
+[All analytical probes](benchmarks/analytical-conformance-node24.json).
+
 ## Human-rating correlation is a separate question
 
 <!-- REFERENCE_OPINION:START -->
@@ -165,6 +194,7 @@ npm ci
 npm run build
 npm ci --prefix benchmarks/competitors
 npm run validate:reference -- --competitors --output /tmp/author-reference.json
+npm run validate:conformance -- --output /tmp/analytical.json
 
 python -m venv /tmp/ssim-reference
 /tmp/ssim-reference/bin/pip install -r generate/reference-requirements.txt
@@ -177,3 +207,8 @@ unmodified MAT values, verifies source hashes and XLS ordering, and makes no
 implicit fixture writes. A maximum author-score error of 1e-10 is enforced by the
 full validation command. Reports refuse changing bundles and are kept separate
 from the historical 3.5.0 compatibility corpus.
+
+Report generation independently recomputes aggregate errors and timing medians,
+requires all rounds/samples, and rejects changed source scripts, dependency locks,
+subjective-analysis scripts/requirements or canonical profile settings. Publication
+claims cannot rely solely on a report's declared summary fields.

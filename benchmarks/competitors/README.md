@@ -65,3 +65,9 @@ checks 1,167 unmodified published LIVE/IVC scores. Optional analysis uses
 fidelity/opinion/speed claims only when reports match the current source bundle,
 fixtures and lockfile. See `docs/Reference-fidelity.md`. The earlier all-mode paired
 tracks are historical evidence for commit 9882415, not the canonical-profile run.
+
+Report evidence is also checked against its raw measurements: missing worker
+rounds/samples, inconsistent medians, altered source goldens/ratings or incorrect
+accuracy aggregates are rejected. `npm run validate:conformance` records small
+analytical identity/brightness/reversal probes with an explicit mean-pooling
+control for the CoV comparator; these are not timing or subjective MOS tests.

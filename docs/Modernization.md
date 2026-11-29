@@ -64,8 +64,8 @@ or WASM runtime in the package. See [Performance](Performance.md) for evidence.
 ## Validation evidence
 
 Final checks on Node 24.22.3 pass after a clean `npm ci`: lint, build, source/test
-TypeScript checks, 114 native tests, and 100% native V8 unit coverage for lines,
-branches, and functions. The 108 unit tests also pass on minimum Node 22.14 and
+TypeScript checks, 118 native tests, and 100% native V8 unit coverage for lines,
+branches, and functions. The 112 unit tests also pass on minimum Node 22.14 and
 Node 26.13.1. IVC scientific cases run separately from the unit coverage gate;
 V8 metrics are not interchangeable with former Istanbul statement coverage.
 

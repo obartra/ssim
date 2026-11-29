@@ -27,7 +27,10 @@ for corpus in ['LIVE','IVC']:
                            'kendallTauB':float(kendalltau(scores,opinions).statistic)}
     summary[corpus]=profiles
 out={'source':str(args.input),'sourceSha256':hashlib.sha256(raw).hexdigest(),
-     'bundleSha256':data['bundleSha256'], 'environment':{'python':platform.python_version(),'scipy':scipy.__version__},
+     'bundleSha256':data['bundleSha256'],
+     'analysisScriptSha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+     'requirementsSha256':hashlib.sha256((Path(__file__).resolve().parent.parent/'generate/reference-requirements.txt').read_bytes()).hexdigest(),
+     'environment':{'python':platform.python_version(),'scipy':scipy.__version__},
      'protocol':{'LIVE':'779 distorted images, 203 published-original records excluded; negate DMOS so higher is better',
                  'IVC':'185 distorted images; MOS higher is better',
                  'rankTies':'scipy average ranks; Kendall tau-b tie correction',

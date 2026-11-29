@@ -1,7 +1,9 @@
 {
   "source": "docs/benchmarks/author-reference-node24.json",
-  "sourceSha256": "4a1b3f44723d7a413b03f443e4c000d13a0b557a1dcd6c91f3aa830917082dfd",
+  "sourceSha256": "4e5f8718488fbeaa54ba64cc7167e847639e5392300a83f3bc13b5c33697e799",
   "bundleSha256": "4225b67448fac0ac1b4861f95fce59f1706c220ae9973632ee28905073f1ccab",
+  "analysisScriptSha256": "b6053e5cacef8ebacd05ab59746b0e496c0c0cb0922ff28b0585c1637a3c08c4",
+  "requirementsSha256": "ac06a2e07b1a9a48ca78e3bec2b4559403612c438dd5d098e0bee6ba840fcb3c",
   "environment": {
     "python": "3.12.14",
     "scipy": "1.18.1"

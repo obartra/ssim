@@ -1,6 +1,7 @@
 /** Refresh measured README/report sections from one recorded run. */
 import { readFile, writeFile } from 'node:fs/promises'
 import { createHash } from 'node:crypto'
+import { validateTimings } from './evidence.mjs'
 const read = (path) => readFile(new URL(path, import.meta.url), 'utf8')
 const report = JSON.parse(
   await read('../../docs/benchmarks/comparison-node24.json')
@@ -34,6 +35,7 @@ for (const path of ['compare.mjs', 'adapters.mjs', 'fixtures.mjs']) {
   if (current !== report.source.harnessSha256?.[path])
     throw new Error(`Benchmark harness changed: re-run comparisons (${path})`)
 }
+validateTimings(report)
 const byId = Object.fromEntries(
   report.summary.map((row) => [
     row.adapter,

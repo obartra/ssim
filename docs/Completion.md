@@ -245,3 +245,33 @@ No unfinished local author-reference item remains. Defaults and legacy names sta
 compatible; use `gaussian` for the canonical reference profile. Remote access,
 protected-environment approval, actual Safari/hosted jobs and publication remain
 the previously documented external steps; no remote mutation was performed.
+
+## Evidence integrity and parallel learned-metric exploration
+
+- [x] Spawn the explicitly requested learned-metric task in its own workspace; keep library/wiki ownership separate.
+- [x] Capture reference harness/adapters/fixture fingerprints before and after measurement; record complete profile settings.
+- [x] Check raw timing rounds, samples and medians plus per-image accuracy aggregates before generating claims.
+- [x] Reject modified goldens, opinion labels, weakened tolerances and forged summaries through negative regressions.
+- [x] Add analytical negative-SSIM regression and controlled mean/CoV pooling comparison.
+- [x] Refresh full reference evidence without changing any score, aggregate or library bundle.
+- [x] Complete final checks and refresh local source/wiki/package/review artifacts.
+
+2026-11-29 16:18 UTC checkpoint: the independent model task is isolated under
+`/workspace/ssim-quality-exploration`, with grouped content splits and cross-dataset
+evaluation. Its initial gains on LIVE do not transfer reliably to IVC; experimental
+weights are not adopted. Core library work independently hardens evidence integrity
+and demonstrates CoV-versus-mean semantics with an explicit public-option control.
+Full native suite passes 118 cases; final coverage/artifact refresh is in progress.
+Every author-reference score and aggregate remains identical to commit 676e754;
+only provenance metadata expands. No library algorithm/default or remote state changes.
+
+2026-11-29 16:20 UTC evidence checkpoint: full suite 118/118; native unit suite 112/112
+on Node 22/24/26 with 100% lines/branches/functions. Lint, typing, raw-evidence
+consistency and current source fingerprints pass. A fresh full reference run
+produces byte-identical score vectors/aggregates to the preceding run, with
+expanded provenance only. Analytical controls show that mean-pooling configuration
+restores negative checkerboard SSIM in the comparator; alternative CoV pooling
+is explicitly documented. Library bundle remains 4225b674; no runtime algorithm,
+default, production dependency, or previously measured timing changes. Local
+wiki/package/review artifacts are refreshed; the separate learned-metric report
+remains outside the library. Remote scope is unchanged.
