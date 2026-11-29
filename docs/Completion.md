@@ -350,3 +350,27 @@ Consumer packaging excludes documentation/research reports, demo files and priva
 comparators. The verified v4 tarball is 93,038 bytes (399,240 bytes unpacked).
 Optional browser exports and the literal README quick start pass in installed
 consumers; archived v3/rewrite work remains on separate local branches.
+
+## Precision / performance exploration
+
+The user requested measured impact, precision and combinations for all proposed
+directions. Work remains isolated under `benchmarks/precision`; the core bundle,
+consumer dependencies and public APIs remain frozen.
+
+- [x] Implement fused preparation, static filtering, reusable workspace, typed maps, score-only calls and reference caches.
+- [x] Implement scalar Float64, Float64/Float32 SIMD and combined cached SIMD WASM prototypes.
+- [x] Finish full published-score / adversarial / complete-map validation.
+- [x] Finish isolated three-round timings and three-engine checks.
+- [x] Generate and verify the precision/impact/combination report and review artifacts.
+
+The study covers 25 configurations, 1,167 author records, 20 adversarial and seven
+benchmark pairs. Nineteen configurations are bit-identical to the full-map baseline
+on all checked scores/maps. Float64 SIMD plus cached reference and score-only output
+measures 1.99–4.11x faster on seven fixtures; exact ordinary-map SIMD 1.00–2.28x.
+Node and isolated/batched Chromium/Firefox/WebKit measurements are retained with
+raw samples, source hashes, compile flags, setup costs and independent aggregate
+checks. The source baseline is commit 804eb56 / bundle ed1d0fa3. Approximate
+variants are documented separately; the core is unchanged at this study checkpoint.
+
+The user explicitly chose score-by-default with an opt-in local map. That follow-up
+will preserve the mean-score calculation and keep full-map validation available.

@@ -93,3 +93,10 @@ No timing threshold is part of the numerical correctness suite.
 The earlier rolling, direct-moment, WASM and Go writeups are preserved in the
 [performance archive](history/Performance-before-wiki-review.md). Their bundle
 hashes and raw reports identify historical experiments, not current guarantees.
+
+## Precision / performance exploration
+
+The [25-configuration study](Precision-performance.md) measures exact and approximate
+preparation, specialized filters, reusable buffers, typed maps, score-only output,
+reference caching and scalar/SIMD WASM, including actual combinations. It separates
+setup from warm timings and records complete-map/published-score error bounds.
