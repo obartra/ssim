@@ -245,6 +245,43 @@ speed.push(
 )
 replace('REFERENCE_SPEED', speed)
 await writeFile(new URL('docs/Reference-fidelity.md', root), doc)
+const resultsPath = new URL('docs/Results-Validation.md', root)
+let resultsPage = await readFile(resultsPath, 'utf8')
+const resultsPattern =
+  /<!-- RESULTS_REFERENCE:START -->[\s\S]*?<!-- RESULTS_REFERENCE:END -->/
+assert(
+  resultsPattern.test(resultsPage),
+  'Missing results-page reference marker'
+)
+const resultsSummary = [
+  `A full run checks **982 LIVE records and 185 IVC distorted images**, with maximum`,
+  `absolute mean-score error **${accuracy.maxAbsoluteError.toExponential(2)}**. Published MAT scores are exported unchanged;`,
+  'encoded/decoded input hashes and settings are recorded. This is separate from',
+  'compatibility with the old JavaScript implementation.',
+  '',
+  '```js',
+  "const result = ssim(referenceRGBA, testRGBA, { ssim: 'gaussian' })",
+  '```',
+  '',
+  'This profile is new in the **unpublished 4.x candidate**. The default remains Weber.',
+  'The current npm 3.5.0 release does not provide this profile.',
+  '',
+  '| Subjective dataset | Rated distorted images | Reproduced Spearman | Reproduced Kendall tau-b |',
+  '| --- | ---: | ---: | ---: |',
+  ...[
+    ['LIVE', 'LIVE Release 2', 779],
+    ['IVC', 'IVC', 185],
+  ].map(([id, label, count]) => {
+    const row = opinion.opinionCorrelations[id].gaussian
+    return `| ${label} | ${count} | ${row.spearman.toFixed(6)} | ${row.kendallTauB.toFixed(6)} |`
+  }),
+  '',
+].join('\n')
+resultsPage = resultsPage.replace(
+  resultsPattern,
+  `<!-- RESULTS_REFERENCE:START -->\n\n${resultsSummary}\n<!-- RESULTS_REFERENCE:END -->`
+)
+await writeFile(resultsPath, resultsPage)
 const readmePath = new URL('README.md', root)
 let readme = await readFile(readmePath, 'utf8')
 const summary = `The author Gaussian profile matches all **1,167 published LIVE/IVC scores** with\nmaximum mean-score error **${accuracy.maxAbsoluteError.toExponential(2)}**, and reproduces the authors' human-rating\nrank correlations. It was **${Math.min(...ratios).toFixed(2)}–${Math.max(...ratios).toFixed(2)}× faster** than the tested BlazeDiff JavaScript\nGaussian path on **${wins}/7 benchmark fixtures**. See the study for configurations and limits.`

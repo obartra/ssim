@@ -46,18 +46,19 @@ Changing the order to average RGB first would change the algorithm's inputs.
 
 ## Verification and numerical contract
 
-The recorded **full-index** run covers 1,201 image pairs: all 195 IVC records,
+The recorded **legacy full-index** run (bundle `1d6190df`, before the canonical
+profile was added) covers 1,201 image pairs: all 195 IVC records,
 24 Lena/aspect-ratio records, and all 982 LIVE records. Both grayscale modes and
 all four algorithms produce 9,608 compatibility comparisons and **573,596,420
 checked map values**. Encoded-file and decoded-RGBA hashes, settings, per-image
 scores, and maximum errors are in [the corpus report](benchmarks/corpus-node24.json).
 
-| Comparison                                     | Maximum local-map difference | Maximum mean difference |
-| ---------------------------------------------- | ---------------------------: | ----------------------: |
-| Current Weber vs 3.5.0                         |                     2.22e-16 |                1.84e-14 |
-| Each Gaussian mode vs its 3.5.0 implementation |                            0 |                       0 |
-| Bezkrovny vs 3.5.0                             |                     3.89e-15 |                3.33e-16 |
-| Gaussian `fast` vs `original`, same odd window |                     4.45e-12 |                2.03e-13 |
+| Comparison                                            | Maximum local-map difference | Maximum mean difference |
+| ----------------------------------------------------- | ---------------------------: | ----------------------: |
+| Current Weber vs 3.5.0                                |                     2.22e-16 |                1.84e-14 |
+| Each legacy Gaussian mode vs its 3.5.0 implementation |                            0 |                       0 |
+| Bezkrovny vs 3.5.0                                    |                     3.89e-15 |                3.33e-16 |
+| Gaussian `fast` vs `original`, same odd window        |                     4.45e-12 |                2.03e-13 |
 
 The last row compares **different evaluation orders**, rather than a rewrite to
 its own reference. The maximum Gaussian sibling map difference is below the

@@ -158,12 +158,18 @@ Before/after [browser performance evidence](benchmarks/browser-optimization.json
 is separate from correctness, and has no timing threshold in CI. Actual Safari
 and hosted Windows/macOS jobs remain unrun on this Linux executor.
 
-The final full-index run passes all 1,201 pairs, 9,608 algorithm/grayscale
+The retained pre-author-profile full-index run (bundle `1d6190df`) passes all
+1,201 pairs, 9,608 legacy algorithm/grayscale
 comparisons, and 573,596,420 compatibility map values. Gaussian outputs match
 their 3.5.0 implementations exactly; Bezkrovny maximum map/mean differences are
 3.89e-15/3.33e-16. Weber maximum map/mean differences are 2.22e-16/1.84e-14. Gaussian siblings differ by at most 4.45e-12 locally and
 2.03e-13 in the mean; their separate local-map threshold is 1e-10. See the
 [full report](benchmarks/corpus-node24.json) and [Algorithms](Algorithms.md).
+
+The current bundle also passes a separate 269-pair stratified legacy gate;
+[its report](benchmarks/legacy-reference-followup-node24.json) records that newer
+fingerprint. The 1,167-record author-reference gate below tests a different contract
+and is not a replacement for either legacy check.
 
 The all-mode follow-up adds explicit small-byte/partial/low-contrast block checks
 and custom-constant/large-window/mixed-matrix fallbacks. The revised 108-test suite
@@ -203,3 +209,17 @@ and odd Gaussian windows. Optional `npm run validate:conformance` (after the pri
 comparison install) distinguishes alternative CoV pooling from mean SSIM using
 opaque identity, uniform-luminance-change and contrast-reversal inputs. Its mean
 pooling control changes only the public comparator option. See [Reference fidelity](Reference-fidelity.md).
+
+## Documentation and wiki verification
+
+`npm run docs:check` checks all 20 prepared wiki sources, target pages, anchors
+and local assets, then tests local synchronization, stale-page rejection and
+preservation of unrelated files. `npm run wiki:check` compares the rendered pages
+with a local wiki checkout; it never contacts GitHub.
+
+The standard browser suite includes three additional documentation-example checks:
+native browser imports and the exact worker/client code from the guide execute in
+Chromium, Firefox and WebKit. Rectangular inputs preserve their dimensions and
+structured cloning leaves sender buffers usable. These are separate from the six
+library ESM/script checks. See [Wiki review](Wiki-review.md) for the full content
+audit, source ownership and explicit limits on external-link/platform verification.

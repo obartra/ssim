@@ -275,3 +275,33 @@ is explicitly documented. Library bundle remains 4225b674; no runtime algorithm,
 default, production dependency, or previously measured timing changes. Local
 wiki/package/review artifacts are refreshed; the separate learned-metric report
 remains outside the library. Remote scope is unchanged.
+
+## Wiki content audit — reopened after user review
+
+The earlier completed flags covered implementation and a partial documentation
+refresh. They did not establish a deep review of every historical wiki claim.
+That completion statement was too broad. The user identified this remaining local
+work; [Wiki review](Wiki-review.md) records the page-by-page scope and corrections.
+
+- [x] Read all five original upstream pages and audit all 20 prepared wiki pages.
+- [x] Correct superseded reference-discrepancy explanations and preserve old text/plots as history.
+- [x] Clarify versions, profiles, API input/output, geometry, negative scores and MSSIM/MS-SSIM.
+- [x] Separate current performance/release evidence from older milestones.
+- [x] Add committed sources for every wiki page and local-only synchronization/drift/link checks.
+- [x] Execute literal native-browser and worker examples in all three engines using rectangular inputs.
+- [x] Finish final formatting/source/wiki checks and refresh local review artifacts.
+
+No remote wiki edit, source image/golden change, library algorithm/default change,
+or publication is part of this audit. Future completion claims must identify the
+reviewed scope instead of implying that every possible improvement is exhausted.
+
+Wiki audit verification: read-only upstream fetch still resolves to 7bba898 (2020-09-02).
+All five original bodies are archived verbatim with checksums. All 20 prepared
+pages have committed sources, valid local targets/assets/anchors and an exact
+rendered match in the local wiki. Three synchronization regressions and nine
+standard browser checks pass, including literal module/worker examples on 16x24
+inputs. The Node/Sharp CLI also preserves those dimensions and matches its
+closed-form score. Lint, source/test typing and actionlint pass. The core bundle
+remains 4225b674; no algorithm, source image or scientific golden changed. This
+content audit is a scoped completion statement, not a claim that further design,
+performance, release or documentation improvements are impossible. All edits stay local.

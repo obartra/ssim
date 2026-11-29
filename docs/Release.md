@@ -1,9 +1,9 @@
 # Local release readiness
 
 The current candidate is `ssim.js@4.0.0-next.0`. Nothing has been pushed or published.
-The repository is archived, so its owner must unarchive it before upstream changes
-can land. The follow-through was authorized on 2026-11-29, but the connected integration
-returned HTTP 403 for unarchiving. See [Release status](Release-status.md).
+The repository was archived at the recorded review. Upstream changes require
+owner activation; the integration returned HTTP 403 for unarchiving. Work currently
+remains local. See [Release status](Release-status.md).
 
 The normal CI workflow is read-only and cannot publish. A separate
 `.github/workflows/release.yml` is prepared for explicit manual dispatch only.
@@ -24,6 +24,10 @@ A pure local dry check performs no network operation or publication:
 RELEASE_VERSION=4.0.0-next.0 RELEASE_TAG=next npm run release:check
 npm pack --dry-run
 ```
+
+Before publication, update the README/wiki version notices for the actual release
+channel, then run the local wiki checks. Do not invent an unpublished CDN URL;
+verify any version-pinned public URL after the registry release exists.
 
 Review the manifest/version, package contents, source maps, CJS/ESM declarations,
 third-party notices, performance/validation reports, and migration notes before

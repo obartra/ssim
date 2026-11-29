@@ -14,10 +14,7 @@
       "source": "https://storage.googleapis.com/chrome-for-testing-public/158.0.8127.88/linux64/chrome-linux64.zip",
       "sha256": "59e3b43f8b3aaa292238fbdcfb36a93127debd53e212510dcdc2cc8812b4b57e",
       "runner": "Playwright",
-      "cases": [
-        "esm",
-        "script"
-      ],
+      "cases": ["esm", "script"],
       "status": "passed"
     },
     {
@@ -27,10 +24,7 @@
       "source": "https://storage.googleapis.com/chrome-for-testing-public/157.0.8103.78/linux64/chrome-linux64.zip",
       "sha256": "9223832977a13db3646201b1341c1f9cf08afa3ceae92540116d7b0c062364fb",
       "runner": "Playwright",
-      "cases": [
-        "esm",
-        "script"
-      ],
+      "cases": ["esm", "script"],
       "status": "passed"
     },
     {
@@ -40,10 +34,7 @@
       "sha256": "cff51a8f3f86515ac406aa0fdd59cf74bd35b4e5a497fd40fdd8df92fa34f91c",
       "reportedVersion": "Microsoft Edge 158.0.4370.45 unknown",
       "runner": "Playwright",
-      "cases": [
-        "esm",
-        "script"
-      ],
+      "cases": ["esm", "script"],
       "status": "passed",
       "browser": "MicrosoftEdge"
     },
@@ -54,10 +45,7 @@
       "sha256": "492b2d336d9c337814db72c51293807038ee0104654427f283fd344bca17c500",
       "reportedVersion": "Microsoft Edge 157.0.4341.60 unknown",
       "runner": "Playwright",
-      "cases": [
-        "esm",
-        "script"
-      ],
+      "cases": ["esm", "script"],
       "status": "passed",
       "browser": "MicrosoftEdge"
     },
@@ -70,10 +58,7 @@
       "platform": "linux",
       "userAgent": "Mozilla/5.0 (X11; Linux x86_64; rv:161.0) Gecko/20100101 Firefox/161.0",
       "casesPerBuild": 37,
-      "builds": [
-        "esm",
-        "script"
-      ],
+      "builds": ["esm", "script"],
       "largeWindowFormulaChecks": 3,
       "status": "passed"
     },
@@ -86,10 +71,7 @@
       "platform": "linux",
       "userAgent": "Mozilla/5.0 (X11; Linux x86_64; rv:160.0) Gecko/20100101 Firefox/160.0",
       "casesPerBuild": 37,
-      "builds": [
-        "esm",
-        "script"
-      ],
+      "builds": ["esm", "script"],
       "largeWindowFormulaChecks": 3,
       "status": "passed"
     }
@@ -100,27 +82,31 @@
     "platform": "linux",
     "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
     "casesPerBuild": 37,
-    "builds": [
-      "esm",
-      "script"
-    ],
+    "builds": ["esm", "script"],
     "largeWindowFormulaChecks": 3,
     "status": "passed"
   },
   "actualSafari": "pending macOS CI; not available on this Linux host",
   "candidateBundleSha256": "4225b67448fac0ac1b4861f95fce59f1706c220ae9973632ee28905073f1ccab",
   "standardEngines": {
-    "engines": [
-      "Chromium",
-      "Firefox",
-      "WebKit"
-    ],
-    "formats": [
-      "esm",
-      "script"
-    ],
+    "engines": ["Chromium", "Firefox", "WebKit"],
+    "formats": ["esm", "script"],
     "status": "passed",
-    "checks": 6
+    "checks": 9,
+    "libraryChecks": 6,
+    "documentationChecks": 3
   },
-  "authorProfile": "gaussian checked in ESM/script through Chromium/Firefox/WebKit and vendor builds; WebDriver suite adds 2 author-profile configurations"
+  "authorProfile": "gaussian checked in ESM/script through Chromium/Firefox/WebKit and vendor builds; WebDriver suite adds 2 author-profile configurations",
+  "documentationExamples": {
+    "source": "docs/Node-and-Browsers.md",
+    "engines": ["Chromium", "Firefox", "WebKit"],
+    "status": "passed",
+    "literalSnippets": {
+      "browser-module": "677c4a14b2e3660095b9f633496214c4120f17831e9ac2196aea0a9e0f9c7b8d",
+      "worker": "bc2682b2fec701b3288cec040d7fdb521b969eebfd15e2abfee447e8bb3f03f1",
+      "worker-client": "c87536af0125abee1e5cfd1b83b919eb59ecb1a5d452f073d067d3b38399fba7"
+    },
+    "fixture": "opaque constant PNG/RGBA, 16x24, same closed-form luminance result; sender buffers retained",
+    "nodeExample": "Node/Sharp literal CLI also passes 16x24 preservation and closed-form luminance checks"
+  }
 }

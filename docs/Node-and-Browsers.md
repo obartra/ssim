@@ -1,7 +1,12 @@
 # Loading images in Node and browsers
 
 SSIM.js compares decoded RGBA pixels. Image decoding stays in your application.
-These examples use named imports and preserve image dimensions.
+These examples do not resize images. Sharp normalizes EXIF orientation; Canvas
+uses the browser-decoded natural geometry. SSIM's own optional comparison scaling
+is separate from image loading. This page describes the unpublished
+4.x candidate. The Node default-call example also uses the shared 3.5.0 API;
+`gaussian`, the native ESM bundle URL and the 4.x plain-script format require the
+candidate build. Installing stable 3.5.0 does not provide those additions.
 
 ## Node.js
 
@@ -42,10 +47,15 @@ resizing changes the comparison and should be part of your chosen test policy.
 
 ## Browsers
 
-With a bundler, import `ssim` as above. Without a bundler, load a version-pinned
-`dist/ssim.web.js` (plain script, not AMD/UMD) from your chosen CDN and call `ssim.ssim(first, second)`.
+With a bundler, use `import { ssim } from 'ssim.js'`. For a native browser module,
+serve the candidate's built `dist/index.mjs` at `/vendor/ssim/index.mjs`, then use
+the explicit URL import below. Do not import a bare npm package name in a browser
+without a bundler or import map. No unpublished CDN version is assumed.
 
 ```js
+// wiki-example: browser-module
+import { ssim } from '/vendor/ssim/index.mjs'
+
 async function readPixels(url) {
   const image = new Image()
   image.crossOrigin = 'anonymous'
@@ -64,7 +74,7 @@ const [first, second] = await Promise.all([
   readPixels('/first.png'),
   readPixels('/second.png'),
 ])
-console.log(ssim(first, second).mssim) // imported named function
+console.log(ssim(first, second, { ssim: 'gaussian' }).mssim)
 ```
 
 Cross-origin image servers must allow CORS, or canvas pixel reads will fail. Loading
@@ -72,3 +82,66 @@ and decoding are asynchronous; comparison is synchronous. For large images, run
 comparison in a worker to keep the UI responsive. Decoder and color-management
 differences can change pixels across environments, so share decoded fixtures when
 checking exact numerical equivalence.
+
+For a plain script instead, serve the built `dist/ssim.web.js` locally. Its global
+is an object containing the function, rather than the named import above:
+
+```html
+<script src="/vendor/ssim/ssim.web.js"></script>
+<script>
+  const compare = window.ssim.ssim
+  // first and second must already be decoded RGBA objects.
+  // compare(first, second, { ssim: 'gaussian' })
+</script>
+```
+
+## Browser worker
+
+Save the following as `/compare-worker.mjs`, with the same served candidate bundle:
+
+```js
+// wiki-example: worker
+import { ssim } from '/vendor/ssim/index.mjs'
+
+self.onmessage = ({ data }) => {
+  try {
+    self.postMessage({ result: ssim(data.image1, data.image2, data.options) })
+  } catch (error) {
+    self.postMessage({ error: { name: error.name, message: error.message } })
+  }
+}
+```
+
+After loading `first` and `second` with `readPixels` above, run one comparison:
+
+```js
+// wiki-example: worker-client
+const worker = new Worker('/compare-worker.mjs', { type: 'module' })
+try {
+  const result = await new Promise((resolve, reject) => {
+    worker.addEventListener(
+      'message',
+      ({ data }) => {
+        if (data.error) reject(new Error(data.error.message))
+        else resolve(data.result)
+      },
+      { once: true }
+    )
+    worker.addEventListener('error', reject, { once: true })
+    worker.postMessage({
+      image1: first,
+      image2: second,
+      options: { ssim: 'gaussian' },
+    })
+  })
+  console.log(result.mssim)
+} finally {
+  worker.terminate()
+}
+```
+
+This example deliberately uses structured cloning without a transfer list, so the
+caller's pixel buffers remain usable. Transferring an ArrayBuffer detaches it from
+the sender; add that optimization only when your application owns the buffers and
+can give them up. Worker setup, cloning and decoding have costs that are separate
+from the library's warm comparison timings.

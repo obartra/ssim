@@ -93,3 +93,27 @@ are not interchangeable equivalence proofs. Performance reports must identify
 returned outputs and use the fingerprinted harness; do not turn host-specific
 timings into correctness thresholds. See [Algorithms](docs/Algorithms.md),
 [Comparison](docs/Comparison.md), and [Setup access](docs/Setup-access.md).
+
+## Documentation and the local wiki
+
+Edit canonical guides under `docs/`; Home, Sidebar and Footer sources live under
+`docs/wiki/`. The prepared wiki is generated from those sources rather than edited
+independently:
+
+```sh
+npm run docs:check
+npm run wiki:sync -- --wiki-dir ../ssim-wiki
+npm run wiki:check -- --wiki-dir ../ssim-wiki
+```
+
+These commands only read/write local files; they never fetch, push or update GitHub.
+Unmanaged local wiki pages are preserved and reported. The read-only check rejects
+missing/stale pages, broken local targets/anchors/assets and changed historical
+archive bodies. Wiki synchronization requires a destination outside the source
+checkout. Prepared CI runs the source/workflow checks without needing a wiki clone.
+
+The browser suite executes the literal marked module/worker snippets in
+`docs/Node-and-Browsers.md`; keep those examples runnable. Historical wiki bodies
+are formatter-excluded provenance: correct the current guides or archive notice,
+not the preserved old text. [Wiki review](docs/Wiki-review.md) records the audited
+scope and the distinction between local checks and live external availability.

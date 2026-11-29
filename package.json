@@ -28,7 +28,10 @@
     "benchmark:report-all": "node benchmarks/competitors/all-mode-report.mjs",
     "validate:reference": "node scripts/validate-reference.mjs",
     "benchmark:report-reference": "node benchmarks/competitors/reference-report.mjs",
-    "validate:conformance": "node scripts/validate-conformance.mjs"
+    "validate:conformance": "node scripts/validate-conformance.mjs",
+    "docs:check": "node scripts/wiki.mjs --sources-only && node --test --experimental-test-isolation=none scripts/wiki.test.mjs",
+    "wiki:sync": "node scripts/wiki.mjs --write",
+    "wiki:check": "node scripts/wiki.mjs --check"
   },
   "repository": {
     "url": "https://github.com/obartra/ssim.git",

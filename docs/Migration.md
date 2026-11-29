@@ -2,12 +2,15 @@
 
 Version 4 raises the platform baseline so obsolete browser support no longer dictates
 the implementation or toolchain. The current branch uses `4.0.0-next.0` and is not
-published. The core call, option defaults, four algorithms, and result fields remain.
+published. The core call, global option defaults, four legacy mode names and result fields
+remain. The new `gaussian` author-reference profile is additive.
 
 ## Supported platforms
 
 - Maintained Node LTS releases starting with Node 22.14; CI covers Node 22, 24, and 26.
-- Current and previous stable Chrome, Edge, Firefox, and Safari releases.
+- Intended browser baseline: current and previous stable Chrome, Edge, Firefox,
+  and Safari releases. Chrome/Edge/Firefox and engine checks have local evidence;
+  actual Safari and hosted platform jobs remain unrun release gates.
 - ES2022 output. Older engines, Internet Explorer, and AMD loaders are unsupported.
 
 Use a supported Node version or remain on 3.x. The ES2022 target is a syntax baseline,
@@ -68,7 +71,7 @@ limited to 1–32. `k1`/`k2` remain nonnegative but may not overflow their stabi
 constants. Most explicit `undefined` numeric overrides are invalid; omit the option
 to use its default. `maxSize: undefined` retains its existing fallback behavior.
 
-For `weber`, `fast`, and `original`, ensure both dimensions **after downsampling**
+For `gaussian`, `weber`, `fast`, and `original`, ensure both dimensions **after downsampling**
 are at least `windowSize`. For example, a 10x10 image with the default 11-pixel window
 now produces a clear `RangeError`. Supply a smaller window or choose a suitable
 algorithm. Bezkrovny continues to accept partial windows and 1x1 images.
@@ -122,6 +125,7 @@ bounds and the distinction between Gaussian/uniform/coarse variants.
 
 The additive `gaussian` author-reference profile corrects the historical even-box
 sampling origin and grayscale coefficient precision. Opt in with `{ ssim: 'gaussian' }`.
-Its scores can differ from the old `fast`/`original` profile by about 0.047 on LIVE;
+Its scores can differ from the old `fast`/`original` profile by about 0.047 on LIVE
+and 0.122 on IVC;
 review application thresholds when adopting it. Existing defaults and four legacy
 mode names retain their behavior. See [Reference fidelity](Reference-fidelity.md).

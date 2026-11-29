@@ -100,7 +100,8 @@ With matching defaults and mean scores within 1e-12, the candidate was **10.7–
 
 <!-- COMPARISON_SUMMARY:END -->
 
-- Both candidate Gaussian modes are measured as well as Weber/Bezkrovny.
+- The canonical author Gaussian profile and both legacy Gaussian modes are
+  measured as well as Weber/Bezkrovny.
   The Gaussian APIs automatically downsample; the dense box APIs in the table do not.
   Comparing their times as if they evaluated the same number/type of windows would
   be misleading. JS/native Gaussian and box implementations also use different precision.

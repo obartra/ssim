@@ -69,8 +69,9 @@ branches, and functions. The 112 unit tests also pass on minimum Node 22.14 and
 Node 26.13.1. IVC scientific cases run separately from the unit coverage gate;
 V8 metrics are not interchangeable with former Istanbul statement coverage.
 
-The packed consumer passes 144 compatibility configurations across five loading
-paths, means/maps within 1e-12, ESM/CJS declaration consumers, invalid inputs, and
+The packed consumer passes 144 legacy compatibility configurations plus three
+author-profile configurations across five loading paths, ESM/CJS declaration
+consumers, invalid inputs, and
 independent 181/182/256-window overflow checks. All six ESM/script browser checks
 pass in Chromium, Firefox, and WebKit. Local WebKit uses temporary user-space
 libraries; [Validation](Validation.md) documents this environment setup and the

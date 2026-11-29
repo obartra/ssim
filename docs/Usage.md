@@ -16,6 +16,14 @@ comparisons, composite both images against the same background first. Align imag
 and apply the same orientation and color handling in your decoder. SSIM does not
 register images, detect objects, or compensate for shifts.
 
+## Choose a profile
+
+In the 4.x candidate, `{ ssim: 'gaussian' }` selects the authors' reference
+configuration. It supplies `rgb2grayVersion: 'matlab'` and `downsample: 'wang'`
+unless explicitly overridden. With no profile selection, defaults stay compatible
+with the existing Weber configuration. The table below lists those global defaults,
+not the profile-specific overrides. See [Reference fidelity](Reference-fidelity.md).
+
 ## Options
 
 | Option            | Default      | Accepted values / behavior                                     |
@@ -26,7 +34,7 @@ register images, detect objects, or compensate for shifts.
 | `k2`              | `0.03`       | Nonnegative second stability constant                          |
 | `bitDepth`        | `8`          | Channel bit depth used for the dynamic-range constants         |
 | `downsample`      | `'original'` | `'wang'`, `'original'`, `false`, or legacy `'fast'`            |
-| `maxSize`         | `256`        | Scale parameter used by original downsampling                  |
+| `maxSize`         | `256`        | Scale parameter used by `wang` / `original` downsampling       |
 | `rgb2grayVersion` | `'integer'`  | `'integer'`, `'original'`, or `'matlab'`                       |
 
 The default Weber implementation uses a fast approximation. Bezkrovny is another
@@ -41,23 +49,39 @@ performed that resize during image loading, which the current package does not d
 
 `bitDepth` affects the stability constants, not image decoding or data storage.
 Changing it does not convert 8-bit input into higher precision data. Zero stability
-constants can create degenerate divisions on constant images; use the defaults
+constants can create undefined divisions in legacy modes. The `gaussian` profile
+preserves the authors' piecewise rule for degenerate patches. Use the defaults
 unless reproducing a specific reference configuration.
+
+## Downsampling and map size
+
+For `original` and `wang`, the stride is
+`max(1, round(min(width,height) / (maxSize ?? 256)))`. The retained dimensions
+are `ceil(width / stride)` by `ceil(height / stride)`. `maxSize` is not a bound
+on the longer dimension. A dense k×k map then has retained width/height minus
+k plus one; legacy `fast` uses the next odd k when an even window is requested.
+Bezkrovny instead returns `ceil(retainedWidth/k)` by `ceil(retainedHeight/k)`.
+
+The two automatic modes differ in the averaging-window origin for even strides.
+`wang` follows MATLAB; `original` retains the historical port. Both convert RGB
+to rounded byte luminance before averaging. Only Weber then rounds averaged
+samples to integers. `false` and legacy `fast` downsampling leave the pixels
+unscaled; perform any desired resize explicitly before comparison.
 
 ## Results
 
-| Field         | Meaning                                                        |
-| ------------- | -------------------------------------------------------------- |
-| `mssim`       | Mean structural similarity score                               |
-| `ssim_map`    | `{ width, height, data }` with local scores in row-major order |
-| `performance` | Elapsed comparison time in milliseconds, excluding decoding    |
+| Field         | Meaning                                                                       |
+| ------------- | ----------------------------------------------------------------------------- |
+| `mssim`       | Mean structural similarity score; not the separate multi-scale MS-SSIM metric |
+| `ssim_map`    | `{ width, height, data }` with local scores in row-major order                |
+| `performance` | Elapsed comparison time in milliseconds, excluding decoding                   |
 
 Map dimensions depend on downsampling and implementation. Do not assume the map
 has the same dimensions as the input. A score of `1` indicates maximum similarity
-under the configuration. Negative scores are possible; scores are not percentages.
+under the configuration, not proof of exact RGBA equality. Negative scores are possible; scores are not percentages.
 There is no universal threshold for acceptable quality.
 
-The `weber`, `fast`, and `original` implementations throw `RangeError` if either
+The `gaussian`, `weber`, `fast`, and `original` implementations throw `RangeError` if either
 effective image dimension after downsampling is smaller than `windowSize`. Bezkrovny preserves partial
 windows, including 1x1 images.
 
@@ -79,8 +103,9 @@ invalid, rather than silently overriding defaults and propagating NaN.
 Malformed object/data/enum types produce `TypeError`; invalid dimensions, lengths,
 numeric options, and oversized windows produce `RangeError`. Messages identify the
 input or option involved. Input arrays and the options object are never mutated.
-Zero stability constants remain available for reference/UQI use; degenerate
-comparisons can still have undefined numerical results, as in the legacy algorithms.
+Zero stability constants remain available for reference/UQI use. Degenerate
+legacy comparisons can have undefined results; the author profile uses its
+documented piecewise rule.
 
 To reproduce a result, record the package version, decoded pixels, dimensions,
 algorithm, grayscale conversion, window, stability constants, bit depth, and
