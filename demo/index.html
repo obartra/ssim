@@ -571,6 +571,64 @@
               </dd>
             </div>
           </dl>
+          <section
+            class="accuracy"
+            id="accuracy"
+            aria-labelledby="accuracy-title"
+          >
+            <div class="pg-bar">
+              <div class="pg-title">
+                <h3 id="accuracy-title">
+                  Every library, on the authors’ images
+                </h3>
+                <p>
+                  The SSIM authors published a score for 1,167 image pairs, and
+                  how well those scores track people’s ratings. Each library
+                  scored the same images at its defaults.
+                </p>
+              </div>
+            </div>
+            <div class="table-scroll">
+              <table class="acc-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Library</th>
+                    <th scope="col">
+                      Distance from the published score
+                      <small
+                        >Bar: average. Line: the largest on any image. Full
+                        width is 1.</small
+                      >
+                    </th>
+                    <th scope="col">
+                      Human ratings, LIVE
+                      <small id="accuracy-LIVE"></small>
+                    </th>
+                    <th scope="col">
+                      Human ratings, IVC
+                      <small id="accuracy-IVC"></small>
+                    </th>
+                  </tr>
+                </thead>
+                <tbody id="accuracy-rows"></tbody>
+              </table>
+            </div>
+            <div class="pg-foot">
+              <p id="accuracy-status" class="status-line"></p>
+              <p class="caption">
+                Ratings are Spearman rank correlations, drawn from 0.80 to 0.96.
+                A different score is a different configuration, not an error.
+                IVC is a small set, and these gaps have not been tested for
+                significance.
+                <a href="./docs/Reference-fidelity.html">Method</a>
+                ·
+                <a href="./docs/benchmarks/author-opinion.json">Raw analysis</a>
+              </p>
+            </div>
+            <script type="application/json" id="accuracy-data">
+              __ACCURACY_DATA__
+            </script>
+          </section>
         </div>
       </section>
       <section class="band speed-band" id="speed-section">
@@ -744,6 +802,7 @@
     </footer>
     <script type="module" src="./app.mjs"></script>
     <script type="module" src="./explorer.mjs"></script>
+    <script type="module" src="./accuracy.mjs"></script>
     <script type="module" src="./speed.mjs"></script>
   </body>
 </html>

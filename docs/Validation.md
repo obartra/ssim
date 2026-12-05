@@ -61,7 +61,8 @@ weakening tolerances, and require each altered report to be rejected.
 ## The site
 
 `npm run test:site` builds every page, checks each local link, anchor and asset, then
-drives the playground, the explorer and the speed comparison in a browser.
+drives the playground, the explorer, the accuracy table and the speed comparison in a
+browser.
 `npm run test:demo` runs the benchmark worker on the built bundle.
 
 ## Run everything

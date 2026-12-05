@@ -445,7 +445,8 @@ sup {
 /* The playground and the explorer: image viewers set into the page. They stay dark in both themes. */
 .playground,
 .explorer,
-.speed {
+.speed,
+.accuracy {
   border-radius: 16px;
   background: var(--stage);
   color: var(--stage-ink);
@@ -457,7 +458,8 @@ sup {
 }
 .playground :focus-visible,
 .explorer :focus-visible,
-.speed :focus-visible {
+.speed :focus-visible,
+.accuracy :focus-visible {
   outline-color: var(--stage-focus);
 }
 .pg-bar {
@@ -1099,17 +1101,189 @@ table {
   display: none;
 }
 .explorer .pg-foot,
-.speed .pg-foot {
+.speed .pg-foot,
+.accuracy .pg-foot {
   align-items: start;
 }
 .explorer .caption,
-.speed .caption {
+.speed .caption,
+.accuracy .caption {
   flex: 1 1 320px;
   max-width: 64ch;
   margin-top: 0;
 }
 .learn-foot .section-lede {
   margin-bottom: 14px;
+}
+/* Accuracy: each library's distance from the published scores, and its agreement with
+   human ratings. One row per library; the reference line in each rating column is the
+   authors' own figure. */
+.accuracy {
+  grid-column: 1 / -1;
+  margin-top: clamp(28px, 4vw, 44px);
+}
+.acc-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  color: var(--stage-ink-2);
+  font-size: 0.875rem;
+}
+.acc-table col,
+.acc-table th:first-child {
+  width: 22%;
+}
+.acc-table th,
+.acc-table td {
+  padding: 9px 20px;
+  border: 0;
+  text-align: left;
+  vertical-align: middle;
+}
+.acc-table thead th {
+  padding-block: 16px 10px;
+  border-bottom: 1px solid var(--stage-line);
+  color: var(--stage-ink);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  vertical-align: top;
+}
+.acc-table thead small {
+  display: block;
+  margin-top: 3px;
+  color: var(--stage-ink-2);
+  font-size: 0.75rem;
+  font-weight: 400;
+  line-height: 1.4;
+}
+.acc-group th {
+  padding-block: 16px 4px;
+  font-size: 0.8125rem;
+  font-weight: 400;
+}
+.acc-group b {
+  margin-right: 0.3em;
+  color: var(--stage-ink);
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+.acc-name {
+  font-weight: 400;
+}
+.acc-name b {
+  color: var(--stage-ink);
+  font-weight: 400;
+}
+.ours .acc-name b {
+  font-weight: 600;
+}
+.acc-table tbody tr:not(.acc-group) + tr:not(.acc-group) > * {
+  border-top: 1px solid var(--stage-line);
+}
+.acc-distance,
+.acc-rating {
+  display: table-cell;
+}
+.acc-track,
+.acc-strip {
+  position: relative;
+  display: inline-block;
+  width: calc(100% - 6.5rem);
+  height: 14px;
+  border-radius: 4px;
+  background: var(--well);
+  vertical-align: middle;
+}
+.acc-strip {
+  width: calc(100% - 4rem);
+}
+.acc-track i,
+.acc-strip i {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+}
+.acc-bar {
+  width: max(3px, calc(var(--to) * 100%));
+  border-radius: 4px;
+  background: #8a8a8a;
+}
+.acc-line {
+  top: 6px !important;
+  bottom: 6px !important;
+  width: calc(var(--to) * 100%);
+  border-radius: 1px;
+  background: #6e6e6e;
+}
+/* The largest distance ends in a short cap, so the line reads as a range. */
+.acc-line::after {
+  content: '';
+  position: absolute;
+  top: -4px;
+  right: 0;
+  bottom: -4px;
+  width: 2px;
+  background: #8a8a8a;
+}
+.acc-zero {
+  width: 3px;
+  border-radius: 2px;
+  background: #599ae7;
+}
+.acc-reference {
+  top: -10px !important;
+  bottom: -10px !important;
+  left: calc(var(--at) * 100%) !important;
+  width: 1px;
+  background: var(--stage-ink-2);
+}
+.acc-dot {
+  top: 1px !important;
+  bottom: 1px !important;
+  left: calc(var(--at) * 100% - 6px) !important;
+  width: 12px;
+  border-radius: 50%;
+  background: #8a8a8a;
+  box-shadow: 0 0 0 2px var(--well);
+}
+.ours .acc-dot {
+  background: #599ae7;
+}
+.acc-value {
+  display: inline-block;
+  width: 6rem;
+  padding-left: 12px;
+  color: var(--stage-ink);
+  font-variant-numeric: tabular-nums;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+.acc-rating .acc-value {
+  width: 3.5rem;
+}
+.acc-value small {
+  display: block;
+  color: var(--stage-ink-2);
+  font-size: 0.75rem;
+}
+.acc-value sup {
+  font-size: 0.72em;
+}
+/* Until the section is seen, bars are empty and dots wait at the left edge. */
+.acc-bar,
+.acc-line {
+  transition: width 900ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.acc-dot {
+  transition: left 900ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.accuracy:not(.shown) .acc-bar,
+.accuracy:not(.shown) .acc-line {
+  width: 0;
+}
+.accuracy:not(.shown) .acc-dot {
+  left: -6px !important;
 }
 /* Speed: recorded timings beside other libraries, and the same run in this browser.
    Every lane shares one time axis, and bars grow at one pace: shorter means sooner. */
@@ -1713,6 +1887,41 @@ details > p {
   }
 }
 @media (max-width: 680px) {
+  .acc-table thead {
+    display: none;
+  }
+  .acc-table,
+  .acc-table tbody,
+  .acc-table tr,
+  .acc-table th,
+  .acc-table td {
+    display: block;
+    width: auto;
+  }
+  .acc-table th:first-child {
+    width: auto;
+  }
+  .acc-table th,
+  .acc-table td {
+    padding: 4px 14px;
+  }
+  .acc-table tbody tr:not(.acc-group) + tr:not(.acc-group) > * {
+    border-top: 0;
+  }
+  .acc-table tbody tr:not(.acc-group) {
+    padding-block: 8px;
+    border-top: 1px solid var(--stage-line);
+  }
+  .acc-table td::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: 4px;
+    font-size: 0.75rem;
+  }
+  .acc-reference {
+    top: -3px !important;
+    bottom: -3px !important;
+  }
   .lanes {
     grid-template-columns: minmax(0, 1fr) auto;
     padding-inline: 14px;

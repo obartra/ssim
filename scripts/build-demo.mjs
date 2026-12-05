@@ -2,6 +2,7 @@ import { build } from 'esbuild'
 import { mkdir, cp, copyFile, readFile, writeFile } from 'node:fs/promises'
 import { createHash } from 'node:crypto'
 import { resolve } from 'node:path'
+import { accuracyData } from './accuracy-data.mjs'
 await mkdir('demo/dist', { recursive: true })
 for (const name of [
   'style.css',
@@ -16,6 +17,7 @@ for (const name of [
   'benchmark-worker.mjs',
   'explorer.mjs',
   'explorer-worker.mjs',
+  'accuracy.mjs',
   'speed.mjs',
   'speed-worker.mjs',
   'speed-fixtures.mjs',
@@ -27,11 +29,13 @@ const { version } = JSON.parse(await readFile('package.json', 'utf8'))
 const speed = JSON.stringify(
   JSON.parse(await readFile('docs/benchmarks/library-speed.json', 'utf8'))
 ).replaceAll('<', '\\u003c')
+const accuracy = JSON.stringify(await accuracyData()).replaceAll('<', '\\u003c')
 await writeFile(
   'demo/dist/index.html',
   (await readFile('demo/index.html', 'utf8'))
     .replaceAll('__VERSION__', version)
     .replace('__SPEED_DATA__', () => speed)
+    .replace('__ACCURACY_DATA__', () => accuracy)
 )
 await cp('demo/fonts', 'demo/dist/fonts', { recursive: true })
 await cp('dist', 'demo/dist/ssim', { recursive: true })
