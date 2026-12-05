@@ -31,7 +31,7 @@ fig.legend(handles, labels, loc='lower center', ncol=2, frameon=False)
 fig.suptitle('All four SSIM modes · 1024×768 · automatic downsampling', weight='bold', fontsize=13)
 fig.tight_layout(rect=[0, .1, 1, .93], w_pad=2)
 report = json.loads((root / 'docs/benchmarks/comparison-node24.json').read_text())
-fig.savefig(root / 'docs/assets/all-modes.svg', metadata={'Date': report['date'], 'Title': 'Paired all-mode SSIM API timings', 'Description': 'Eight warmups and sixteen rotating measurements, same input dimensions/options; lower time is better. Complete reports in docs/All-mode-optimization.md.'})
+fig.savefig(root / 'docs/assets/all-modes.svg', metadata={'Date': report['date'], 'Title': 'Paired all-mode SSIM API timings', 'Description': 'Eight warmups and sixteen rotating measurements, same input dimensions/options; lower time is better. Complete reports in docs/history/All-mode-optimization.md.'})
 path = root / 'docs/assets/all-modes.svg'
 path.write_text('\n'.join(line.rstrip() for line in path.read_text().splitlines()) + '\n')
 plt.close(fig)

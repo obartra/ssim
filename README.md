@@ -1,21 +1,29 @@
-# SSIM.js
+<p align="center">
+  <a href="https://obartra.github.io/ssim/"><img src="https://raw.githubusercontent.com/obartra/ssim/master/demo/icon.png" width="72" height="72" alt="SSIM.js logo"></a>
+</p>
 
-**How similar do two images look?** Compare image structure in JavaScript, in Node.js or your browser.
+<h1 align="center">SSIM.js</h1>
 
-[**Try the playground**](https://obartra.github.io/ssim/) · [Get started](https://obartra.github.io/ssim/guide.html) · [Research & results](https://obartra.github.io/ssim/research.html)
+<p align="center"><strong>Structural image similarity for JavaScript</strong></p>
 
-## See the difference
+<p align="center">
+  <a href="https://www.npmjs.com/package/ssim.js"><img src="https://img.shields.io/npm/v/ssim.js?label=npm&color=141414" alt="npm version"></a>
+  <a href="https://github.com/obartra/ssim/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/obartra/ssim/ci.yml?branch=master&label=tests&color=141414" alt="Test status"></a>
+  <a href="docs/bundle-size.json"><img src="https://img.shields.io/badge/gzip-3.92_KiB-141414" alt="3.92 KiB gzip"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/npm/l/ssim.js?color=141414" alt="MIT license"></a>
+</p>
 
-The same pixel error can look very different. SSIM looks at local brightness, contrast and structure together.
+<p align="center">
+  <a href="https://obartra.github.io/ssim/"><strong>Try the playground</strong></a> ·
+  <a href="https://obartra.github.io/ssim/guide.html">Read the guide</a> ·
+  <a href="https://obartra.github.io/ssim/research.html">Read the research</a>
+</p>
 
-|                                                         Original                                                          |                                                       Subtle distortion                                                        |                                                      Mild distortion                                                      |
-| :-----------------------------------------------------------------------------------------------------------------------: | :----------------------------------------------------------------------------------------------------------------------------: | :-----------------------------------------------------------------------------------------------------------------------: |
-|     ![Original Einstein portrait](https://raw.githubusercontent.com/obartra/ssim/master/spec/samples/einstein/Q1.gif)     |   ![Einstein with subtle distortion](https://raw.githubusercontent.com/obartra/ssim/master/spec/samples/einstein/Q0988.gif)    |  ![Einstein with mild distortion](https://raw.githubusercontent.com/obartra/ssim/master/spec/samples/einstein/Q0913.gif)  |
-|                                                  SSIM **1.000** · MSE 0                                                   |                                                    SSIM **0.988** · MSE 144                                                    |                                                 SSIM **0.913** · MSE 144                                                  |
-| ![Einstein with medium distortion](https://raw.githubusercontent.com/obartra/ssim/master/spec/samples/einstein/Q0840.gif) | ![Einstein with alternative distortion](https://raw.githubusercontent.com/obartra/ssim/master/spec/samples/einstein/Q0694.gif) | ![Einstein with strong distortion](https://raw.githubusercontent.com/obartra/ssim/master/spec/samples/einstein/Q0662.gif) |
-|                                                 SSIM **0.840** · MSE 144                                                  |                                                    SSIM **0.694** · MSE 144                                                    |                                                 SSIM **0.662** · MSE 142                                                  |
+SSIM.js gives two images one similarity score and a map of where they differ. It runs in Node.js and browsers with no runtime dependencies, and its default algorithm reproduces the authors’ 1,167 published scores.
 
-Images and rounded scores from the [authors’ original demonstration](https://www.cns.nyu.edu/~lcv/ssim/). Try these images or your own in the [playground](https://obartra.github.io/ssim/). Its scores are computed live with the selected settings.
+<p align="center">
+  <a href="https://obartra.github.io/ssim/"><img src="https://raw.githubusercontent.com/obartra/ssim/master/demo/playground.png" width="820" alt="A reference portrait, a JPEG-compressed copy and their similarity map, with a mean SSIM of 0.711189"></a>
+</p>
 
 ## Quick start
 
@@ -36,52 +44,44 @@ console.log(ssim(image, image).mssim) // 1
 ```
 
 Pass two decoded RGBA images with matching dimensions. Browser `ImageData` works directly.
-For real files, see the [browser and Node examples](https://obartra.github.io/ssim/guide.html).
+For files and URLs, follow the [guide](https://obartra.github.io/ssim/guide.html).
 
-- **1 means identical structure** under the chosen settings. Higher is more similar; scores can be negative and are not percentages.
-- **Need local differences?** Use `ssim(before, after, { map: true })`.
-- **Node 22.14+ and modern browsers.** ESM, CommonJS and TypeScript declarations included.
+- **1 means identical structure.** Higher is more similar. Scores can be negative and are not percentages.
+- **Pass `{ map: true }`** for a similarity map of where the images differ.
+- **Node 22.14+ and modern browsers.** ESM, CommonJS and TypeScript declarations are included.
 
-## Two algorithms
-
-**Gaussian** is the default and matches the authors’ reference. **Weber** is the
-faster dense-box alternative: `ssim(before, after, { ssim: 'weber' })`.
-Choose based on your workload; their scores are not interchangeable.
-
-## Small library. Carefully checked.
-
-<!-- BUNDLE_SIZE:START -->
-
-**3.92 KiB gzip** / 9.01 KiB minified for the complete core ESM, with **zero runtime dependencies**.
-[Reproduce the measurement](docs/bundle-size.json).
-
-<!-- BUNDLE_SIZE:END -->
+## What you get
 
 <!-- REFERENCE_SUMMARY:START -->
 
-The author Gaussian profile matches all **1,167 published LIVE/IVC scores** with
-maximum mean-score error **8.17e-14**, and reproduces the authors' human-rating
-rank correlations. See the study for configurations and limits.
+**The authors’ numbers.** The default Gaussian algorithm matches all 1,167 scores the SSIM authors published, to within 8.17 × 10<sup>−14</sup>, and reproduces their agreement with human ratings. [Read the research](https://obartra.github.io/ssim/research.html).
 
 <!-- REFERENCE_SUMMARY:END -->
 
-[See the evidence](https://obartra.github.io/ssim/research.html): published-score reproduction, human-rating agreement, compatibility checks and reproducible benchmarks.
+<!-- SPEED_SUMMARY:START -->
 
-<details>
-<summary>Upgrading or using the initial 5.0.0 release?</summary>
+**Timed against other SSIM libraries.** Gaussian runs 2.3 to 4.7 times as fast as the next-fastest JavaScript Gaussian SSIM in wide use, and Weber 1.4 to 3.3 times as fast as the next-fastest of any kind. Against ssim.js 3.5.0, Weber runs 14 to 28 times as fast. [See every library and run it yourself](https://obartra.github.io/ssim/#speed-section).
 
-5.0.1 removes the accidentally exposed `fast`, `original` and `bezkrovny` algorithms.
-Use Gaussian or Weber and recalibrate thresholds if you selected a removed option.
+<!-- SPEED_SUMMARY:END -->
 
-Version 5 uses author-reference Gaussian SSIM by default and returns a score without a local map.
-Use `{ ssim: 'weber', map: true }` for the previous default pipeline with map output.
-Read the [migration guide](https://obartra.github.io/ssim/docs/Migration.html) before reusing thresholds.
+**Two algorithms.** Gaussian is the default. Weber takes about a third of the time and moves scores by 0.024 on average: `ssim(a, b, { ssim: 'weber' })`. Their scores are not interchangeable. [Choose an algorithm](https://obartra.github.io/ssim/docs/Algorithms.html).
 
-</details>
+<!-- BUNDLE_SIZE:START -->
 
-## Explore
+**3.92 KiB gzip.** The whole core, with no runtime dependencies. [See the measurement](docs/bundle-size.json).
 
-[Developer guide](https://obartra.github.io/ssim/guide.html) · [API & options](https://obartra.github.io/ssim/docs/Usage.html) · [Algorithms](https://obartra.github.io/ssim/docs/Algorithms.html) · [Upgrade guide](https://obartra.github.io/ssim/docs/Migration.html) · [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md)
+<!-- BUNDLE_SIZE:END -->
+
+## Documentation
+
+Everything lives on the [SSIM.js site](https://obartra.github.io/ssim/).
+
+- [Playground](https://obartra.github.io/ssim/): compare your own images in the browser. Nothing is uploaded.
+- [Guide](https://obartra.github.io/ssim/guide.html): install, load images, read the result.
+- [API and options](https://obartra.github.io/ssim/docs/Usage.html)
+- [Choose an algorithm](https://obartra.github.io/ssim/docs/Algorithms.html)
+- [Research](https://obartra.github.io/ssim/research.html): published scores, human ratings and speed, with raw reports.
+- [Upgrade guide](https://obartra.github.io/ssim/docs/Migration.html) · [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md)
 
 Based on [Wang et al. (2004)](https://ece.uwaterloo.ca/~z70wang/research/ssim/).
 [MIT](LICENSE) · [Acknowledgements and third-party licenses](LICENSES).

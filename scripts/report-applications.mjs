@@ -123,10 +123,8 @@ const names = {
   'ssim-region32': 'Regional SSIM, 32×32',
   'ssim-min': 'Worst single SSIM window',
   weber: 'SSIM.js Weber',
-  bezkrovny: 'SSIM.js Bezkrovny',
   'blaze-js': 'BlazeDiff JS Gaussian',
   'blaze-rust': 'BlazeDiff Rust Gaussian',
-  '4bitlabs': '4bitlabs block SSIM',
   pixelmatch: 'pixelmatch',
   'rgb-rmse': 'Global RGB RMSE',
   'rgb-region16': 'Regional RGB RMSE',
@@ -139,10 +137,14 @@ const table = (name) =>
   [
     '| Method | Evaluation AUROC | Detected / planted changes | False alarms / accepted pairs |',
     '| --- | ---: | ---: | ---: |',
-    ...Object.entries(data.analysis[name].results).map(([id, r]) => {
-      const x = r.evaluation
-      return `| ${names[id]} | ${x.auc === undefined ? '— (two gates)' : x.auc.toFixed(3)} | ${x.tp}/${x.tp + x.fn} (${percent(x.recall)}) | ${x.fp}/${x.fp + x.tn} (${percent(x.falsePositiveRate)}) |`
-    }),
+    // The recorded study also holds an algorithm the library no longer ships and a library with
+    // under 1,000 weekly npm downloads; rows without a name stay out.
+    ...Object.entries(data.analysis[name].results)
+      .filter(([id]) => names[id])
+      .map(([id, r]) => {
+        const x = r.evaluation
+        return `| ${names[id]} | ${x.auc === undefined ? '— (two gates)' : x.auc.toFixed(3)} | ${x.tp}/${x.tp + x.fn} (${percent(x.recall)}) | ${x.fp}/${x.fp + x.tn} (${percent(x.falsePositiveRate)}) |`
+      }),
   ].join('\n')
 const selected = [
   'ssim-auto',
@@ -186,9 +188,9 @@ const strict = data.analysis.screenshotsLossless.results,
   duplicate = data.analysis.duplicates.results
 const text = `# Measured applications beyond a single quality score
 
-This is our own local exploratory study: 704 image pairs, 16 measurements and a two-gate application rule, with three repeated calls per tool. It tests operational policies and planted changes, not new human labels. The canonical author-reference SSIM equation, score, defaults and consumer dependencies are unchanged.
+This is a local exploratory study run by the SSIM.js project: 704 image pairs, 16 measurements and a two-gate application rule, with three repeated calls per tool. It tests operational policies and planted changes, not new human labels. The canonical author-reference SSIM equation, score, defaults and consumer dependencies are unchanged.
 
-Measured ${data.date}; Node ${data.environment.node}, ${data.environment.cpu}, Canvas ${data.environment.canvas}. New private comparators are ODiff ${data.versions['odiff-bin']}, Resemble.js ${data.versions.resemblejs} and looks-same ${data.versions['looks-same']}. Resemble's obsolete optional Canvas is overridden to our supported 3.2.3; the override is part of the recorded lock.
+Measured ${data.date}; Node ${data.environment.node}, ${data.environment.cpu}, Canvas ${data.environment.canvas}. New private comparators are ODiff ${data.versions['odiff-bin']}, Resemble.js ${data.versions.resemblejs} and looks-same ${data.versions['looks-same']}. Resemble's obsolete optional Canvas is overridden to the supported 3.2.3; the override is part of the recorded lock.
 
 ## What the measurements support
 
@@ -255,7 +257,7 @@ The separate [fixed multi-scale and color-aware quality study](Quality-direction
 
 All tools receive identical opaque RGBA pixels; encoded APIs receive PNG encodings of those pixels. Inputs and encoded buffers have hashes. Every result must be finite and identical across three repeated calls; inputs are hashed before and after. Source scripts, protocol, locks, current bundle and native binaries are fingerprinted before/after the study and rechecked by this report generator. The report independently reconstructs thresholds/confusion counts and AUROCs from raw pair scores and verifies stored aggregates. Seven research tests check rank ties, sliding windows against exhaustive rectangles, negative scores, color blindness, tie handling and calibration separation.
 
-Timers have separate domains. Our core, pixelmatch and other RGBA APIs receive decoded pixels. Resemble/looks-same decode PNGs; ODiff also performs local IPC and writes a temporary diff PNG because its server API requires output. PNG encoding is outside all comparison timers. Three interleaved repeats are diagnostic timings, not independent-process warm throughput runs or a fair performance ranking between these domains. Use [the controlled library benchmark](Comparison.md) and [changing-pair Rust measurements](Rust-changing-images.md) for those claims.
+Timers have separate domains. The SSIM.js core, pixelmatch and other RGBA APIs receive decoded pixels. Resemble/looks-same decode PNGs; ODiff also performs local IPC and writes a temporary diff PNG because its server API requires output. PNG encoding is outside all comparison timers. Three interleaved repeats are diagnostic timings, not independent-process warm throughput runs or a fair performance ranking between these domains. Use [the controlled library benchmark](Comparison.md) and [changing-pair Rust measurements](Rust-changing-images.md) for those claims.
 
 The study is exploratory and small. Synthetic defect labels do not measure human noticeability, severity, accessibility or functional importance. Thresholds are not universal defaults. These templates are not an untouched real-application benchmark. Existing LIVE/IVC human-rating results remain separate [evidence](Reference-fidelity.md), as does the [learned-quality exploration](../benchmarks/applications/README.md#next-evidence).
 

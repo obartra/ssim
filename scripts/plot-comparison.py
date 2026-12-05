@@ -51,6 +51,6 @@ fig.tight_layout(rect=[0, .13, 1, .91], w_pad=2)
 svg = root / ('docs/assets/comparison-js.svg' if args.readme_js else 'docs/assets/comparison.svg')
 fig.savefig(svg,
             metadata={'Date': report['date'], 'Title': title,
-                      'Description': 'Recorded public API timings on three shared fixtures; lower time is better. Exact methods, outputs and raw samples are in docs/Comparison.md.'})
+                      'Description': 'Recorded public API timings on three shared fixtures; lower time is better. Exact methods, outputs and raw samples are in docs/history/Comparison-seven-fixtures.md.'})
 svg.write_text('\n'.join(line.rstrip() for line in svg.read_text().splitlines()) + '\n')
 plt.close(fig)

@@ -1,7 +1,7 @@
 # Contributor agreement and repository setup
 
-The previous default `weber` mode came from Dan Weber (`omnisip`) in
-[PR #263](https://github.com/obartra/ssim/pull/263). The historical
+The `weber` algorithm came from Dan Weber (`omnisip`) in
+[PR #263](https://github.com/obartra/ssim/pull/263). The
 [CLA Assistant confirmation](https://github.com/obartra/ssim/pull/263#issuecomment-676586653)
 states that all committers signed. This is public evidence of that check, not an
 export of the private signature records. The original attribution is retained.
@@ -24,7 +24,7 @@ The hosted gist is authoritative for signing and versioned signature records.
 3. The App updates `license/cla` on the PR head commit. A dedicated branch ruleset
    requires that status from CLA Assistant App ID `128106` before merging.
 4. Existing signatures stay with the existing hosted integration. Agreement changes
-   use its versioning/re-signing process. Export historical records from its owner
+   use its versioning/re-signing process. Export existing records from its owner
    dashboard before any future migration; do not invent or backfill signatures.
 
 Use the maintained [hosted CLA Assistant](https://github.com/cla-assistant/cla-assistant),

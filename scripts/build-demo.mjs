@@ -4,12 +4,36 @@ import { createHash } from 'node:crypto'
 import { resolve } from 'node:path'
 await mkdir('demo/dist', { recursive: true })
 for (const name of [
-  'index.html',
   'style.css',
+  'mark.svg',
+  'icon.svg',
+  'icon.png',
+  'apple-touch-icon.png',
+  'social.png',
+  'playground.png',
   'app.mjs',
+  'ramp.mjs',
   'benchmark-worker.mjs',
+  'explorer.mjs',
+  'explorer-worker.mjs',
+  'speed.mjs',
+  'speed-worker.mjs',
+  'speed-fixtures.mjs',
+  'speed-adapters.mjs',
 ])
   await copyFile('demo/' + name, 'demo/dist/' + name)
+const { version } = JSON.parse(await readFile('package.json', 'utf8'))
+// The speed section draws the recorded comparison; `<` is escaped so the data cannot end its script element.
+const speed = JSON.stringify(
+  JSON.parse(await readFile('docs/benchmarks/library-speed.json', 'utf8'))
+).replaceAll('<', '\\u003c')
+await writeFile(
+  'demo/dist/index.html',
+  (await readFile('demo/index.html', 'utf8'))
+    .replaceAll('__VERSION__', version)
+    .replace('__SPEED_DATA__', () => speed)
+)
+await cp('demo/fonts', 'demo/dist/fonts', { recursive: true })
 await cp('dist', 'demo/dist/ssim', { recursive: true })
 await mkdir('demo/dist/samples', { recursive: true })
 for (const name of [
@@ -21,29 +45,48 @@ for (const name of [
   'Q0913.gif',
 ])
   await copyFile('spec/samples/einstein/' + name, 'demo/dist/samples/' + name)
+// Other libraries, bundled for the benchmark and the speed comparison. They are pinned in
+// benchmarks/libraries and never ship in the npm package.
+const libraries = 'benchmarks/libraries'
 await build({
   stdin: {
     contents:
-      "export { default as gaussian } from '@blazediff/ssim'; export { default as box } from '@blazediff/ssim/hitchhikers-ssim'",
-    resolveDir: resolve('benchmarks/competitors'),
+      "export * from './browser.mjs'; export { blazeGaussian as gaussian, blazeBox as box } from './browser.mjs'",
+    resolveDir: resolve(libraries),
   },
   bundle: true,
   format: 'esm',
   minify: true,
   target: 'es2022',
+  // The earlier SSIM.js builds are UMD and name `window` or `self`; workers have no `window`.
+  define: { window: 'globalThis', self: 'globalThis' },
   outfile: 'demo/dist/comparators.mjs',
 })
-await copyFile(
-  'benchmarks/competitors/node_modules/@blazediff/ssim/LICENSE.md',
-  'demo/dist/COMPARATOR-LICENSE.md'
-)
+const comparators = {}
+let licenses =
+  '# Comparator licenses\n\nThe benchmark and the speed comparison bundle these libraries. Each keeps its own license.\n'
+for (const [name, license] of [
+  ['@blazediff/ssim', 'LICENSE.md'],
+  ['image-ssim', 'LICENSE'],
+  ['ssim-v3', 'LICENSE'],
+  ['ssim-v4', 'LICENSE'],
+]) {
+  const folder = `${libraries}/node_modules/${name}/`
+  const manifest = JSON.parse(await readFile(folder + 'package.json', 'utf8'))
+  comparators[name] = manifest.version
+  const text = (await readFile(folder + license, 'utf8'))
+    .trim()
+    .replace(/^#+\s*/gm, '')
+  licenses += `\n## ${manifest.name} ${manifest.version}\n\n\`\`\`text\n${text}\n\`\`\`\n`
+}
+await writeFile('demo/dist/COMPARATOR-LICENSE.md', licenses)
 const files = ['ssim/index.mjs', 'ssim/browser.mjs', 'comparators.mjs']
 await writeFile(
   'demo/dist/build.json',
   JSON.stringify(
     {
-      version: JSON.parse(await readFile('package.json', 'utf8')).version,
-      comparator: '@blazediff/ssim@2.0.0',
+      version,
+      comparators,
       hashes: Object.fromEntries(
         await Promise.all(
           files.map(async (file) => [

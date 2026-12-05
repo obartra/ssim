@@ -1,5 +1,6 @@
 import { ssim } from './ssim/index.mjs'
-import { gaussian, box } from './comparators.mjs'
+import * as libraries from './comparators.mjs'
+import { adapters, families } from './speed-adapters.mjs'
 const settings = (id) => ({
   ssim: id,
   downsample: id === 'gaussian' ? 'wang' : false,
@@ -35,24 +36,15 @@ self.onmessage = async ({ data: { a, b, profile, build, mode } }) => {
         return { score: r.mssim, map: r.ssim_map }
       },
     }))
-    implementations.push(
-      {
-        id: 'blaze-gaussian',
-        label: 'BlazeDiff JS · Gaussian',
-        contract: 'Automatic-scale Gaussian · score only',
-        run: () => ({ score: gaussian(a, b).score }),
-      },
-      {
-        id: 'blaze-box',
-        label: 'BlazeDiff JS · boxes',
-        contract: 'Full-resolution boxes · score only',
-        run: () => ({
-          score: box(a, b, {
-            hitchhikers: { windowStride: 1, covPooling: false },
-          }).score,
-        }),
-      }
-    )
+    // The other JavaScript SSIM libraries in wide use, each at its defaults and returning one score.
+    for (const item of adapters({ ssim, ...libraries }))
+      if (!item.ours && item.family !== 'earlier')
+        implementations.push({
+          id: item.id,
+          label: `${item.library} · ${item.mode}`,
+          contract: `${families[item.family]} · one number`,
+          run: () => ({ score: item.run(a, b) }),
+        })
     const samples = Object.fromEntries(implementations.map((i) => [i.id, []])),
       scores = {},
       batches = Object.fromEntries(implementations.map((i) => [i.id, []]))
@@ -105,11 +97,11 @@ self.onmessage = async ({ data: { a, b, profile, build, mode } }) => {
           maxBatch: 16,
           targetBatchMs: 8,
           sampling:
-            'Gaussian rows use automatic scale selection; box/coarse rows use full resolution',
+            'SSIM.js rows use the selected scale and return a map; every other library runs at its defaults',
           windowSize: 11,
           timing:
             'decoded RGBA API calls only; preparation, comparison and returned output included; imports/decoding/worker startup/rendering excluded',
-          pooling: 'mean; box comparator uses stride 1 and covPooling:false',
+          pooling: 'each library at its defaults',
         },
         rows: implementations.map((item) => ({
           id: item.id,

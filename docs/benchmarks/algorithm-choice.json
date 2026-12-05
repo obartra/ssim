@@ -1,0 +1,104 @@
+{
+  "date": "2026-12-05T19:09:09.819Z",
+  "environment": {
+    "node": "v22.23.5",
+    "platform": "linux/x64",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz"
+  },
+  "protocol": {
+    "data": "1,167 LIVE and IVC pairs with the authors’ published scores; correlations use the 964 distorted images",
+    "settings": "ssim(a, b) and ssim(a, b, { ssim: \"weber\" }) at their defaults, score only",
+    "timing": "decoded RGBA in, 2 warm-up calls then the median of 5, alternating order; medianMsPerCall is the median over pairs",
+    "ratings": "LIVE difference scores negated so higher is better; Spearman with average ranks, Kendall tau-b"
+  },
+  "summary": {
+    "gaussian": {
+      "pairs": 1167,
+      "meanAbsoluteDifferenceFromPublished": 6.082978070601791e-15,
+      "maxAbsoluteDifferenceFromPublished": 8.171241461241152e-14,
+      "medianMsPerCall": 13.023648000000094,
+      "humanRatings": {
+        "LIVE": {
+          "images": 779,
+          "spearman": 0.9479038007933522,
+          "kendallTauB": 0.7962907047989184
+        },
+        "IVC": {
+          "images": 185,
+          "spearman": 0.9018199822084185,
+          "kendallTauB": 0.7223054643327862
+        },
+        "LIVE/jp2k": {
+          "images": 169,
+          "spearman": 0.961399234249913,
+          "kendallTauB": 0.8238940546632855
+        },
+        "LIVE/jpeg": {
+          "images": 175,
+          "spearman": 0.9764171381532883,
+          "kendallTauB": 0.8649822267621635
+        },
+        "LIVE/wn": {
+          "images": 145,
+          "spearman": 0.9693985199181231,
+          "kendallTauB": 0.8522988505747127
+        },
+        "LIVE/gblur": {
+          "images": 145,
+          "spearman": 0.9516769012753897,
+          "kendallTauB": 0.8009578544061303
+        },
+        "LIVE/fastfading": {
+          "images": 145,
+          "spearman": 0.955613289245788,
+          "kendallTauB": 0.8206896551724138
+        }
+      }
+    },
+    "weber": {
+      "pairs": 1167,
+      "meanAbsoluteDifferenceFromPublished": 0.024029284530572383,
+      "maxAbsoluteDifferenceFromPublished": 0.15402699975459755,
+      "medianMsPerCall": 4.658349000004819,
+      "humanRatings": {
+        "LIVE": {
+          "images": 779,
+          "spearman": 0.9467640340538501,
+          "kendallTauB": 0.7947462650289867
+        },
+        "IVC": {
+          "images": 185,
+          "spearman": 0.8492248424169593,
+          "kendallTauB": 0.6607698340625906
+        },
+        "LIVE/jp2k": {
+          "images": 169,
+          "spearman": 0.9601710506687883,
+          "kendallTauB": 0.8196675119752043
+        },
+        "LIVE/jpeg": {
+          "images": 175,
+          "spearman": 0.9763141366675986,
+          "kendallTauB": 0.8630106824069845
+        },
+        "LIVE/wn": {
+          "images": 145,
+          "spearman": 0.9596402141395056,
+          "kendallTauB": 0.8277777777777777
+        },
+        "LIVE/gblur": {
+          "images": 145,
+          "spearman": 0.9558455361360416,
+          "kendallTauB": 0.8160919540229885
+        },
+        "LIVE/fastfading": {
+          "images": 145,
+          "spearman": 0.953893087702724,
+          "kendallTauB": 0.8210727969348659
+        }
+      }
+    }
+  },
+  "weberTimeRelativeToGaussian": 0.3527005733212312,
+  "meanAbsoluteScoreGap": 0.024029284530571494
+}

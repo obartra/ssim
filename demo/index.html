@@ -3,252 +3,747 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>SSIM.js · Image comparison playground</title>
+    <title>SSIM.js · Structural image similarity for JavaScript</title>
     <meta
       name="description"
-      content="Compare images in your browser. Explore structural similarity, learn the JavaScript API, and inspect published reference validation."
+      content="SSIM.js gives two images one similarity score and a map of where they differ. It runs in Node.js and browsers and reproduces the authors’ 1,167 published scores."
+    />
+    <meta
+      name="theme-color"
+      content="#fafafa"
+      media="(prefers-color-scheme: light)"
+    />
+    <meta
+      name="theme-color"
+      content="#0f0f0f"
+      media="(prefers-color-scheme: dark)"
+    />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:title"
+      content="SSIM.js · Structural image similarity for JavaScript"
+    />
+    <meta
+      property="og:description"
+      content="SSIM.js gives two images one similarity score and a map of where they differ. It runs in Node.js and browsers."
+    />
+    <meta property="og:url" content="https://obartra.github.io/ssim/" />
+    <meta
+      property="og:image"
+      content="https://obartra.github.io/ssim/social.png"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="./mark.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+    <link
+      rel="preload"
+      href="./fonts/IBMPlexSans-Regular-Latin1.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="./fonts/IBMPlexSans-Medium-Latin1.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
     />
     <link rel="stylesheet" href="./style.css" />
   </head>
   <body>
     <a class="skip-link" href="#playground">Skip to playground</a>
-    <header>
-      <a class="wordmark" href="./">SSIM<span>.js</span></a>
-      <nav aria-label="Main navigation">
-        <a href="./" aria-current="page">Playground</a
-        ><a href="./guide.html">Guide</a><a href="./research.html">Research</a
-        ><a href="https://github.com/obartra/ssim">GitHub</a>
-      </nav>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="wordmark" href="./" translate="no">SSIM<span>.js</span></a>
+        <a class="version" href="./changelog.html">v__VERSION__</a>
+        <nav aria-label="Main navigation">
+          <a href="./" aria-current="page">Playground</a
+          ><a href="./guide.html">Guide</a><a href="./research.html">Research</a
+          ><a href="https://github.com/obartra/ssim">GitHub</a>
+        </nav>
+      </div>
     </header>
     <main>
-      <section class="intro">
-        <p class="eyebrow">SSIM.js / STRUCTURAL IMAGE SIMILARITY</p>
-        <h1>See what changes.<br /><em>Measure what matters.</em></h1>
-        <p class="lede">
-          Two images. One similarity score. Explore how compression and edits
-          change image structure, right in your browser.
-        </p>
-        <div class="hero-links">
-          <a class="pill" href="#playground">Try your images</a
-          ><a href="./guide.html">Use it in JavaScript</a
-          ><code>npm install ssim.js</code>
-        </div>
-      </section>
-      <section
-        class="workspace"
-        id="playground"
-        aria-labelledby="compare-title"
-      >
-        <div class="section-head">
-          <div>
-            <p class="eyebrow">COMPARE • NO UPLOADS</p>
-            <h2 id="compare-title">The playground.</h2>
+      <section class="band hero">
+        <div class="wrap">
+          <div class="hero-head">
+            <h1>Structural image similarity<br />for JavaScript</h1>
+            <div class="hero-side">
+              <p class="lede">
+                <strong>See what changes. Measure what matters.</strong>
+                SSIM.js gives two images one similarity score and a map of where
+                they differ, in Node.js and the browser.
+              </p>
+              <div class="hero-links">
+                <a class="button" href="#playground">Try your images</a
+                ><a class="button quiet" href="./guide.html">Read the guide</a
+                ><button class="install" id="copy-install" type="button">
+                  <code translate="no">npm install ssim.js</code
+                  ><span aria-live="polite">Copy</span>
+                </button>
+              </div>
+            </div>
           </div>
-          <label class="preset"
-            >Sample distortion<select id="preset">
-              <option value="Q0662.gif">Einstein · strong distortion</option>
-              <option value="Q0988.gif">Einstein · subtle distortion</option>
-              <option value="Q0840.gif">Einstein · medium distortion</option>
-              <option value="Q0694.gif">
-                Einstein · alternative distortion
-              </option>
-              <option value="Q0913.gif">Einstein · mild distortion</option>
-              <option value="Q1.gif">Einstein · identical</option>
-            </select></label
+          <section
+            class="playground"
+            id="playground"
+            aria-labelledby="compare-title"
           >
-        </div>
-        <div class="image-grid">
-          <article class="image-card">
-            <div class="image-heading">
-              <h3>Reference</h3>
-              <label class="upload"
-                >Load image<input id="first-file" type="file" accept="image/*"
-              /></label>
+            <div class="pg-bar">
+              <div class="pg-title">
+                <h2 id="compare-title">Playground</h2>
+                <p>
+                  Pick a sample, or drop in two images of the same size. Nothing
+                  leaves your device.
+                </p>
+              </div>
+              <fieldset class="seg" id="preset">
+                <legend>Sample distortion</legend>
+                <div class="seg-track">
+                  <label
+                    ><input type="radio" name="preset" value="Q1.gif" /><span
+                      >Identical</span
+                    ></label
+                  ><label
+                    ><input type="radio" name="preset" value="Q0988.gif" /><span
+                      >Brighter</span
+                    ></label
+                  ><label
+                    ><input type="radio" name="preset" value="Q0913.gif" /><span
+                      >Contrast</span
+                    ></label
+                  ><label
+                    ><input type="radio" name="preset" value="Q0840.gif" /><span
+                      >Noise</span
+                    ></label
+                  ><label
+                    ><input type="radio" name="preset" value="Q0694.gif" /><span
+                      >Blur</span
+                    ></label
+                  ><label
+                    ><input
+                      type="radio"
+                      name="preset"
+                      value="Q0662.gif"
+                      checked
+                    /><span>JPEG</span></label
+                  >
+                </div>
+              </fieldset>
+              <fieldset class="seg" id="profile">
+                <legend>Algorithm</legend>
+                <div class="seg-track">
+                  <label
+                    ><input
+                      type="radio"
+                      name="profile"
+                      value="gaussian"
+                      data-label="Gaussian, author reference"
+                      checked
+                    /><span>Gaussian</span></label
+                  ><label
+                    ><input
+                      type="radio"
+                      name="profile"
+                      value="weber"
+                      data-label="Weber, dense boxes"
+                    /><span>Weber</span></label
+                  >
+                </div>
+              </fieldset>
             </div>
-            <canvas id="first" aria-label="Reference image"></canvas>
-            <p id="first-info" class="caption">Loading sample…</p>
-          </article>
-          <article class="image-card">
-            <div class="image-heading">
-              <h3>Comparison</h3>
-              <label class="upload"
-                >Load image<input id="second-file" type="file" accept="image/*"
-              /></label>
+            <div class="stage">
+              <article class="pane" data-drop="0">
+                <div class="pane-head">
+                  <h3><b>A</b>Reference</h3>
+                  <label class="upload"
+                    >Load image<input
+                      id="first-file"
+                      type="file"
+                      accept="image/*"
+                  /></label>
+                </div>
+                <div class="well">
+                  <canvas id="first" aria-label="Reference image"></canvas>
+                  <i class="probe" aria-hidden="true"></i>
+                  <span class="drop-hint" aria-hidden="true"
+                    >Drop to replace the reference</span
+                  >
+                </div>
+                <p id="first-info" class="pane-foot">Loading sample…</p>
+              </article>
+              <article class="pane" data-drop="1">
+                <div class="pane-head">
+                  <h3><b>B</b>Comparison</h3>
+                  <label class="upload"
+                    >Load image<input
+                      id="second-file"
+                      type="file"
+                      accept="image/*"
+                  /></label>
+                </div>
+                <div class="well">
+                  <canvas id="second" aria-label="Comparison image"></canvas>
+                  <i class="probe" aria-hidden="true"></i>
+                  <span class="drop-hint" aria-hidden="true"
+                    >Drop to replace the comparison</span
+                  >
+                </div>
+                <p id="second-info" class="pane-foot">Loading sample…</p>
+              </article>
+              <article class="pane pane-map">
+                <div class="pane-head">
+                  <h3>Similarity map</h3>
+                  <span id="probe" class="probe-readout"
+                    >Hover or tap an image for its local score</span
+                  >
+                </div>
+                <div class="well">
+                  <canvas
+                    id="map"
+                    aria-label="Local structural similarity heat map"
+                  ></canvas>
+                  <i class="probe" aria-hidden="true"></i>
+                  <span class="well-empty" aria-hidden="true"
+                    >No comparison yet</span
+                  >
+                </div>
+                <div class="pane-foot scale" id="scale">
+                  <div class="scale-bar"><i class="scale-mark"></i></div>
+                  <div class="scale-ends">
+                    <span><b>0</b> different</span><span><b>0.5</b></span
+                    ><span>similar <b>1</b></span>
+                  </div>
+                </div>
+              </article>
             </div>
-            <canvas id="second" aria-label="Comparison image"></canvas>
-            <p id="second-info" class="caption">Loading sample…</p>
-          </article>
-        </div>
-        <div class="controls">
-          <label
-            >Algorithm<select id="profile">
-              <option value="gaussian">Gaussian · author reference</option>
-              <option value="weber">Weber · dense boxes</option>
-            </select></label
-          ><button id="run" disabled>Compare images</button
-          ><button id="benchmark" class="secondary" disabled>
-            Benchmark speed</button
-          ><button id="cancel" class="secondary" hidden>Cancel</button
-          ><button id="reset" class="secondary">Reset samples</button>
-        </div>
-        <p class="caption">
-          Choose a sample or load two images of the same size. Everything stays
-          on your device. <a href="#intro">What does SSIM measure?</a>
-        </p>
-        <p id="status" role="status" aria-live="polite">Preparing images…</p>
-        <div class="results" id="results" hidden>
-          <div class="score-card">
-            <p class="eyebrow">MEAN SSIM</p>
-            <strong id="score">—</strong>
-            <p id="geometry"></p>
-            <p>
-              Higher means more similar under these settings. Scores can be
-              negative; they are not percentages.
-            </p>
-          </div>
-          <div class="map-card">
-            <div class="image-heading">
-              <h3>Local similarity map</h3>
-              <span class="caption">Dark = less similar</span>
+            <div class="readout">
+              <div class="score" id="results" hidden>
+                <p class="score-label">Mean SSIM</p>
+                <strong id="score">—</strong>
+                <div class="score-notes">
+                  <p id="geometry"></p>
+                  <p>
+                    Higher means more similar under these settings. Scores can
+                    be negative and are not percentages. Map colors clamp to
+                    0–1; exported scores are unchanged.
+                  </p>
+                </div>
+              </div>
             </div>
-            <canvas
-              id="map"
-              aria-label="Local structural similarity heat map"
-            ></canvas>
-            <p class="caption">
-              Display clamps to black/white only; exported numerical scores are
-              unchanged.
-            </p>
-          </div>
-        </div>
-        <div class="bench" id="bench" hidden>
-          <div class="section-head">
-            <h2>Measured here. On your device.</h2>
-            <button id="download" class="secondary">Download results</button>
-          </div>
-          <div class="table-scroll">
-            <table>
-              <thead>
-                <tr>
-                  <th>Implementation</th>
-                  <th>Window / output</th>
-                  <th>Mean SSIM</th>
-                  <th>Median / call</th>
-                </tr>
-              </thead>
-              <tbody id="timings"></tbody>
-            </table>
-          </div>
-          <p class="caption" id="decode"></p>
+            <div class="pg-foot">
+              <p
+                id="status"
+                class="status-line"
+                role="status"
+                aria-live="polite"
+              >
+                Preparing images…
+              </p>
+              <div class="controls">
+                <button id="run" disabled>Compare images</button
+                ><button id="benchmark" class="secondary" disabled>
+                  Benchmark speed</button
+                ><button id="cancel" class="secondary" hidden>Cancel</button
+                ><button id="reset" class="secondary">Reset samples</button>
+              </div>
+            </div>
+            <div class="bench" id="bench" hidden>
+              <div class="bench-head">
+                <h3>Measured here. On your device.</h3>
+                <button id="download" class="secondary">
+                  Download results
+                </button>
+              </div>
+              <div class="table-scroll">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Implementation</th>
+                      <th>Window / output</th>
+                      <th>Mean SSIM</th>
+                      <th>Median / call</th>
+                    </tr>
+                  </thead>
+                  <tbody id="timings"></tbody>
+                </table>
+              </div>
+              <p class="caption" id="decode"></p>
+            </div>
+          </section>
         </div>
       </section>
-      <section class="learn-section" id="intro">
-        <div class="section-head">
-          <div>
-            <p class="eyebrow">A GENTLE INTRODUCTION</p>
-            <h2>Beyond “which pixels changed?”</h2>
+      <section class="band usage" id="usage">
+        <div class="wrap">
+          <div class="split-head">
+            <h2>Get the same score in your code</h2>
+            <p class="section-lede">
+              The playground runs the published package. This call returns the
+              result shown above, and changes when you pick another sample or
+              algorithm.
+            </p>
           </div>
-          <a href="./research.html">Explore the research</a>
+          <div class="code-pair">
+            <pre
+              class="code"
+              translate="no"
+            ><code><span class="hljs-keyword">import</span> { compareImages } <span class="hljs-keyword">from</span> <span class="hljs-string">'ssim.js/browser'</span>
+
+<span class="hljs-keyword">const</span> { mssim, ssim_map } = <span class="hljs-keyword">await</span> <span class="hljs-title function_">compareImages</span>(
+  reference,
+  comparison,
+  <span id="code-options">{ map: true }</span>
+)</code></pre>
+            <dl class="code-result" aria-live="off">
+              <div>
+                <dt><code>mssim</code></dt>
+                <dd id="code-score">…</dd>
+              </div>
+              <div>
+                <dt><code>ssim_map</code></dt>
+                <dd id="code-map">…</dd>
+              </div>
+              <div class="code-next">
+                <a class="button" href="./guide.html">Read the guide</a>
+              </div>
+            </dl>
+          </div>
         </div>
-        <p class="section-lede">
-          Two edits can have the same average pixel error and look very
-          different. Structural similarity compares small regions in three ways.
-        </p>
-        <div class="concept-grid">
-          <article>
-            <span class="concept-icon" aria-hidden="true">◐</span>
-            <h3>Brightness</h3>
-            <p>Has the overall light level changed?</p>
-          </article>
-          <article>
-            <span class="concept-icon" aria-hidden="true">◑</span>
-            <h3>Contrast</h3>
-            <p>Are light and dark areas still distinct?</p>
-          </article>
-          <article>
-            <span class="concept-icon" aria-hidden="true">▥</span>
-            <h3>Structure</h3>
-            <p>Do edges and patterns line up?</p>
-          </article>
-        </div>
-        <p class="section-lede">
-          A score near 1 means similar structure under these settings. It is not
-          a percentage. A local map helps you see where the average hides a
-          difference.
-        </p>
-        <details>
-          <summary>When should I use something else?</summary>
-          <p>
-            Use pixel differences for exact colors and tiny UI edits. Align
-            images before comparing; SSIM does not find matching objects, undo
-            rotations or search for duplicates. Calibrate thresholds on your own
-            examples.
-          </p>
-        </details>
       </section>
-      <section class="research-teaser">
-        <div>
-          <p class="eyebrow">CHECKED, NOT JUST CLAIMED</p>
-          <h2>
-            Faithful to the original.<br />Down to floating-point precision.
-          </h2>
-          <p>
-            We reproduce the authors’ published scores and their agreement with
-            human quality ratings. The datasets, methods and raw results are
-            open.
-          </p>
-          <a class="pill" href="./research.html">See the evidence</a>
-        </div>
-        <div class="teaser-stats">
-          <strong>1,167<span>published scores reproduced</span></strong
-          ><strong
-            >8.17 × 10⁻¹⁴<span>maximum absolute score error</span></strong
+      <section class="band learn" id="intro">
+        <div class="wrap">
+          <div class="split-head">
+            <div>
+              <p class="kicker">What SSIM measures</p>
+              <h2>Beyond “which pixels changed?”</h2>
+            </div>
+            <p class="section-lede">
+              Two edits can have the same average pixel error and look
+              different. Structural similarity (SSIM) compares small regions in
+              three ways.
+            </p>
+          </div>
+          <section
+            class="explorer"
+            id="explorer"
+            aria-labelledby="explorer-title"
           >
+            <div class="pg-bar">
+              <div class="pg-title">
+                <h3 id="explorer-title">Same pixel error, different scores</h3>
+                <p>
+                  Every altered version differs from the reference by the same
+                  mean squared error. Drag to change how much.
+                </p>
+              </div>
+              <label class="range"
+                ><span
+                  >Pixel error (MSE)
+                  <output id="explorer-value" for="explorer-level"
+                    >144</output
+                  ></span
+                ><input
+                  id="explorer-level"
+                  type="range"
+                  min="0"
+                  max="20"
+                  step="1"
+                  value="12"
+              /></label>
+              <label class="check"
+                ><input id="explorer-maps" type="checkbox" checked />Show
+                similarity maps</label
+              >
+            </div>
+            <div class="tiles">
+              <article class="tile" data-kind="identical">
+                <h4>Identical <span class="tile-amount"></span></h4>
+                <canvas
+                  class="tile-image"
+                  width="256"
+                  height="256"
+                  aria-label="The reference portrait"
+                ></canvas>
+                <canvas
+                  class="tile-map"
+                  width="246"
+                  height="246"
+                  aria-label="Similarity map: identical"
+                ></canvas>
+                <p class="tile-readout">
+                  <strong class="tile-score">…</strong
+                  ><span>MSE <span class="tile-error">…</span></span>
+                </p>
+                <div class="scale">
+                  <div class="scale-bar"><i class="scale-mark"></i></div>
+                </div>
+              </article>
+              <article class="tile" data-kind="brightness">
+                <h4>Brighter <span class="tile-amount"></span></h4>
+                <canvas
+                  class="tile-image"
+                  width="256"
+                  height="256"
+                  aria-label="The portrait with every pixel brightened"
+                ></canvas>
+                <canvas
+                  class="tile-map"
+                  width="246"
+                  height="246"
+                  aria-label="Similarity map: brighter"
+                ></canvas>
+                <p class="tile-readout">
+                  <strong class="tile-score">…</strong
+                  ><span>MSE <span class="tile-error">…</span></span>
+                </p>
+                <div class="scale">
+                  <div class="scale-bar"><i class="scale-mark"></i></div>
+                </div>
+              </article>
+              <article class="tile" data-kind="contrast">
+                <h4>Contrast <span class="tile-amount"></span></h4>
+                <canvas
+                  class="tile-image"
+                  width="256"
+                  height="256"
+                  aria-label="The portrait with stretched contrast"
+                ></canvas>
+                <canvas
+                  class="tile-map"
+                  width="246"
+                  height="246"
+                  aria-label="Similarity map: contrast"
+                ></canvas>
+                <p class="tile-readout">
+                  <strong class="tile-score">…</strong
+                  ><span>MSE <span class="tile-error">…</span></span>
+                </p>
+                <div class="scale">
+                  <div class="scale-bar"><i class="scale-mark"></i></div>
+                </div>
+              </article>
+              <article class="tile" data-kind="noise">
+                <h4>Noise <span class="tile-amount"></span></h4>
+                <canvas
+                  class="tile-image"
+                  width="256"
+                  height="256"
+                  aria-label="The portrait with black and white specks"
+                ></canvas>
+                <canvas
+                  class="tile-map"
+                  width="246"
+                  height="246"
+                  aria-label="Similarity map: noise"
+                ></canvas>
+                <p class="tile-readout">
+                  <strong class="tile-score">…</strong
+                  ><span>MSE <span class="tile-error">…</span></span>
+                </p>
+                <div class="scale">
+                  <div class="scale-bar"><i class="scale-mark"></i></div>
+                </div>
+              </article>
+              <article class="tile" data-kind="blur">
+                <h4>Blur <span class="tile-amount"></span></h4>
+                <canvas
+                  class="tile-image"
+                  width="256"
+                  height="256"
+                  aria-label="The portrait, blurred"
+                ></canvas>
+                <canvas
+                  class="tile-map"
+                  width="246"
+                  height="246"
+                  aria-label="Similarity map: blur"
+                ></canvas>
+                <p class="tile-readout">
+                  <strong class="tile-score">…</strong
+                  ><span>MSE <span class="tile-error">…</span></span>
+                </p>
+                <div class="scale">
+                  <div class="scale-bar"><i class="scale-mark"></i></div>
+                </div>
+              </article>
+              <article class="tile" data-kind="jpeg">
+                <h4>JPEG <span class="tile-amount"></span></h4>
+                <canvas
+                  class="tile-image"
+                  width="256"
+                  height="256"
+                  aria-label="The portrait with JPEG block artifacts"
+                ></canvas>
+                <canvas
+                  class="tile-map"
+                  width="246"
+                  height="246"
+                  aria-label="Similarity map: jpeg"
+                ></canvas>
+                <p class="tile-readout">
+                  <strong class="tile-score">…</strong
+                  ><span>MSE <span class="tile-error">…</span></span>
+                </p>
+                <div class="scale">
+                  <div class="scale-bar"><i class="scale-mark"></i></div>
+                </div>
+              </article>
+            </div>
+            <div class="pg-foot">
+              <p
+                id="explorer-status"
+                class="status-line"
+                role="status"
+                aria-live="polite"
+              >
+                Scroll here to start the explorer.
+              </p>
+              <p class="caption">
+                Computed in your browser by SSIM.js at its defaults. Each tile
+                names the amount of its distortion that produces the chosen
+                error. The slider starts at 144, the error level of the authors’
+                own demonstration. JPEG is 8×8 DCT quantization with the
+                standard luminance table, and its quality figure follows the
+                libjpeg scale.
+              </p>
+            </div>
+          </section>
+          <div class="concept-grid">
+            <article>
+              <h3>Brightness</h3>
+              <p>Has the overall light level changed?</p>
+            </article>
+            <article>
+              <h3>Contrast</h3>
+              <p>Are light and dark areas still distinct?</p>
+            </article>
+            <article>
+              <h3>Structure</h3>
+              <p>Do edges and patterns line up?</p>
+            </article>
+          </div>
+          <div class="learn-foot">
+            <div>
+              <p class="section-lede">
+                A score near 1 means similar structure under these settings. It
+                is not a percentage. The similarity map shows where the average
+                hides a difference.
+              </p>
+              <a href="./research.html">Read the research</a>
+            </div>
+            <details>
+              <summary>When should I use something else?</summary>
+              <p>
+                Use pixel differences for exact colors and tiny UI edits. Align
+                images before comparing; SSIM does not find matching objects,
+                undo rotations or search for duplicates. Calibrate thresholds on
+                your own examples.
+              </p>
+            </details>
+          </div>
         </div>
       </section>
-      <details class="method-notes">
-        <summary>How the optional benchmark works</summary>
-        <div class="notes">
-          <div>
-            <p class="eyebrow">A FAIRER COMPARISON</p>
-            <h2>Time the work.<br />Keep the context.</h2>
+      <section class="band evidence">
+        <div class="wrap">
+          <div class="evidence-copy">
+            <p class="kicker">Checked, not just claimed</p>
+            <h2>
+              Faithful to the original.<br />Down to floating-point precision.
+            </h2>
+            <p>
+              SSIM.js reproduces the authors’ 1,167 published scores and their
+              agreement with human quality ratings. The datasets, methods and
+              raw results are open.
+            </p>
+            <a class="button" href="./research.html">Read the research</a>
           </div>
-          <div>
-            <p>
-              Every row receives the same decoded RGBA bytes with 11×11 windows.
-              Gaussian rows use automatic scale selection; box rows use full
-              resolution. SSIM.js includes luminance preparation, comparison and
-              its returned numeric map. BlazeDiff returns a score only. Gaussian
-              and box-window scores are different metric configurations.
-            </p>
-            <p>
-              Decoding, imports, worker startup and rendering happen outside the
-              timer. Three rounds rotate implementation order after warmup; the
-              table shows medians of repeated API calls. This is a browser
-              benchmark, not a guarantee for every machine or workload.
-            </p>
-            <p>
-              Both SSIM.js profiles are shown alongside pinned BlazeDiff
-              JavaScript Gaussian and dense mean-box paths. Native Rust and WASM
-              are covered by the separate repository studies. Images are never
-              uploaded, resized or cropped here. Inputs must have matching
-              dimensions, fit the window and contain at most 8 million pixels
-              per image. Alpha is ignored.
-            </p>
-          </div>
+          <dl class="stats">
+            <div>
+              <dt>published scores reproduced</dt>
+              <dd><span data-count="1167">1,167</span></dd>
+            </div>
+            <div>
+              <dt>maximum absolute score error, 8.17 × 10<sup>−14</sup></dt>
+              <dd class="tiny">
+                <span class="zeros">0.0000000000000</span
+                ><span class="digits">817</span>
+              </dd>
+            </div>
+          </dl>
         </div>
-      </details>
+      </section>
+      <section class="band speed-band" id="speed-section">
+        <div class="wrap">
+          <div class="split-head">
+            <h2>Timed against the SSIM libraries you might use instead</h2>
+            <p class="section-lede">
+              SSIM.js and the other JavaScript SSIM libraries in wide use get
+              the same pixels and return one score, each at its defaults. The
+              figures are recorded. One click repeats the run in your browser.
+            </p>
+          </div>
+          <section class="speed" id="speed" aria-labelledby="speed-title">
+            <div class="pg-bar">
+              <div class="pg-title">
+                <h3 id="speed-title">Time for one comparison</h3>
+                <p>
+                  Bars grow at one pace, so a shorter bar finished sooner.
+                  <span id="speed-scale"></span>
+                </p>
+              </div>
+              <fieldset class="seg" id="speed-workload">
+                <legend>Image pair</legend>
+                <div class="seg-track">
+                  <label
+                    ><input
+                      type="radio"
+                      name="speed-workload"
+                      value="screenshot-1080p"
+                      checked
+                    /><span>Screenshot<small> 1920×1080</small></span></label
+                  ><label
+                    ><input
+                      type="radio"
+                      name="speed-workload"
+                      value="photo-1024"
+                    /><span>Photo<small> 1024×768</small></span></label
+                  ><label
+                    ><input
+                      type="radio"
+                      name="speed-workload"
+                      value="thumbnail-256"
+                    /><span>Thumbnail<small> 256×256</small></span></label
+                  >
+                </div>
+              </fieldset>
+              <div class="actions">
+                <button id="speed-run">Run it in your browser</button>
+                <button id="speed-recorded" class="secondary" hidden>
+                  Show recorded results
+                </button>
+              </div>
+            </div>
+            <dl class="speed-stats">
+              <div data-ours="ssimjs-gaussian" data-kind="Gaussian SSIM">
+                <dt>
+                  <b>Gaussian</b>
+                  <span class="speed-claim"
+                    >faster than the next-fastest JavaScript Gaussian SSIM</span
+                  >
+                </dt>
+                <dd><span class="speed-figure">…</span>×</dd>
+              </div>
+              <div
+                data-ours="ssimjs-weber"
+                data-scope="any"
+                data-kind="SSIM of any kind"
+              >
+                <dt>
+                  <b>Weber</b>
+                  <span class="speed-claim"
+                    >faster than the next-fastest JavaScript SSIM of any
+                    kind</span
+                  >
+                </dt>
+                <dd><span class="speed-figure">…</span>×</dd>
+              </div>
+              <div data-ours="ssimjs-weber" data-against="ssimjs-3">
+                <dt>
+                  <b>Weber</b>
+                  <span class="speed-claim">faster than ssim.js 3.5.0</span>
+                </dt>
+                <dd><span class="speed-figure">…</span>×</dd>
+              </div>
+              <div data-ours="ssimjs-gaussian" data-against="ssimjs-4">
+                <dt>
+                  <b>Gaussian</b>
+                  <span class="speed-claim">faster than ssim.js 4.0.1</span>
+                </dt>
+                <dd><span class="speed-figure">…</span>×</dd>
+              </div>
+            </dl>
+            <ol
+              class="lanes"
+              id="speed-lanes"
+              aria-label="Libraries grouped by kind, fastest first in each group"
+            ></ol>
+            <div class="pg-foot">
+              <p
+                id="speed-status"
+                class="status-line"
+                role="status"
+                aria-live="polite"
+              ></p>
+              <p class="caption">
+                <span id="speed-summary"></span>
+                <a href="./docs/benchmarks/library-speed.json">Raw report</a>
+                ·
+                <a href="./docs/Comparison.html">Method and versions</a>
+              </p>
+            </div>
+            <script type="application/json" id="speed-data">
+              __SPEED_DATA__
+            </script>
+          </section>
+        </div>
+      </section>
+      <section class="band method">
+        <div class="wrap">
+          <details class="method-notes">
+            <summary>How the benchmark works</summary>
+            <div class="notes">
+              <div>
+                <p class="kicker">Benchmark method</p>
+                <h2>Time the work.<br />Keep the context.</h2>
+              </div>
+              <div>
+                <p>
+                  Every row receives the same decoded RGBA bytes. The two
+                  SSIM.js rows use 11×11 windows and include luminance
+                  preparation, comparison and the returned numeric map. Every
+                  other library runs at its defaults and returns one number.
+                  Gaussian, box and block rows are different SSIM
+                  configurations, so read their times side by side, not their
+                  scores.
+                </p>
+                <p>
+                  Decoding, imports, worker startup and rendering happen outside
+                  the timer. Three rounds rotate implementation order after
+                  warmup; the table shows medians of repeated API calls. This is
+                  a browser benchmark, not a guarantee for every machine or
+                  workload.
+                </p>
+                <p>
+                  Both SSIM.js algorithms are shown beside the other JavaScript
+                  SSIM libraries in wide use: Gaussian and block. The speed
+                  section above times them all on fixed image pairs. Images are
+                  never uploaded, resized or cropped here. Inputs must have
+                  matching dimensions, fit the window and contain at most 8
+                  million pixels per image. Alpha is ignored.
+                </p>
+              </div>
+            </div>
+          </details>
+        </div>
+      </section>
     </main>
-    <footer>
-      <a href="./docs/Migration.html">Upgrade guide</a>
-      <a href="./changelog.html">Changelog</a>
-      <span
-        >SSIM.js · <a href="./guide.html">Developer guide</a> ·
-        <a href="./research.html">Research</a></span
-      ><a href="./COMPARATOR-LICENSE.md"
-        >Comparator attribution · @blazediff/ssim 2.0.0</a
-      >
+    <footer class="band site-footer">
+      <div class="wrap">
+        <span
+          >SSIM.js. Structural image similarity for JavaScript. MIT
+          license.</span
+        >
+        <nav aria-label="Footer">
+          <a href="./docs/Migration.html">Upgrade guide</a
+          ><a href="./changelog.html">Changelog</a
+          ><a href="./guide.html">Guide</a><a href="./research.html">Research</a
+          ><a href="./COMPARATOR-LICENSE.md">Licenses of compared libraries</a>
+        </nav>
+      </div>
     </footer>
     <script type="module" src="./app.mjs"></script>
+    <script type="module" src="./explorer.mjs"></script>
+    <script type="module" src="./speed.mjs"></script>
   </body>
 </html>

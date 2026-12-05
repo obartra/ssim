@@ -2,8 +2,8 @@
 
 ## Which version does this guide describe?
 
-SSIM.js 5.0.1. Gaussian is the default; Weber is the only alternative. See [Migration](Migration.md) for score changes and
-`legacy/v3` for the previous release line.
+SSIM.js 5. Gaussian is the default and Weber is the alternative. If you are
+upgrading, read the [upgrade guide](Migration.md).
 
 ## What input does SSIM.js accept?
 
@@ -18,34 +18,22 @@ handling and dimensions to both images. The library does not align or resize the
 
 ## Which algorithm should I choose?
 
-| Goal                                          | Selection            |
-| --------------------------------------------- | -------------------- |
-| Reproduce the authors' Gaussian reference     | Default `ssim(a, b)` |
-| Keep the existing 3.5.0 default configuration | `{ ssim: 'weber' }`  |
+| Goal                                                       | Selection            |
+| ---------------------------------------------------------- | -------------------- |
+| Match the authors' published scores                        | Default `ssim(a, b)` |
+| Spend less time per comparison and accept different scores | `{ ssim: 'weber' }`  |
 
-The names `original` and `fast` describe implementation history. They do not give
-stronger author-reference fidelity than `gaussian`. See [Algorithms](Algorithms.md)
-and [Reference fidelity](Reference-fidelity.md) for exact configuration differences.
-
-## Why does original differ from the authors' published scores?
-
-The historical port/recreation uses a different sampling origin for even-sized
-averaging windows and rounded grayscale coefficients. The new Gaussian profile
-corrects both. It matches all 1,167 published LIVE/IVC records within 8.18e-14 in
-the recorded run, and reproduces their reported rank correlations. This does not
-show that the authors' published data were inconsistent.
-
-The old `fast` and `original` profiles were removed in 5.0.1. Switching to `gaussian`
-can change scores by up to about 0.047 on LIVE and 0.122 on IVC; review application
-thresholds when switching. A matching decoded image/configuration is necessary
-for meaningful comparisons across implementations.
+Weber takes 35% of Gaussian's time and its scores differ from the published ones
+by 0.024 on average. [Algorithms](Algorithms.md) has the full figures, including
+agreement with human ratings; [Reference fidelity](Reference-fidelity.md) has the
+exact configuration.
 
 ## Does the npm package include an image-file CLI?
 
 No image-loading CLI is exposed by the current package manifest. Use the runnable
 Node file example in [Node and browsers](Node-and-Browsers.md). The repository's
 `research` and validation commands are development/reproduction tools, not a
-replacement public image-loading API. Old wiki path/CLI examples are historical.
+replacement public image-loading API.
 
 ## Where is the local map?
 
@@ -73,8 +61,8 @@ buffers directly. SSIM answers a structural-similarity question.
 ## Does mssim mean multi-scale SSIM?
 
 No. The result field `mssim` is the **mean of local SSIM scores**. It is not MS-SSIM,
-the distinct multi-scale algorithm. Historical MS-SSIM/IW-SSIM research files in
-this repository do not add those algorithms to the public runtime API.
+the distinct multi-scale algorithm. The MS-SSIM and IW-SSIM research files in
+this repository do not add those algorithms to the runtime API.
 
 ## Does maxSize cap both image dimensions?
 
@@ -94,8 +82,7 @@ even sizes. See [Usage](Usage.md) for validation rules.
 First compare decoded RGBA bytes, then package version, profile, grayscale,
 downsampling and window settings. Color management, orientation and alpha
 compositing can change the inputs. Sharing a decoded fixture isolates the library
-from decoder differences. Historical Octave decoder warnings are additional
-possible input differences, not an explanation for every reference discrepancy.
+from decoder differences.
 
 ## Is WASM or a native executable required?
 

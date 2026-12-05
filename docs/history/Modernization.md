@@ -3,7 +3,7 @@
 The current version is `ssim.js@5.0.0`. The
 5.x version covers the new runtime floor, retired AMD/ES5 support, export map,
 input validation, and corrected large-window Weber overflow. See
-[Migration](Migration.md) for the contract and [Release](Release.md) for the
+[Migration](../Migration.md) for the contract and [Release](../Release.md) for the
 publishing procedure. Earlier measurement counts below describe their recorded milestones;
 [Release status](Release-status.md) records the current verification.
 
@@ -16,8 +16,8 @@ integer conversion has an aligned little-endian path and a portable byte fallbac
 Five rolling column moments use O(width) space. Gaussian variants compute the
 five weighted moments directly; the separable version uses a row ring. Bezkrovny
 avoids per-window crops. The unused MATLAB emulation layer and its helper-only
-tests are removed. See [Algorithms](Algorithms.md) for the equations and
-[Dependencies](Dependencies.md) for the cleanup and tooling audit.
+tests are removed. See [Algorithms](../Algorithms.md) for the equations and
+[Dependencies](../Dependencies.md) for the cleanup and tooling audit.
 
 Weber preserves fixed-point moment quantization while using compensated row pooling
 and a single denominator product. Compatibility is checked to 1e-12, with measured
@@ -33,11 +33,11 @@ comparison. Bezkrovny retains partial-window and 1x1 support.
 The JavaScript benchmark compares the rolling implementation with npm 3.5.0 and,
 optionally, a previous local ESM candidate. At 1024x768, moment buffers are 40,960
 bytes rather than the previous fused prefix kernel's 31,529,000 bytes, a 99.87%
-reduction in that allocation alone. See [Performance](Performance.md) for measured
+reduction in that allocation alone. See [Performance](../Performance.md) for measured
 timings and the limits of these host-specific results. An opt-in
 WASM implementation and temporary Go executable were measured end to end and
 excluded because they did not justify their cost. There is no native executable
-or WASM runtime in the package. See [Performance](Performance.md) for evidence.
+or WASM runtime in the package. See [Performance](../Performance.md) for evidence.
 
 ## Tooling and package
 
@@ -55,7 +55,7 @@ or WASM runtime in the package. See [Performance](Performance.md) for evidence.
   Canvas is a development-only decoder for historical fixtures.
 - An exact copy of the existing individual CLA, historical signing evidence, and
   default-local setup tooling for a required App-bound contributor check. See
-  [Contributors](Contributors.md) for automation and owner activation.
+  [Contributors](../Contributors.md) for automation and owner activation.
 - A supported research CLI replaces obsolete JS generation commands. It converts
   historical CSV and scores LIVE images with explicit paths and recorded settings.
   Historical MATLAB/Octave scripts and plots retain their provenance.
@@ -75,11 +75,11 @@ author-profile configurations across five loading paths, ESM/CJS declaration
 consumers, invalid inputs, and
 independent 181/182/256-window overflow checks. All six ESM/script browser checks
 pass in Chromium, Firefox, and WebKit. Local WebKit uses temporary user-space
-libraries; [Validation](Validation.md) documents this environment setup and the
+libraries; [Validation](../Validation.md) documents this environment setup and the
 historical environment limits. Actual Safari and hosted Windows/macOS CI now pass
 for the release commit. Current and previous
 Chrome, Edge, and Firefox vendor builds also pass; raw evidence is in
-[browser results](browser-results.json).
+[browser results](../browser-results.json).
 
 Eight scalar snapshots became ordinary assertions and two map snapshots became
 JSON fixtures without changing reference values. Previously dormant image loops
@@ -102,7 +102,7 @@ all nine hosted CI jobs passed. npm trusted publishing is configured for the
 manual release workflow and the `master`-only `npm` environment. The local release
 guard checks the exact version/tag and cannot publish by itself.
 
-The README now includes runnable examples and the [multi-library comparison](Comparison.md),
+The README now includes runnable examples and the [multi-library comparison](../Comparison.md),
 with isolated benchmark dependencies and explicit sampling/output differences.
 
 The broader follow-up uses contiguous row preparation and dedicated Gaussian hot
@@ -115,4 +115,4 @@ on all matched Node/browser cases, so no algorithm is deprecated.
 The author-reference follow-up adds an explicit `gaussian` profile, precise MATLAB
 luminance and scale alignment, published LIVE/IVC goldens, and independently
 reproduced subjective correlations. Its full reference gate is separate from
-legacy compatibility. See [Reference fidelity](Reference-fidelity.md).
+legacy compatibility. See [Reference fidelity](../Reference-fidelity.md).

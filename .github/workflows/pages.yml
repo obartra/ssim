@@ -19,9 +19,9 @@ jobs:
           cache: npm
           cache-dependency-path: |
             package-lock.json
-            benchmarks/competitors/package-lock.json
+            benchmarks/libraries/package-lock.json
       - run: npm ci
-      - run: npm ci --prefix benchmarks/competitors
+      - run: npm ci --prefix benchmarks/libraries
       - run: npm run site:build
       - run: npx playwright install --with-deps chromium
       - run: npm run test:site

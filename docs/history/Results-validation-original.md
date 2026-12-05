@@ -3,7 +3,7 @@
 Historical record from wiki commit `7bba898b4661a5c2788413fe7e8a12d1d38404d9`.
 The body below is preserved verbatim. Its speculation that the authors' code and
 published scores disagree is superseded: the new Gaussian profile reproduces all
-1,167 published LIVE/IVC records. See [current results](../Results-Validation.md).
+1,167 published LIVE/IVC records. See [current results](../Reference-fidelity.md).
 The old plots/statistics are not current validation evidence.
 
 ---

@@ -5,7 +5,7 @@
 **ssim.js@5.0.1 is published with the `latest` tag and npm provenance.**
 [PR #334](https://github.com/obartra/ssim/pull/334) keeps Gaussian and Weber,
 removes the three accidentally exposed historical algorithm selections, and adds
-[a consolidated v5 changelog](../CHANGELOG.md). The playground and documentation
+[a consolidated v5 changelog](../../CHANGELOG.md). The playground and documentation
 are live on [GitHub Pages](https://obartra.github.io/ssim/).
 
 The release is built from `cd8c8b5c1f6f8ea81d2d214aab217609eb62f0ba`.
@@ -89,8 +89,8 @@ and pinned browser comparators. Core ESM is 4.91 KiB gzip (11.70 KiB minified); 
   Edge and Firefox builds have earlier-bundle evidence; native WebDriver has 37 cases per build for that earlier bundle. Current-versus-historical fingerprints are recorded explicitly.
 - Workflow syntax, release guards, raw-evidence checks and local package inspection pass.
 
-[Reference fidelity](Reference-fidelity.md), [Validation](Validation.md) and
-[browser evidence](browser-results.json) define the exact scopes. WebKit is not
+[Reference fidelity](../Reference-fidelity.md), [Validation](../Validation.md) and
+[browser evidence](../browser-results.json) define the exact scopes. WebKit is not
 actual Safari. Hosted CI, Windows/macOS runtime jobs and actual Safari have not
 run remotely here.
 
@@ -104,7 +104,7 @@ run remotely here.
 | Prerelease publication                               | Local `npm whoami` returned `ENEEDAUTH`; trusted publisher not configured here                                                                           | Configure documented npm/GitHub controls and verify hosted gates before publishing `next` |
 | Actual Safari / hosted platforms                     | Linux executor; prepared hosted jobs have not run                                                                                                        | Run the macOS Safari and Windows/macOS package jobs after upstream activation             |
 
-See [Release](Release.md), [Contributors](Contributors.md) and
+See [Release](../Release.md), [Contributors](../Contributors.md) and
 [Setup access](Setup-access.md) for the prepared commands and configuration.
 No credentials or contributor signatures are supplied by these docs.
 

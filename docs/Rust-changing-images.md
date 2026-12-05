@@ -1,6 +1,6 @@
 # Rust comparison with changing images
 
-Measured 2026-11-29T22:17:59.913Z on AMD EPYC 9V74 80-Core Processor, v24.22.3, linux/x64. These are our own API measurements of @blazediff/ssim-native@6.2.1 and our current JavaScript/exact research implementations, not numbers copied from library authors. The pinned Rust native binding is required; its binary hash is recorded.
+Measured 2026-11-29T22:17:59.913Z on AMD EPYC 9V74 80-Core Processor, v24.22.3, linux/x64. These are the project’s own API measurements of @blazediff/ssim-native@6.2.1 and the current SSIM.js JavaScript/exact research implementations, not numbers copied from library authors. The pinned Rust native binding is required; its binary hash is recorded.
 
 ## Primary case: both images change
 
@@ -74,7 +74,7 @@ Three rounds use a fresh Node process per implementation/mode (60 processes, eac
 
 Every non-Rust implementation is checked against the current author-reference JavaScript score for every pair in the changing pools; the scores match bit for bit. Inputs are hashed before and after measurement. Raw sample medians and score-error aggregates are recomputed when producing this report. Source/binding hashes are checked before and after the run and again during report generation.
 
-The pinned Rust public Gaussian pipeline differs in preprocessing/numerics and is not claimed to return identical SSIM scores. In our separate full 1,167-record published-score run, its maximum author-score error is 0.1213, versus 8.17e-14 for our author profile. That is a reference-fidelity measurement, not a claim about the Rust language or universal perceptual quality. Independent centered-moment, negative-score and analytic constant-image tests complement the published-value checks.
+The pinned Rust public Gaussian pipeline differs in preprocessing/numerics and is not claimed to return identical SSIM scores. In the separate full 1,167-record published-score run, its maximum author-score error is 0.1213, versus 8.17e-14 for the SSIM.js author profile. That is a reference-fidelity measurement, not a claim about the Rust language or universal perceptual quality. Independent centered-moment, negative-score and analytic constant-image tests complement the published-value checks.
 
 ## Why 11×11 is specialized
 

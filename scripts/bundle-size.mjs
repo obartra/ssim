@@ -39,10 +39,17 @@ console.log(JSON.stringify(report, null, 2))
 
 const readme = await readFile('README.md', 'utf8')
 const core = sizes[0]
+const gzip = (core.gzipBytes / 1024).toFixed(2)
 await writeFile(
   'README.md',
-  readme.replace(
-    /<!-- BUNDLE_SIZE:START -->[\s\S]*?<!-- BUNDLE_SIZE:END -->/,
-    `<!-- BUNDLE_SIZE:START -->\n\n**${(core.gzipBytes / 1024).toFixed(2)} KiB gzip** / ${(core.minifiedBytes / 1024).toFixed(2)} KiB minified for the complete core ESM, with **zero runtime dependencies**.\n[Reproduce the measurement](docs/bundle-size.json).\n\n<!-- BUNDLE_SIZE:END -->`
-  )
+  readme
+    .replace(
+      /<!-- BUNDLE_SIZE:START -->[\s\S]*?<!-- BUNDLE_SIZE:END -->/,
+      `<!-- BUNDLE_SIZE:START -->\n\n**${gzip} KiB gzip.** The whole core, with no runtime dependencies. [See the measurement](docs/bundle-size.json).\n\n<!-- BUNDLE_SIZE:END -->`
+    )
+    // The header badge is static so it never depends on a third-party size service.
+    .replace(
+      /badge\/gzip-[\d.]+_KiB-141414" alt="[\d.]+ KiB gzip"/,
+      `badge/gzip-${gzip}_KiB-141414" alt="${gzip} KiB gzip"`
+    )
 )

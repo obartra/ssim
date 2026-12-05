@@ -145,7 +145,7 @@ for (const engine of browser.results)
     }
   }
 const decision = `Historical result: \`fast\` beat \`original\` on **${fastWins}/${main['ssim-gaussian'].length} Node fixtures** and **${browserWins}/${browserCases} matched browser cases** in these runs. This comparison predates the two-algorithm API: 5.0.1 removes both historical selections and keeps the optimized author-reference Gaussian profile plus Weber. Comparisons used matching odd windows; even-window geometry differed.`
-let text = await read('../../docs/All-mode-optimization.md')
+let text = await read('../../docs/history/All-mode-optimization.md')
 function section(id, body) {
   const start = `<!-- ${id}:START -->`,
     end = `<!-- ${id}:END -->`
@@ -161,7 +161,7 @@ section('ALL_MODE_BROWSER', browserTable)
 section('ALL_MODE_CANVAS', canvasTable)
 section('ALL_MODE_DECISION', decision)
 await writeFile(
-  new URL('../../docs/All-mode-optimization.md', import.meta.url),
+  new URL('../../docs/history/All-mode-optimization.md', import.meta.url),
   text
 )
 console.log('Refreshed all-mode study from matching full measurement tracks')

@@ -1,6 +1,6 @@
 {
   "name": "ssim.js",
-  "description": "Fast structural image similarity and local SSIM maps for Node.js and browsers",
+  "description": "Structural image similarity for JavaScript: SSIM scores and similarity maps for Node.js and browsers",
   "main": "dist/index.js",
   "version": "5.0.1",
   "scripts": {
@@ -19,6 +19,7 @@
     "contributors": "node scripts/setup-contributors.mjs",
     "test:safari": "node scripts/test-webdriver.mjs --browser safari",
     "test:webdriver": "node scripts/test-webdriver.mjs",
+    "benchmark:algorithms": "node scripts/compare-algorithms.mjs --output docs/benchmarks/algorithm-choice.json",
     "benchmark:compare": "node benchmarks/competitors/compare.mjs",
     "benchmark:report": "node benchmarks/competitors/report.mjs",
     "validate:corpus": "node scripts/validate-corpus.mjs",
@@ -29,9 +30,7 @@
     "validate:reference": "node scripts/validate-reference.mjs",
     "benchmark:report-reference": "node benchmarks/competitors/reference-report.mjs",
     "validate:conformance": "node scripts/validate-conformance.mjs",
-    "docs:check": "node scripts/wiki.mjs --sources-only && node --test --experimental-test-isolation=none scripts/wiki.test.mjs && npm run migration:check && node --test scripts/migration.test.mjs",
-    "wiki:sync": "node scripts/wiki.mjs --write",
-    "wiki:check": "node scripts/wiki.mjs --check",
+    "docs:check": "npm run migration:check && node --test scripts/migration.test.mjs",
     "demo:build": "npm run build && node scripts/build-demo.mjs",
     "dev": "node scripts/serve-demo.mjs",
     "bundle:size": "node scripts/bundle-size.mjs",
@@ -39,7 +38,8 @@
     "site:build": "npm run demo:build",
     "test:site": "node scripts/test-site.mjs",
     "migration:sync": "node scripts/migration.mjs --write",
-    "migration:check": "node scripts/migration.mjs"
+    "migration:check": "node scripts/migration.mjs",
+    "benchmark:libraries": "node scripts/compare-libraries.mjs --output docs/benchmarks/library-speed.json && prettier --write README.md docs/Comparison.md demo/research.md"
   },
   "repository": {
     "url": "https://github.com/obartra/ssim.git",
@@ -57,7 +57,10 @@
     "perceptual",
     "visual-regression",
     "typescript",
-    "browser"
+    "browser",
+    "image-comparison",
+    "image-quality",
+    "similarity-map"
   ],
   "author": "Oscar Bartra",
   "license": "MIT",
@@ -84,6 +87,7 @@
     "esbuild": "0.28.2",
     "eslint": "10.16.0",
     "globals": "17.14.0",
+    "highlight.js": "11.12.0",
     "marked": "18.4.0",
     "prettier": "3.10.1",
     "ssim-legacy": "npm:ssim.js@3.5.0",

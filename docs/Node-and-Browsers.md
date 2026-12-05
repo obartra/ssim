@@ -22,7 +22,7 @@ const pixels = await loadImage(fileInput.files[0])
 dimensions and releases temporary object URLs even when decoding fails. Image
 loading, Canvas extraction and CORS policy remain browser operations. For benchmark
 measurements, load both images first, then time only calls to the core `ssim` API.
-The [interactive demo](../demo/README.md) follows this protocol in a worker.
+The [playground](../demo/README.md) follows this protocol in a worker.
 
 ## Node.js
 
@@ -69,7 +69,7 @@ the explicit URL import below. Do not import a bare npm package name in a browse
 without a bundler or import map. Serve these files from the same site as your application.
 
 ```js
-// wiki-example: browser-module
+// example: browser-module
 import { ssim } from '/vendor/ssim/index.mjs'
 
 async function readPixels(url) {
@@ -116,7 +116,7 @@ is an object containing the function, rather than the named import above:
 Save the following as `/compare-worker.mjs`, with the same served bundle:
 
 ```js
-// wiki-example: worker
+// example: worker
 import { ssim } from '/vendor/ssim/index.mjs'
 
 self.onmessage = ({ data }) => {
@@ -131,7 +131,7 @@ self.onmessage = ({ data }) => {
 After loading `first` and `second` with `readPixels` above, run one comparison:
 
 ```js
-// wiki-example: worker-client
+// example: worker-client
 const worker = new Worker('/compare-worker.mjs', { type: 'module' })
 try {
   const result = await new Promise((resolve, reject) => {
