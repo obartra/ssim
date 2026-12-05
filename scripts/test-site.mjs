@@ -110,6 +110,8 @@ try {
     '/guide.html',
     '/research.html',
     '/docs/Usage.html',
+    '/docs/Migration.html',
+    '/changelog.html',
   ]) {
     await page.goto('http://127.0.0.1:4179' + path)
     await page.setViewportSize({ width: 390, height: 844 })
@@ -137,6 +139,17 @@ try {
         fullPage: true,
       })
   }
+  await page.goto('http://127.0.0.1:4179/guide.html')
+  await page
+    .locator('article')
+    .getByRole('link', { name: 'upgrade guide', exact: true })
+    .click()
+  assert.equal(await page.locator('h1').textContent(), 'Upgrade SSIM.js')
+  await page
+    .getByRole('link', { name: 'Changes in this release', exact: true })
+    .first()
+    .click()
+  assert(page.url().includes('/changelog.html#'))
   assert.deepEqual(errors, [])
   console.log(
     `Site passed: ${pages.length} pages and local anchors; comparison, presets, upload, benchmark/export, mobile layouts`

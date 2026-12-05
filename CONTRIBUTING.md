@@ -60,7 +60,7 @@ Use conventional commits if useful to reviewers; there is no required commit CLI
 Update the site and repository guides together. Publishing is a deliberate release:
 review a version bump, run the full checks, inspect `npm pack --dry-run`, and configure
 npm trusted publishing/provenance in a protected release job before publishing.
-The release manifest is 5.0.0. Publication uses the manually dispatched release workflow.
+Publication uses the manually dispatched release workflow and the version in `package.json`.
 
 Test files and helpers live under `spec/package.json` with `type: module`. Runtime
 imports use explicit extensions; type-only imports use `import type`. Tests import
@@ -127,3 +127,21 @@ bodies remain available. Do not edit the preserved archive text.
 
 The browser suite executes the marked module/worker snippets in
 `docs/Node-and-Browsers.md`; keep those examples runnable.
+
+## Keep release and migration notes together
+
+Every release in `CHANGELOG.md` needs one `### Migration` section: give actionable
+upgrade steps and examples, or explicitly write `No migration required.` when
+there is nothing for consumers to do. Use absolute URLs for links inside these
+shared sections so they work in both the root changelog and the generated guide.
+An optional `## Unreleased` entry follows the same rule.
+
+Edit the changelog, then run `npm run migration:sync`. This generates
+`docs/Migration.md`; do not edit the generated guide directly. Run `npm run docs:check`
+before committing both files. The newest numbered changelog release must match
+`package.json`. CI, site builds and the publishing workflow reject missing notes,
+duplicate releases, version mismatches or stale generated guidance.
+
+Reviewers must still judge whether migration instructions cover the actual API
+changes: automation guarantees the shared text stays in sync, not that prose is
+complete or correct.

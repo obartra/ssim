@@ -81,7 +81,7 @@ Read the [migration guide](https://obartra.github.io/ssim/docs/Migration.html) b
 
 ## Explore
 
-[Developer guide](https://obartra.github.io/ssim/guide.html) · [API & options](https://obartra.github.io/ssim/docs/Usage.html) · [Algorithms](https://obartra.github.io/ssim/docs/Algorithms.html) · [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md)
+[Developer guide](https://obartra.github.io/ssim/guide.html) · [API & options](https://obartra.github.io/ssim/docs/Usage.html) · [Algorithms](https://obartra.github.io/ssim/docs/Algorithms.html) · [Upgrade guide](https://obartra.github.io/ssim/docs/Migration.html) · [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md)
 
 Based on [Wang et al. (2004)](https://ece.uwaterloo.ca/~z70wang/research/ssim/).
 [MIT](LICENSE) · [Acknowledgements and third-party licenses](LICENSES).

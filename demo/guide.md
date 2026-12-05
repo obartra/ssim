@@ -4,6 +4,8 @@ SSIM.js compares the structure of aligned images. Use it to measure compression 
 
 <div class="callout">New to SSIM? <a href="./#intro">Try the visual introduction</a>, then compare the included samples in the playground. Your images stay in your browser.</div>
 
+**Already using SSIM.js?** Start with the [upgrade guide](docs/Migration.md) for before/after examples and release-specific steps.
+
 ## Install
 
 ```sh
