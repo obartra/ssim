@@ -1,9 +1,10 @@
 # SSIM.js
 
-**The original SSIM authors’ results. Fast JavaScript.**
+**Reference-faithful image comparison for JavaScript.**
 
-Compare two images with one call. Get a structural similarity score and, when requested, a map of
-local differences, in Node.js or the browser.
+Measure structural changes from compression or image processing, inspect local
+screenshot differences, and verify aligned image candidates. Get a similarity
+score with one call and request a local map when needed, in Node.js or the browser.
 
 - **Reference faithful by default:** Gaussian SSIM with MATLAB-compatible luminance and scale alignment.
 - **Zero runtime dependencies.** No native binary or WASM startup.
@@ -17,6 +18,9 @@ local differences, in Node.js or the browser.
 <!-- BUNDLE_SIZE:END -->
 
 [Quick start](#quick-start) · [Image files](#compare-image-files) · [Browser loading](#load-images-in-a-browser) · [Applications](#applications) · [Interactive demo](demo/README.md) · [Performance](#performance) · [API](docs/Usage.md)
+
+Upgrading from v3? Read the [migration guide](docs/Migration.md): the default
+algorithm changes to Gaussian SSIM and local maps require `{ map: true }`.
 
 ## Quick start
 
@@ -141,8 +145,7 @@ LIVE/IVC results. Scientific golden values are preserved.
 
 The author Gaussian profile matches all **1,167 published LIVE/IVC scores** with
 maximum mean-score error **8.17e-14**, and reproduces the authors' human-rating
-rank correlations. It was **2.20–4.99× faster** than the tested BlazeDiff JavaScript
-Gaussian path on **7/7 benchmark fixtures**. See the study for configurations and limits.
+rank correlations. See the study for configurations and limits.
 
 <!-- REFERENCE_SUMMARY:END -->
 
@@ -154,51 +157,49 @@ SSIM does not imply the best possible predictor of human preference on every dat
 
 <!-- AUTHOR_PERFORMANCE:START -->
 
-Default Gaussian SSIM, including normal preparation and score calculation:
+JavaScript Gaussian SSIM, including normal preparation and score calculation:
 
-| Implementation               | 256×256 noise | 1024×768 local edit | 1920×1080 local edit |
-| ---------------------------- | ------------: | ------------------: | -------------------: |
-| SSIM.js default · score only |       4.34 ms |            11.89 ms |             24.76 ms |
-| BlazeDiff JS · score only    |      10.01 ms |            44.41 ms |            122.68 ms |
-| BlazeDiff Rust · score only  |       0.77 ms |             6.00 ms |             18.87 ms |
+| Implementation | 256×256 noise | 1024×768 local edit | 1920×1080 local edit |
+| --- | ---: | ---: | ---: |
+| SSIM.js default · score only | 4.34 ms | 11.89 ms | 24.76 ms |
+| BlazeDiff JS · score only | 10.01 ms | 44.41 ms | 122.68 ms |
 
-Same decoded RGBA inputs; preprocessing, numerical precision and returned output differ.
-Accuracy is validated independently against published scores, not inferred from speed.
+The current default is **2.14–4.96× faster** than the measured BlazeDiff JS Gaussian path across all seven fixtures.
+See the recorded configurations and workload limits below.
 
 <!-- AUTHOR_PERFORMANCE:END -->
 
-The default Gaussian path uses separable filtering and symmetric taps with Float64
-moments. Every Gaussian tap is retained. The local map is opt-in. Loading, imports and startup are excluded
-from comparisons; normal preparation, score calculation and returned maps are included.
+![JavaScript Gaussian SSIM timings](docs/assets/comparison-js.svg)
 
-For box-window comparisons, select `{ ssim: 'weber' }` explicitly:
+These are our own three-round measurements on seven fixtures, using warm,
+repeated decoded-RGBA calls. Both rows return scores without maps; ordinary
+preparation and allocations are timed. Imports, decoding and initialization are
+excluded. Preprocessing and numerical choices differ, so these are complete API
+measurements rather than assertions of identical scores.
+
+The default Gaussian path uses separable filtering and symmetric taps with Float64
+moments. Every Gaussian tap is retained; the local map is opt-in.
 
 <!-- COMPARISON:START -->
 
-Full-resolution, dense 11×11 box windows (stride 1, mean pooling):
+The broader JavaScript comparison separates three metric families:
 
-| Implementation                      | 256×256 dense changes | 1024×768 local edit | 1920×1080 local edit |
-| ----------------------------------- | --------------------: | ------------------: | -------------------: |
-| SSIM.js Weber · numeric map         |               1.41 ms |            16.44 ms |             43.32 ms |
-| BlazeDiff JS · score only           |               2.59 ms |            34.57 ms |             94.42 ms |
-| BlazeDiff native Rust · Float32 map |               0.95 ms |            13.75 ms |             55.56 ms |
+| Family | JavaScript implementations measured | Output / work |
+| --- | --- | --- |
+| Gaussian SSIM | SSIM.js, BlazeDiff JS | Dense weighted windows; default score-only calls above |
+| Uniform / block SSIM | SSIM.js Weber/Bezkrovny, ssim-grey, 4bitlabs, image-ssim, BlazeDiff JS box variants | Dense or non-overlapping windows; maps and pooling differ |
+| Pixel differences | pixelmatch, BlazeDiff core | Thresholded color-difference counts and anti-alias handling |
 
-![Dense SSIM timings for SSIM.js, BlazeDiff JS and native Rust](docs/assets/comparison.svg)
-
-SSIM.js had lower median latency than the tested BlazeDiff JS dense-box path on **7/7 fixtures** (45–66% less time on those wins).
-Native Rust was faster than SSIM.js on **5/7 dense comparisons**.
-These paths differ in numerical details and returned output; this measures throughput, not equal scores or perceptual quality.
-
-With explicit Weber settings and mean scores within 1e-12, SSIM.js was **10.2–20.1× faster than ssim.js 3.5.0** across these 7 fixtures.
-Decoded RGBA on one shared linux/x64 host with Node v24.22.3; imports and decoding are excluded.
+Fewer windows or a pixel count changes the comparison contract. Compare timings within the required task, and evaluate detection quality separately.
 
 <!-- COMPARISON:END -->
 
-These box-window results are a different SSIM configuration from the Gaussian default.
-[Reproduce the benchmark](docs/Comparison.md), or [run the interactive demo](demo/README.md)
-with Einstein samples or your own images. The demo exports raw measurements and
-compares the same decoded pixels across all profiles and pinned browser comparators.
-Native Rust can be faster; measured results do not establish a universal fastest-library claim.
+[Full JavaScript results and benchmark protocol](docs/Comparison.md) cover all seven
+fixtures and explain the different algorithms. [Application measurements](docs/Applications.md)
+report defect detection, false alarms and compression tradeoffs separately from speed.
+Changing-image/reference-reuse workloads, startup, memory and browser measurements
+have their own scopes; a repeated-pair Node result is not a universal speed guarantee.
+[Run the interactive demo](demo/README.md) with Einstein samples or your own images.
 
 ## Choose a profile
 
@@ -225,8 +226,8 @@ See [Migration](docs/Migration.md).
 ## Choose the right tool
 
 Use SSIM.js for Gaussian reference fidelity and numeric local maps across Node and
-browsers. [BlazeDiff SSIM](https://github.com/teimurjan/blazediff) also offers MS-SSIM,
-alternative pooling and native Rust acceleration. [@4bitlabs/ssim](https://github.com/32bitkid/4bitlabs.ssim)
+browsers. [BlazeDiff SSIM](https://github.com/teimurjan/blazediff) also offers MS-SSIM
+and alternative pooling choices. [@4bitlabs/ssim](https://github.com/32bitkid/4bitlabs.ssim)
 offers sparse windows and reference reuse. [pixelmatch](https://github.com/mapbox/pixelmatch)
 counts changed pixels instead. Their scores and workloads differ; see [Comparison](docs/Comparison.md).
 

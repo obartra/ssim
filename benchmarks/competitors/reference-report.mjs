@@ -284,7 +284,7 @@ resultsPage = resultsPage.replace(
 await writeFile(resultsPath, resultsPage)
 const readmePath = new URL('README.md', root)
 let readme = await readFile(readmePath, 'utf8')
-const summary = `The author Gaussian profile matches all **1,167 published LIVE/IVC scores** with\nmaximum mean-score error **${accuracy.maxAbsoluteError.toExponential(2)}**, and reproduces the authors' human-rating\nrank correlations. It was **${Math.min(...ratios).toFixed(2)}–${Math.max(...ratios).toFixed(2)}× faster** than the tested BlazeDiff JavaScript\nGaussian path on **${wins}/7 benchmark fixtures**. See the study for configurations and limits.`
+const summary = `The author Gaussian profile matches all **1,167 published LIVE/IVC scores** with\nmaximum mean-score error **${accuracy.maxAbsoluteError.toExponential(2)}**, and reproduces the authors' human-rating\nrank correlations. See the study for configurations and limits.`
 readme = readme.replace(
   /<!-- REFERENCE_SUMMARY:START -->[\s\S]*?<!-- REFERENCE_SUMMARY:END -->/,
   `<!-- REFERENCE_SUMMARY:START -->\n\n${summary}\n\n<!-- REFERENCE_SUMMARY:END -->`

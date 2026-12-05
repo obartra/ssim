@@ -1,17 +1,24 @@
 """Render the recorded dense SSIM measurements; requires matplotlib."""
 import json
+import argparse
 from pathlib import Path
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 
 root = Path(__file__).resolve().parent.parent
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument('--readme-js', action='store_true', help='Render the JavaScript-only default Gaussian README comparison')
+args = parser.parse_args()
 report = json.loads((root / 'docs/benchmarks/comparison-node24.json').read_text())
 rows = {row['adapter']: {v['fixture']: v for v in row['results']} for row in report['summary']}
 libraries = [('native-dense', 'BlazeDiff native (Rust)', '#8b7ac7'),
              ('ssim-dense', 'SSIM.js Weber', '#126bba'),
              ('blaze-dense', 'BlazeDiff SSIM (JS)', '#8595a5')]
 libraries = [row for row in libraries if row[0] in rows]
+if args.readme_js:
+    libraries = [('ssim-default', 'SSIM.js default (JS)', '#126bba'),
+                 ('blaze-gaussian', 'BlazeDiff Gaussian (JS)', '#8595a5')]
 fixtures = [('noise-256', '256 × 256\nDense changes'),
             ('ui-1024', '1024 × 768\nLocal UI edit'),
             ('ui-1080p', '1920 × 1080\nLocal UI edit')]
@@ -33,14 +40,17 @@ for ax, (fixture, title) in zip(axes, fixtures):
     for y, time in enumerate(times):
         ax.text(time + max(times)*.035, y, f'{time:.2f}', va='center', fontsize=10)
 axes[0].invert_yaxis()
-fig.suptitle('Dense box-window SSIM • lower time is better', x=.55, y=.99,
+title = 'JavaScript Gaussian SSIM • lower time is better' if args.readme_js else 'Dense box-window SSIM • lower time is better'
+fig.suptitle(title, x=.55, y=.99,
              fontsize=14, weight='bold', color='#162c42')
-fig.text(.55, .015, f"{report['environment']['node']} · decoded RGBA · 3 rounds · full resolution · window 11 / stride 1\nOutput types and numerical methods differ; see the comparison report.",
+caption = 'score only · repeated pairs · Gaussian window 11' if args.readme_js else 'full resolution · window 11 / stride 1'
+details = 'Public preprocessing/numerical pipelines differ; see the comparison report.' if args.readme_js else 'Output types and numerical methods differ; see the comparison report.'
+fig.text(.55, .015, f"{report['environment']['node']} · decoded RGBA · 3 rounds · {caption}\n{details}",
          ha='center', va='bottom', fontsize=8, color='#506377')
 fig.tight_layout(rect=[0, .13, 1, .91], w_pad=2)
-fig.savefig(root / 'docs/assets/comparison.svg',
-            metadata={'Date': report['date'], 'Title': 'Dense SSIM timings: SSIM.js, BlazeDiff JS and native Rust',
-                      'Description': 'Full-resolution box-window comparisons on three shared fixtures; lower time is better. Exact methods and raw samples are in docs/Comparison.md.'})
-svg = root / 'docs/assets/comparison.svg'
+svg = root / ('docs/assets/comparison-js.svg' if args.readme_js else 'docs/assets/comparison.svg')
+fig.savefig(svg,
+            metadata={'Date': report['date'], 'Title': title,
+                      'Description': 'Recorded public API timings on three shared fixtures; lower time is better. Exact methods, outputs and raw samples are in docs/Comparison.md.'})
 svg.write_text('\n'.join(line.rstrip() for line in svg.read_text().splitlines()) + '\n')
 plt.close(fig)

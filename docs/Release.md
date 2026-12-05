@@ -1,9 +1,7 @@
-# Local release readiness
+# Releasing SSIM.js
 
-The current candidate is `ssim.js@4.0.0-next.0`. Nothing has been pushed or published.
-The repository was archived at the recorded review. Upstream changes require
-owner activation; the integration returned HTTP 403 for unarchiving. Work currently
-remains local. See [Release status](Release-status.md).
+The release version is `ssim.js@4.0.0`. The repository was unarchived on
+2026-12-05. See [Release status](Release-status.md) for publication and verification status.
 
 The normal CI workflow is read-only and cannot publish. A separate
 `.github/workflows/release.yml` is prepared for explicit manual dispatch only.
@@ -21,7 +19,7 @@ See [npm trusted publishing](https://docs.npmjs.com/trusted-publishers/).
 A pure local dry check performs no network operation or publication:
 
 ```sh
-RELEASE_VERSION=4.0.0-next.0 RELEASE_TAG=next npm run release:check
+RELEASE_VERSION=4.0.0 RELEASE_TAG=latest npm run release:check
 npm pack --dry-run
 ```
 
@@ -33,9 +31,9 @@ Review the manifest/version, package contents, source maps, CJS/ESM declarations
 third-party notices, performance/validation reports, and migration notes before
 committing a release version. Run the full checks in [Validation](Validation.md),
 including hosted Node 22/24/26 and Windows/macOS CI and actual Safari validation.
-Current and previous Chrome/Edge/Firefox vendor releases pass locally. The proposed
-4.x release preserves call/result/default behavior except for documented validation,
-platform/import changes, and the independently verified Weber overflow correction.
+Current and previous Chrome/Edge/Firefox vendor releases pass locally. Version 4 changes the default to author-reference Gaussian SSIM and returns a score
+without a map unless `{ map: true }` is requested. It also changes validation,
+platform/import support, and corrects Weber overflow. See [Migration](Migration.md).
 
 Contributor acceptance also has a prepared, separate owner setup. Retain the
 existing CLA and signatures, verify the hosted App signing flow, and enable its
@@ -46,17 +44,13 @@ This branch contains no WASM implementation or native executable. Both were meas
 and rejected for this release; the default remains synchronous, dependency-free JS.
 The temporary Go compiler/probe and local browser libraries are not package artifacts.
 
-## Protected environment template
+## Release environment
 
-`.github/release-environment.json` proposes the GitHub `npm` environment with
-`obartra` (user ID 3877773) as its required reviewer. Self-review is permitted so the
-single maintainer can approve a release they manually dispatched. A custom branch
-policy in `.github/release-branch-policy.json` allows the `master` branch only; the
-workflow independently requires the repository's default branch. No npm token is
-stored in either file.
+The `npm` environment is restricted to the `master` branch. The release workflow
+also checks that it is running on the default branch and requires an explicit
+version and distribution tag. Configure npm trusted publishing for `obartra/ssim`,
+workflow `release.yml`, environment `npm`, before dispatching it.
 
-Automatic approval review rejected applying this policy without explicit owner
-approval of those exact release controls. The files remain local templates. They
-have not created or modified an environment. An owner can review/apply them through
-the normal GitHub environment controls or authenticated administration API after
-approving the policy. Existing GitHub Pages settings remain untouched.
+The optional reviewer template in `.github/release-environment.json` adds `obartra`
+as a reviewer with self-review allowed. A required reviewer causes a dispatched
+release to wait for approval in GitHub before its checks and publication run.

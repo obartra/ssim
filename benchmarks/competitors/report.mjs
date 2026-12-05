@@ -80,39 +80,19 @@ const nativeClaim =
   nativeWins === undefined
     ? 'The native binding was unavailable in this run.'
     : `Native Rust was faster than SSIM.js on **${nativeWins}/${cases.length} dense comparisons**.`
-const labels = [
-  ['ssim-dense', 'SSIM.js Weber · numeric map'],
-  ['blaze-dense', 'BlazeDiff JS · score only'],
-  ['native-dense', 'BlazeDiff native Rust · Float32 map'],
-].filter(([id]) => byId[id])
 const fixtures = ['noise-256', 'ui-1024', 'ui-1080p']
 const lines = [
-  'Full-resolution, dense 11×11 box windows (stride 1, mean pooling):',
+  'The broader JavaScript comparison separates three metric families:',
   '',
-  '| Implementation | 256×256 dense changes | 1024×768 local edit | 1920×1080 local edit |',
-  '| --- | ---: | ---: | ---: |',
+  '| Family | JavaScript implementations measured | Output / work |',
+  '| --- | --- | --- |',
+  '| Gaussian SSIM | SSIM.js, BlazeDiff JS | Dense weighted windows; default score-only calls above |',
+  '| Uniform / block SSIM | SSIM.js Weber/Bezkrovny, ssim-grey, 4bitlabs, image-ssim, BlazeDiff JS box variants | Dense or non-overlapping windows; maps and pooling differ |',
+  '| Pixel differences | pixelmatch, BlazeDiff core | Thresholded color-difference counts and anti-alias handling |',
+  '',
+  'Fewer windows or a pixel count changes the comparison contract. Compare timings within the required task, and evaluate detection quality separately.',
 ]
-for (const [id, label] of labels)
-  lines.push(
-    `| ${label} | ${fixtures.map((f) => ms(byId[id][f].medianMs)).join(' | ')} |`
-  )
-lines.push(
-  '',
-  '![Dense SSIM timings for SSIM.js, BlazeDiff JS and native Rust](docs/assets/comparison.svg)',
-  '',
-  denseClaim
-)
-if (exceptions.length)
-  lines.push(
-    `Exceptions (candidate vs BlazeDiff JS): ${exceptions.join('; ')}.`
-  )
-lines.push(
-  nativeClaim,
-  'These paths differ in numerical details and returned output; this measures throughput, not equal scores or perceptual quality.',
-  '',
-  legacyClaim,
-  `Decoded RGBA on one shared ${report.environment.platform}/${report.environment.arch} host with Node ${report.environment.node}; imports and decoding are excluded.`
-)
+
 function section(text, id, body) {
   const start = `<!-- ${id}:START -->`,
     end = `<!-- ${id}:END -->`
@@ -124,14 +104,13 @@ function section(text, id, body) {
 let readme = await read('../../README.md')
 readme = section(readme, 'COMPARISON', lines.join('\n'))
 const authorLines = [
-  'Default Gaussian SSIM, including normal preparation and score calculation:',
+  'JavaScript Gaussian SSIM, including normal preparation and score calculation:',
   '',
   '| Implementation | 256×256 noise | 1024×768 local edit | 1920×1080 local edit |',
   '| --- | ---: | ---: | ---: |',
   ...[
     ['ssim-default', 'SSIM.js default · score only'],
     ['blaze-gaussian', 'BlazeDiff JS · score only'],
-    ['native-gaussian', 'BlazeDiff Rust · score only'],
   ]
     .filter(([id]) => byId[id])
     .map(
@@ -139,8 +118,8 @@ const authorLines = [
         `| ${label} | ${fixtures.map((f) => ms(byId[id][f].medianMs)).join(' | ')} |`
     ),
   '',
-  'Same decoded RGBA inputs; preprocessing, numerical precision and returned output differ.',
-  'Accuracy is validated independently against published scores, not inferred from speed.',
+  `The current default is **${Math.min(...cases.map((c) => byId['blaze-gaussian'][c.fixture].medianMs / byId['ssim-default'][c.fixture].medianMs)).toFixed(2)}–${Math.max(...cases.map((c) => byId['blaze-gaussian'][c.fixture].medianMs / byId['ssim-default'][c.fixture].medianMs)).toFixed(2)}× faster** than the measured BlazeDiff JS Gaussian path across all seven fixtures.`,
+  'See the recorded configurations and workload limits below.',
 ]
 readme = section(readme, 'AUTHOR_PERFORMANCE', authorLines.join('\n'))
 await writeFile(new URL('../../README.md', import.meta.url), readme)

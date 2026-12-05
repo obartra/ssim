@@ -8,6 +8,32 @@ It reports native alternatives and faster pixel-count paths alongside SSIM.js.
 scalar/SIMD Canvas APIs, both grayscale conversions, and paired per-mode timings.
 SSIM.js is not the fastest implementation across all workloads.
 
+The README presents JavaScript comparisons for the library's Node/browser audience.
+Its headline compares the current Gaussian default with the tested JavaScript
+Gaussian peer, both score-only. This detailed report retains additional algorithms
+and native measurements for engineering research. A native binding exposed through
+an npm API belongs to a different deployment category from a pure JavaScript implementation.
+
+## What a useful comparison should include
+
+| Question | Evidence to report | Current coverage |
+| --- | --- | --- |
+| How fast is the task? | Complete decoded-input latency, output type, distributions and runtime/device | Three-round Node repeated-pair results below; browser results have separate snapshots |
+| What happens with new images? | Changing both inputs, stable reference with changing comparisons, repeated-pair control; count required reference setup | Separate [changing-image study](Rust-changing-images.md); not a full changing-image run of every JS peer |
+| What does deployment cost? | Minified/gzip size, runtime dependencies, initialization, copying and peak memory | [Our core size](bundle-size.json) and zero dependencies measured; comparative startup/peak-memory/bundle costs remain unmeasured |
+| Is it faithful SSIM? | Local weights, stride, scale, preprocessing, pooling, precision, published and analytical references | [Reference fidelity](Reference-fidelity.md); speed alone does not establish equivalence |
+| Does it detect the intended problem? | Held-out misses/false alarms, localization, human-rating agreement or duplicate acceptance errors | [Controlled applications](Applications.md) and LIVE/IVC ratings; real-site defects and hard duplicate negatives remain future work |
+
+Keep Gaussian SSIM, dense uniform windows, sparse blocks and thresholded pixel
+counts in distinct comparison families. A no-map fast path answers a different
+output requirement from a requested local map; publish each output contract
+explicitly. For user-facing performance claims, match score-only APIs when available.
+The recorded full-map rows remain useful for consumers who need maps and are
+identified as such. Cold imports, decoding, DOM/Canvas readback, native/WASM setup,
+transfer and warmed comparison should be measured separately before making
+end-to-end application claims. The application probes are quality experiments,
+not a cross-library throughput ranking between raw and encoded-image APIs.
+
 For current score-only JavaScript versus exact SIMD research and native Rust,
 see the separate [changing-image comparison](Rust-changing-images.md). It measures
 both images changing, a stable reference, repeated pairs and rotating buffers with

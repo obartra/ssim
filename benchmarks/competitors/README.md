@@ -8,7 +8,8 @@ npm run build
 npm ci --prefix benchmarks/competitors
 npm run benchmark:compare -- --output docs/benchmarks/comparison-node24.json
 npm run benchmark:report
-# With matplotlib installed:
+# With matplotlib installed (README JavaScript chart, then detailed dense chart):
+python scripts/plot-comparison.py --readme-js
 python scripts/plot-comparison.py
 ```
 
@@ -33,9 +34,12 @@ dense boxes; sparse windows, CoV pooling, and pixel counts are distinct too.
 `benchmark:report` rejects quick or stale-bundle data and refreshes the measured
 README/report sections. Regenerate the chart too before committing new results.
 
-Both candidate Gaussian modes are included alongside default/dense Weber and
-Bezkrovny. They return maps; the external JS/native Gaussian adapters return only
-scores. The report fingerprints the bundle, lockfile, adapters, fixture generator,
+The current author-Gaussian default row returns only a score; explicitly mapped
+author/legacy Gaussian modes are included alongside Weber and Bezkrovny. Outputs
+are labeled; the external JS/native Gaussian adapters return only scores.
+The README presents JavaScript comparisons and a separate Gaussian score-only
+chart; native and other algorithm families remain in the detailed report.
+The report fingerprints the bundle, lockfile, adapters, fixture generator,
 and timing harness, and refuses results if those sources change during measurement.
 Report regeneration also rejects stale harnesses, not just stale compiled bundles.
 
