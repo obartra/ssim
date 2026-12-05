@@ -6,6 +6,9 @@ clearly documented tradeoffs.
 
 ## 5.0.1 — 2026-12-05
 
+**Algorithm cleanup:** removes the three legacy algorithms. Gaussian and Weber
+keep their improved 5.0.0 behavior.
+
 ### Two algorithms, with a clear purpose
 
 - **Gaussian** stays the default: use it for fidelity to the authors’ SSIM reference.
@@ -70,7 +73,9 @@ See the [migration guide](docs/Migration.md) and [algorithm guide](docs/Algorith
 
 ## 5.0.0 — 2026-12-05
 
-The modernization release. Earlier planning called it v4, but npm already held
+**Algorithm improvements and modernization.** This release still supported all
+five algorithm names; removal of the three legacy selections happened in 5.0.1.
+Earlier planning called this work v4, but npm already held
 4.0.0 and 4.0.1, both published on December 27, 2019, so this work shipped as v5.
 The 3.5.0 package was published later, on October 12, 2020; version numbers alone
 do not describe that historical release order. The old 4.x packages defaulted to
@@ -119,7 +124,9 @@ to **5.0.1**, above; it was not part of the published 5.0.0 API.
 
 ### Migration
 
-**From 3.5.0 / 3.x:** review these changes before installing v5.
+**From 3.5.0 / 3.x:** 5.0.0 improves the algorithms and modernizes the API.
+It does **not** remove `fast`, `original` or `bezkrovny`; those removals belong to
+5.0.1. Review the following changes when adopting the 5.0.0 improvements.
 **From historical 4.0.0 / 4.0.1:** the platform, map and input changes also apply,
 but follow the dedicated algorithm instructions below; those packages had a
 different default.
@@ -135,7 +142,7 @@ different default.
 #### From historical 4.0.0 or 4.0.1
 
 Both 2019 packages defaulted to `fast` and supported only `fast`, `original` and
-`bezkrovny`. All three selections are removed in the current v5 release. Choose
+`bezkrovny`. All three selections were retained in 5.0.0 and removed in 5.0.1. Choose
 Gaussian (reference fidelity) or Weber (dense-box speed), and recalibrate your
 thresholds. Weber is not a compatibility setting for the old 4.x default.
 
