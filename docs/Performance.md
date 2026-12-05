@@ -16,7 +16,7 @@ not a universal fastest-library guarantee.
 | Use a small, coarse map                             | `ssim: 'bezkrovny'`  | Non-overlapping blocks including partial edges                               |
 | Reproduce the old Gaussian pipeline                 | `fast` or `original` | Legacy preprocessing; these are not the canonical author profile             |
 
-The author Gaussian profile is the default in version 4. Explicit Weber retains the previous default pipeline.
+The author Gaussian profile is the default in version 5. Explicit Weber retains the previous default pipeline.
 See [Reference fidelity](Reference-fidelity.md) for its published-score checks and
 generated Gaussian-throughput table. [Algorithms](Algorithms.md) explains which
 scores should agree and which should not. A faster sparse/count-only result is

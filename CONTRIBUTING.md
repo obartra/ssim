@@ -60,7 +60,7 @@ Use conventional commits if useful to reviewers; there is no required commit CLI
 Update repository guides and wiki together. Publishing is a deliberate release:
 review a version bump, run the full checks, inspect `npm pack --dry-run`, and configure
 npm trusted publishing/provenance in a protected release job before publishing.
-The initial 4.0.0-next.0 manifest is a local prerelease candidate, not a registry release.
+The release manifest is 5.0.0. Publication uses the manually dispatched release workflow.
 
 Test files and helpers live under `spec/package.json` with `type: module`. Runtime
 imports use explicit extensions; type-only imports use `import type`. Tests import

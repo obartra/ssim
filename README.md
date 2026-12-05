@@ -19,7 +19,7 @@ score with one call and request a local map when needed, in Node.js or the brows
 
 [Quick start](#quick-start) · [Image files](#compare-image-files) · [Browser loading](#load-images-in-a-browser) · [Applications](#applications) · [Interactive demo](demo/README.md) · [Performance](#performance) · [API](docs/Usage.md)
 
-Upgrading from v3? Read the [migration guide](docs/Migration.md): the default
+Upgrading from v3 or the historical v4 releases? Read the [migration guide](docs/Migration.md): the default
 algorithm changes to Gaussian SSIM and local maps require `{ map: true }`.
 
 ## Quick start

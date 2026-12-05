@@ -17,7 +17,7 @@ and the authors' automatic scale selection. Explicit options can override the
 profile; overrides change which published reference/settings apply. Alpha is
 ignored; composite transparent images before comparing them.
 
-`ssim(a,b)` selects this author-reference profile in version 4. Use `{ ssim: 'weber' }` for the previous default pipeline.
+`ssim(a,b)` selects this author-reference profile in version 5. Use `{ ssim: 'weber' }` for the previous default pipeline.
 `fast` and `original` remain available with legacy preprocessing. The canonical
 profile can be adopted explicitly without changing existing application thresholds.
 

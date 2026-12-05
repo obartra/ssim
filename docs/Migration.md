@@ -1,6 +1,9 @@
-# Migrating from 3.5.0 to 4.x
+# Migrating from 3.5.0 to 5.x
 
-Version 4 makes the author-reference Gaussian profile the default and raises the
+The earlier handoff called this modernization v4, but npm already contains
+4.0.0 and 4.0.1 from 2019. The modernization therefore ships as 5.0.0.
+
+Version 5 makes the author-reference Gaussian profile the default and raises the
 platform baseline. The core call, four legacy mode names and result fields remain.
 Default scores can change: calibrate application thresholds for the author profile,
 or use `{ ssim: 'weber' }` to retain the previous default pipeline. The previous
@@ -10,7 +13,7 @@ retained on `codex/modernize-ssim`.
 Browser image-loading helpers are available through `ssim.js/browser`, separately
 from the dependency-free core. Both entries have zero runtime dependencies.
 
-Version 4 also returns the score without a local map by default. Existing
+Version 5 also returns the score without a local map by default. Existing
 `.mssim` consumers keep the same result shape. Add `{ map: true }` when reading
 `result.ssim_map`; TypeScript narrows that explicit call to a result with a map.
 This removes full-map allocation from score-only calls for every algorithm while
@@ -70,7 +73,7 @@ alter the scientific inputs. Application decoders remain separate from SSIM.js.
 
 ## Input validation
 
-Version 4 reports malformed inputs before they reach the numerical kernels. Use
+Version 5 reports malformed inputs before they reach the numerical kernels. Use
 positive safe integer dimensions and exactly `width * height * 4` bytes in a
 `Uint8ClampedArray`, `Uint8Array`, or Node `Buffer`. Plain arrays, encoded image
 buffers used as an image object, other typed-array formats, and mismatched lengths
@@ -113,7 +116,7 @@ The Weber implementation now uses Float64 sum buffers instead of signed 32-bit
 buffers, while preserving the existing 1/1024 variance/covariance quantization.
 Large windows could overflow in 3.5.0. With constant images at intensities 255 and
 128, a 182x182 window previously returned approximately -0.000362 instead of the
-closed-form SSIM value 0.801893. Version 4 returns the corrected result. This is a
+closed-form SSIM value 0.801893. Version 5 returns the corrected result. This is a
 deliberate score change for affected large-window comparisons, not blanket numerical
 parity with 3.5.0 for every configuration. Default-window compatibility is checked
 separately with full-map comparisons and historical image fixtures.
@@ -121,7 +124,7 @@ separately with full-map comparisons and historical image fixtures.
 Public `ssim_map.data` remains a number array. The default kernel uses wide
 rolling moments rather than prefix tables. The unused MATLAB emulation modules,
 standalone `downsample`/`math` modules, and low-level prefix/window helpers have
-been retired; importing those internal deep paths is unsupported in 4.x. Use the
+been retired; importing those internal deep paths is unsupported in 5.x. Use the
 public `ssim` entry point and its map instead.
 
 ## Floating-point pooling and direct kernels

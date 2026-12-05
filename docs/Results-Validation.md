@@ -2,7 +2,7 @@
 
 ## Current reference results
 
-The 4.x `gaussian` profile reproduces the SSIM authors' published numerical results.
+The 5.x `gaussian` profile reproduces the SSIM authors' published numerical results.
 <!-- RESULTS_REFERENCE:START -->
 
 A full run checks **982 LIVE records and 185 IVC distorted images**, with maximum
@@ -49,7 +49,7 @@ recreation or the old port alone does not establish published-reference fidelity
 ## Historical plots
 
 The older images remain available as research provenance. They have not been
-regenerated as current 4.x accuracy measurements:
+regenerated as current 5.x accuracy measurements:
 
 | Historical published-score plot                                                          | Historical recreation plot                                                                  |
 | ---------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |

@@ -1,4 +1,21 @@
-# Release status — 2026-11-29
+# Release status — 2026-12-05
+
+The release target is **ssim.js@5.0.0**. npm already contains historical 4.0.0
+and 4.0.1 releases from 2019, so the v4 name used in the original handoff cannot
+be reused. The repository is unarchived, patches are imported, and hosted CI is
+running in [PR #332](https://github.com/obartra/ssim/pull/332).
+
+Local Node 24 verification passes lint, build, typecheck, documentation, 121 tests,
+100% core coverage, installed package checks, and 12 Chromium/Firefox/WebKit checks.
+The demo worker passes after fixing its test startup race. All 1,167 author scores
+pass with maximum absolute error 8.18e-14. The root dependency audit is clean.
+The `npm` GitHub environment is restricted to `master`; npm trusted publishing
+configuration and publication are being completed.
+
+The dated notes below preserve the original handoff evidence and access limitations;
+they are not a statement of current repository settings.
+
+## Handoff status — 2026-11-29
 
 Version 4 is **ssim.js@4.0.0**. Source, wiki,
 package and review artifacts are local; no push, unarchive, remote wiki update,

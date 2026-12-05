@@ -93,7 +93,7 @@ windows, including 1x1 images.
 
 ## Validation
 
-Version 4 rejects malformed image objects, non-byte storage, mismatched dimensions,
+Version 5 rejects malformed image objects, non-byte storage, mismatched dimensions,
 and buffers whose length differs from exactly `width * height * 4`. Both dimensions
 and the RGBA byte count must be positive safe integers. Byte views from another
 realm and views into larger backing buffers are accepted; the view length determines
@@ -123,7 +123,7 @@ size. For example, `windowSize: 2` requires an effective image of at least 3x3.
 Other implementations use the configured size directly. Validation follows the
 actual kernel without changing its arithmetic or silently choosing another window.
 
-Large-window Weber comparisons use widened sum buffers in 4.x to prevent signed
+Large-window Weber comparisons use widened sum buffers in 5.x to prevent signed
 32-bit overflow. Scores for previously overflowing comparisons intentionally change;
 see [Migration](Migration.md) and [performance notes](Performance.md).
 

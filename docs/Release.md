@@ -1,6 +1,6 @@
 # Releasing SSIM.js
 
-The release version is `ssim.js@4.0.0`. The repository was unarchived on
+The release version is `ssim.js@5.0.0`. The repository was unarchived on
 2026-12-05. See [Release status](Release-status.md) for publication and verification status.
 
 The normal CI workflow is read-only and cannot publish. A separate
@@ -19,7 +19,7 @@ See [npm trusted publishing](https://docs.npmjs.com/trusted-publishers/).
 A pure local dry check performs no network operation or publication:
 
 ```sh
-RELEASE_VERSION=4.0.0 RELEASE_TAG=latest npm run release:check
+RELEASE_VERSION=5.0.0 RELEASE_TAG=latest npm run release:check
 npm pack --dry-run
 ```
 
@@ -31,7 +31,7 @@ Review the manifest/version, package contents, source maps, CJS/ESM declarations
 third-party notices, performance/validation reports, and migration notes before
 committing a release version. Run the full checks in [Validation](Validation.md),
 including hosted Node 22/24/26 and Windows/macOS CI and actual Safari validation.
-Current and previous Chrome/Edge/Firefox vendor releases pass locally. Version 4 changes the default to author-reference Gaussian SSIM and returns a score
+Current and previous Chrome/Edge/Firefox vendor releases pass locally. Version 5 changes the default to author-reference Gaussian SSIM and returns a score
 without a map unless `{ map: true }` is requested. It also changes validation,
 platform/import support, and corrects Weber overflow. See [Migration](Migration.md).
 

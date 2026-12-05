@@ -60,7 +60,7 @@ uses all 36 samples, rather than the best run. Library-internal threading defaul
 just like JS module import. This is a warm-throughput benchmark on a shared host.
 
 Input hashes must match across every library and round. The harness rejects modified
-inputs/non-finite results, checks explicit Weber versus the 3.5.0 default and verifies the v4 default against the author profile, verifies the two
+inputs/non-finite results, checks explicit Weber versus the 3.5.0 default and verifies the v5 default against the author profile, verifies the two
 pixel-counter adapters agree, and checks the related block-score implementations.
 
 ## Environment and versions

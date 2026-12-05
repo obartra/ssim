@@ -24,7 +24,7 @@ This is the implementation model now: prepare luminance samples, compute five
 moments, evaluate the equation, and pool the local scores. It no longer needs a
 JavaScript imitation of MATLAB's matrix arithmetic API.
 
-Version 4 selects `gaussian` by default. Its odd-window filter pairs symmetric
+Version 5 selects `gaussian` by default. Its odd-window filter pairs symmetric
 taps: `w*xLeft + w*xRight` becomes `w*(xLeft+xRight)`. The same full Gaussian
 weights and Float64 moments are used; no tail taps are omitted, approximated or
 converted to Float32. The changed summation order can change the last floating-point

@@ -2,7 +2,7 @@
   "name": "ssim.js",
   "description": "Fast structural image similarity and local SSIM maps for Node.js and browsers",
   "main": "dist/index.js",
-  "version": "4.0.0",
+  "version": "5.0.0",
   "scripts": {
     "build": "node scripts/build.mjs",
     "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.test.json",

@@ -7,7 +7,7 @@ when you need local scores; the default returns the mean score.
 
 [Quick start](../../README.md#quick-start) · [Interactive demo](../../demo/README.md) · [API](../Usage.md)
 
-Version 4 defaults to the original authors' Gaussian SSIM reference, with
+Version 5 defaults to the original authors' Gaussian SSIM reference, with
 MATLAB-compatible luminance and scale alignment. Consumers need no runtime dependencies. The complete core is 4.91 KiB gzip;
 [measured bundle sizes](../bundle-size.json) include the optional browser entry.
 

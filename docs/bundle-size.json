@@ -1,5 +1,5 @@
 {
-  "version": "4.0.0",
+  "version": "5.0.0",
   "runtimeDependencies": 0,
   "bundleSha256": "89e08cd7153cbffc036cd528a4a8535b927d320202352c978764859513fb148f",
   "method": "esbuild ES2022 minified ESM; gzip and Brotli Node defaults; source maps excluded",

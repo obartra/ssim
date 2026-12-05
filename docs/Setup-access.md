@@ -14,6 +14,12 @@ do not paste credentials into issues, Markdown, chat, or the repository.
 | Contributor agreement enforcement       | Hosted CLA Assistant App installation/linkage, existing agreement/signature records, and a real signed test PR; administration access applies the separate App-bound ruleset   | No App private key or personal token in this repository; the hosted provider manages its credentials |
 | Actual Safari CI                        | macOS runner and Apple's enabled `safaridriver`                                                                                                                                | None                                                                                                 |
 
+## Current setup, 2026-12-05
+
+The repository is unarchived. The GitHub `npm` environment exists and only permits
+`master`. npm publisher configuration is being completed for the manual release
+workflow. The older observations below describe the handoff session only.
+
 ## Observed configuration, 2026-11-29
 
 - The public wiki fetched successfully. Its upstream head remains
