@@ -149,6 +149,21 @@ try {
   explorer = await explorerTiles()
   assert(Object.values(explorer).every((tile) => tile.score === 1))
   assert(Object.values(explorer).every((tile) => tile.amount === 'no change'))
+  // Accuracy: one row per library; only SSIM.js Gaussian matches the published scores
+  // and sits on the authors' line in both rating columns.
+  await page.locator('#accuracy').scrollIntoViewIfNeeded()
+  await page.waitForSelector('#accuracy.shown')
+  const accuracyRows = await page
+    .locator('#accuracy-rows tr:not(.acc-group)')
+    .evaluateAll((rows) =>
+      rows.map((row) => row.innerText.replace(/\s+/g, ' ').trim())
+    )
+  assert.equal(accuracyRows.length, 5)
+  assert.match(
+    accuracyRows[0],
+    /^SSIM\.js Gaussian matches within .* 0\.948 0\.902$/
+  )
+  assert.equal(accuracyRows.filter((row) => row.includes('matches')).length, 1)
   // Speed: recorded figures draw for every library, then one image pair is timed here.
   await page.locator('#speed').scrollIntoViewIfNeeded()
   await page.waitForSelector('#speed.racing .lane')
@@ -230,7 +245,7 @@ try {
   assert(page.url().includes('/changelog.html#'))
   assert.deepEqual(errors, [])
   console.log(
-    `Site passed: ${pages.length} pages and local anchors; comparison, presets, upload, benchmark/export, explorer, speed comparison, mobile layouts`
+    `Site passed: ${pages.length} pages and local anchors; comparison, presets, upload, benchmark/export, explorer, accuracy, speed comparison, mobile layouts`
   )
 } finally {
   await browser?.close()

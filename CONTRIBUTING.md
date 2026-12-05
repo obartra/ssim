@@ -83,7 +83,7 @@ npm run test:site
 ```
 
 `npm run test:site` needs Playwright Chromium. It checks every page, link and anchor,
-then drives the playground, the explorer and the speed comparison. The Pages workflow
+then drives the playground, the explorer, the accuracy table and the speed comparison. The Pages workflow
 repeats it before deploying `demo/dist` from `master`.
 
 Write in the [SSIM.js voice](docs/Voice.md): what it is first, the number beside the
