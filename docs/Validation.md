@@ -24,7 +24,7 @@ The unit suite derives expected values without using the library:
   separable and rolling implementations, on fractional inputs and rectangular images.
 - The packed grayscale conversion is checked for all 16,777,216 RGB colors.
 
-`npm test` runs 92 tests. `npm run test:coverage` requires 100% line, branch and
+`npm test` runs 89 tests. `npm run test:coverage` requires 100% line, branch and
 function coverage of the core, measured by V8 on the built files.
 
 ## Weber regression corpus
