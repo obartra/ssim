@@ -84,6 +84,22 @@ async function main() {
         Buffer.from(bundle.outputFiles[0].text).toString('base64')
     )
     const implementations = [commonjs, esm, native, browser.ssim, bundled]
+    for (const implementation of implementations) {
+      const image = { width: 16, height: 16, data: new Uint8Array(1024) }
+      for (const algorithm of ['fast', 'original', 'bezkrovny'])
+        assert.throws(
+          () => implementation.ssim(image, image, { ssim: algorithm }),
+          /ssim must be gaussian or weber/
+        )
+    }
+    assert(
+      !pack.files.some((file) =>
+        /(?:^|\/)(?:originalSsim|bezkrovnySsim|ssim)\.(?:js|ts|d.ts)(?:\.map)?$/.test(
+          file.path
+        )
+      ),
+      'Removed kernels must not ship'
+    )
     let cases = 0
     function image(width, height, offset) {
       return {
@@ -109,7 +125,7 @@ async function main() {
       [32, 24],
       [96, 80],
     ]) {
-      for (const ssim of ['weber', 'original', 'fast', 'bezkrovny']) {
+      for (const ssim of ['weber']) {
         for (const downsample of [false, 'original', 'fast']) {
           for (const rgb2grayVersion of ['integer', 'original']) {
             const a = image(width, height, 0)
@@ -235,7 +251,7 @@ async function main() {
     const cjsConsumer = join(directory, 'consumer.cts')
     writeFileSync(
       esmConsumer,
-      "import ssim, { ssim as named, type ImageData } from 'ssim.js'; const fn: typeof named = ssim; const image: ImageData = { width: 16, height: 16, data: new Uint8Array(1024) }; fn(image, image, {ssim: 'gaussian'}); const mapped = fn(image, image, {map:true}); mapped.ssim_map.data[0]; const score = fn(image, image);\n// @ts-expect-error score-only calls cannot assume a map\nscore.ssim_map.data[0]"
+      "import ssim, { ssim as named, type ImageData } from 'ssim.js'; const fn: typeof named = ssim; const image: ImageData = { width: 16, height: 16, data: new Uint8Array(1024) }; fn(image, image, {ssim: 'gaussian'}); const mapped = fn(image, image, {map:true}); mapped.ssim_map.data[0]; const score = fn(image, image);\n// @ts-expect-error score-only calls cannot assume a map\nscore.ssim_map.data[0];\n// @ts-expect-error removed algorithm\nconst removed: import('ssim.js').Options['ssim'] = 'fast';\n// @ts-expect-error removed algorithm\nconst removedOriginal: import('ssim.js').Options['ssim'] = 'original';\n// @ts-expect-error removed algorithm\nconst removedBlocks: import('ssim.js').Options['ssim'] = 'bezkrovny';"
     )
     writeFileSync(
       cjsConsumer,

@@ -1,5 +1,6 @@
 import { createRequire } from 'node:module'
 import { ssim } from '../../dist/index.mjs'
+import { ssim as initialSsim } from 'ssim-v5-initial'
 import { ssimGrey } from 'ssim-grey'
 import { compare as fourbit } from '@4bitlabs/ssim'
 import blazeGaussian from '@blazediff/ssim'
@@ -25,7 +26,10 @@ function mapped(score, data) {
   return score
 }
 function current(a, b, options) {
-  const result = ssim(a, b, { ...options, map: true })
+  const compare = ['fast', 'original', 'bezkrovny'].includes(options.ssim)
+    ? initialSsim
+    : ssim
+  const result = compare(a, b, { ...options, map: true })
   return mapped(result.mssim, result.ssim_map.data)
 }
 function previous(a, b) {
@@ -91,7 +95,7 @@ export const adapters = [
   ),
   ssimAdapter(
     'ssim-blocks',
-    'SSIM.js · Bezkrovny',
+    'SSIM.js 5.0.0 historical · Bezkrovny',
     {
       group: 'blocks',
       sampling: 'non-overlapping 11x11 boxes + partial edges, no downsampling',
@@ -101,7 +105,7 @@ export const adapters = [
   ),
   ssimAdapter(
     'ssim-gaussian',
-    'SSIM.js · Gaussian fast',
+    'SSIM.js 5.0.0 historical · Gaussian fast',
     {
       group: 'automatic',
       sampling: 'dense Gaussian, automatic downsampling, sigma 1.5',
@@ -111,7 +115,7 @@ export const adapters = [
   ),
   ssimAdapter(
     'ssim-reference',
-    'SSIM.js · Gaussian original',
+    'SSIM.js 5.0.0 historical · Gaussian original',
     {
       group: 'automatic',
       sampling: 'direct 2D Gaussian, automatic downsampling, sigma 1.5',

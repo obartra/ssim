@@ -42,11 +42,17 @@ For real files, see the [browser and Node examples](https://obartra.github.io/ss
 - **Need local differences?** Use `ssim(before, after, { map: true })`.
 - **Node 22.14+ and modern browsers.** ESM, CommonJS and TypeScript declarations included.
 
+## Two algorithms
+
+**Gaussian** is the default and matches the authors’ reference. **Weber** is the
+faster dense-box alternative: `ssim(before, after, { ssim: 'weber' })`.
+Choose based on your workload; their scores are not interchangeable.
+
 ## Small library. Carefully checked.
 
 <!-- BUNDLE_SIZE:START -->
 
-**4.91 KiB gzip** / 11.70 KiB minified for the complete core ESM, with **zero runtime dependencies**.
+**3.92 KiB gzip** / 9.01 KiB minified for the complete core ESM, with **zero runtime dependencies**.
 [Reproduce the measurement](docs/bundle-size.json).
 
 <!-- BUNDLE_SIZE:END -->
@@ -62,7 +68,10 @@ rank correlations. See the study for configurations and limits.
 [See the evidence](https://obartra.github.io/ssim/research.html): published-score reproduction, human-rating agreement, compatibility checks and reproducible benchmarks.
 
 <details>
-<summary>Upgrading from 3.x or the historical 4.x releases?</summary>
+<summary>Upgrading or using the initial 5.0.0 release?</summary>
+
+5.0.1 removes the accidentally exposed `fast`, `original` and `bezkrovny` algorithms.
+Use Gaussian or Weber and recalibrate thresholds if you selected a removed option.
 
 Version 5 uses author-reference Gaussian SSIM by default and returns a score without a local map.
 Use `{ ssim: 'weber', map: true }` for the previous default pipeline with map output.
@@ -72,7 +81,7 @@ Read the [migration guide](https://obartra.github.io/ssim/docs/Migration.html) b
 
 ## Explore
 
-[Developer guide](https://obartra.github.io/ssim/guide.html) · [API & options](https://obartra.github.io/ssim/docs/Usage.html) · [Algorithms](https://obartra.github.io/ssim/docs/Algorithms.html) · [Contributing](CONTRIBUTING.md)
+[Developer guide](https://obartra.github.io/ssim/guide.html) · [API & options](https://obartra.github.io/ssim/docs/Usage.html) · [Algorithms](https://obartra.github.io/ssim/docs/Algorithms.html) · [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md)
 
 Based on [Wang et al. (2004)](https://ece.uwaterloo.ca/~z70wang/research/ssim/).
 [MIT](LICENSE) · [Acknowledgements and third-party licenses](LICENSES).

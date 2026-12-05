@@ -50,36 +50,6 @@ function grayOriginal(
       0
   }
 }
-function grayDoubles(
-  rgba: ImageData['data'],
-  words: Uint32Array | undefined,
-  integer: boolean
-) {
-  const output = new Float64Array(rgba.length / 4)
-  if (words) {
-    for (let p = 0; p < output.length; p++) {
-      const pixel = words[p]
-      output[p] =
-        ((Math.imul(pixel & 0xff00ff, 0x4d001d) >>> 16) +
-          150 * ((pixel >>> 8) & 255) +
-          128) >>
-        8
-    }
-  } else if (integer) {
-    for (let p = 0, i = 0; p < output.length; p++, i += 4)
-      output[p] =
-        (77 * rgba[i] + 150 * rgba[i + 1] + 29 * rgba[i + 2] + 128) >> 8
-  } else {
-    for (let p = 0, i = 0; p < output.length; p++, i += 4)
-      output[p] =
-        (0.29894 * rgba[i] +
-          0.58704 * rgba[i + 1] +
-          0.11402 * rgba[i + 2] +
-          0.5) |
-        0
-  }
-  return output
-}
 function storeRounded(
   sums: Float64Array,
   output: Uint8Array,
@@ -124,13 +94,6 @@ export function preparePixels(image: ImageData, options: Options): ImageMatrix {
       const data = new Uint8Array(sourceWidth * sourceHeight)
       grayMatlab(rgba, 0, data)
       return { data, width: sourceWidth, height: sourceHeight }
-    }
-    if (options.ssim === 'original') {
-      return {
-        data: grayDoubles(rgba, packed, integer),
-        width: sourceWidth,
-        height: sourceHeight,
-      }
     }
     const data = new Uint8Array(sourceWidth * sourceHeight)
     if (packed) grayPacked(packed, 0, data)

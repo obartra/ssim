@@ -4,6 +4,7 @@ import { mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { ssim } from '../../dist/index.mjs'
+import { ssim as initialSsim } from 'ssim-v5-initial'
 import { worstRegion, colorErrors } from './regions.mjs'
 const ownRequire = createRequire(import.meta.url)
 const competitors = createRequire(
@@ -82,7 +83,7 @@ export function metricGroups() {
       id: 'bezkrovny',
       domain: 'decoded RGBA',
       run: ({ a, b }) => ({
-        bezkrovny: 1 - ssim(a, b, { ssim: 'bezkrovny' }).mssim,
+        bezkrovny: 1 - initialSsim(a, b, { ssim: 'bezkrovny' }).mssim,
       }),
     },
     {

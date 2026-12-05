@@ -1,5 +1,10 @@
 # Broader comparisons and all-mode optimization
 
+> Version note: the multi-algorithm measurements below are recorded historical
+> evidence from the modernization study. Since 5.0.1, the public API supports only
+> Gaussian and Weber; removed algorithms are available only as pinned private
+> research fixtures. See [Algorithms](Algorithms.md) and [Migration](Migration.md).
+
 Historical measurement: commit `9882415`, bundle `1d6190df`. The later
 [author-reference study](Reference-fidelity.md) corrects preprocessing and adds
 the canonical `gaussian` profile; these paired measurements predate it.
@@ -43,12 +48,12 @@ Node modes; small full-resolution cases can be unchanged or slower.
 
 <!-- ALL_MODE_INTEGER:START -->
 
-| Mode | 256×256, no downsampling: before → after | 1024×768, automatic: before → after |
-| --- | ---: | ---: |
-| weber | 1.39 → 1.47 ms | 8.55 → 6.94 ms |
-| fast | 7.10 → 7.08 ms | 15.76 → 14.18 ms |
-| original | 26.43 → 15.44 ms | 35.30 → 25.18 ms |
-| bezkrovny | 0.41 → 0.41 ms | 7.44 → 6.18 ms |
+| Mode      | 256×256, no downsampling: before → after | 1024×768, automatic: before → after |
+| --------- | ---------------------------------------: | ----------------------------------: |
+| weber     |                           1.39 → 1.47 ms |                      8.55 → 6.94 ms |
+| fast      |                           7.10 → 7.08 ms |                    15.76 → 14.18 ms |
+| original  |                         26.43 → 15.44 ms |                    35.30 → 25.18 ms |
+| bezkrovny |                           0.41 → 0.41 ms |                      7.44 → 6.18 ms |
 
 <!-- ALL_MODE_INTEGER:END -->
 
@@ -56,12 +61,12 @@ Original MATLAB-style grayscale conversion:
 
 <!-- ALL_MODE_ORIGINAL:START -->
 
-| Mode | 256×256, no downsampling: before → after | 1024×768, automatic: before → after |
-| --- | ---: | ---: |
-| weber | 1.39 → 1.40 ms | 13.00 → 8.40 ms |
-| fast | 7.19 → 7.19 ms | 19.78 → 15.72 ms |
-| original | 27.79 → 15.59 ms | 43.63 → 28.09 ms |
-| bezkrovny | 0.57 → 0.55 ms | 11.66 → 7.57 ms |
+| Mode      | 256×256, no downsampling: before → after | 1024×768, automatic: before → after |
+| --------- | ---------------------------------------: | ----------------------------------: |
+| weber     |                           1.39 → 1.40 ms |                     13.00 → 8.40 ms |
+| fast      |                           7.19 → 7.19 ms |                    19.78 → 15.72 ms |
+| original  |                         27.79 → 15.59 ms |                    43.63 → 28.09 ms |
+| bezkrovny |                           0.57 → 0.55 ms |                     11.66 → 7.57 ms |
 
 <!-- ALL_MODE_ORIGINAL:END -->
 
@@ -73,7 +78,7 @@ are separate from the isolated multi-library runs.
 
 <!-- ALL_MODE_DECISION:START -->
 
-Retain `fast`: it beats `original` on **7/7 Node fixtures** and **6/6 matched browser cases** in these runs. The reference mode improved substantially, but did not overtake the separable mode. Deprecating `fast` is not justified by this evidence. Comparisons use matching odd windows; even-window geometry differs.
+Historical result: `fast` beat `original` on **7/7 Node fixtures** and **6/6 matched browser cases** in these runs. The reference mode improved substantially, but did not overtake the separable mode. This historical comparison predates 5.0.1, which removes both selections in favor of the optimized author-reference Gaussian profile and Weber. Comparisons use matching odd windows; even-window geometry differs.
 
 <!-- ALL_MODE_DECISION:END -->
 
@@ -146,13 +151,13 @@ border values that SSIM.js omits. Raw samples and versions:
 
 <!-- ALL_MODE_SCIENTIFIC:START -->
 
-| Profile | 256×256 noise | 1024×768 local edit | 1080p local edit |
-| --- | ---: | ---: | ---: |
-| ssim-gaussian | 6.93 ms | 13.43 ms | 24.58 ms |
-| ssim-reference | 14.69 ms | 24.69 ms | 41.39 ms |
-| ssim-uniform | 1.31 ms | 15.29 ms | 41.19 ms |
-| skimage-gaussian | 6.78 ms | 27.88 ms | 64.91 ms |
-| skimage-uniform | 5.97 ms | 98.37 ms | 171.69 ms |
+| Profile          | 256×256 noise | 1024×768 local edit | 1080p local edit |
+| ---------------- | ------------: | ------------------: | ---------------: |
+| ssim-gaussian    |       6.93 ms |            13.43 ms |         24.58 ms |
+| ssim-reference   |      14.69 ms |            24.69 ms |         41.39 ms |
+| ssim-uniform     |       1.31 ms |            15.29 ms |         41.19 ms |
+| skimage-gaussian |       6.78 ms |            27.88 ms |         64.91 ms |
+| skimage-uniform  |       5.97 ms |            98.37 ms |        171.69 ms |
 
 Maximum Gaussian mean difference from scikit-image: 9.44e-15.
 
@@ -168,20 +173,20 @@ browser timer readings are coarse; do not infer a ratio from a zero-duration sam
 
 <!-- ALL_MODE_BROWSER:START -->
 
-| Engine | Mode | 1024×768 automatic: before → after |
-| --- | --- | ---: |
-| chromium | weber | 7.70 → 7.60 ms |
-| chromium | fast | 17.00 → 17.80 ms |
-| chromium | original | 33.50 → 27.20 ms |
-| chromium | bezkrovny | 6.80 → 5.90 ms |
-| firefox | weber | 10.00 → 9.00 ms |
-| firefox | fast | 20.00 → 18.00 ms |
-| firefox | original | 44.00 → 43.00 ms |
-| firefox | bezkrovny | 10.00 → 8.00 ms |
-| webkit | weber | 9.00 → 6.00 ms |
-| webkit | fast | 17.00 → 14.00 ms |
-| webkit | original | 55.00 → 19.00 ms |
-| webkit | bezkrovny | 8.00 → 5.00 ms |
+| Engine   | Mode      | 1024×768 automatic: before → after |
+| -------- | --------- | ---------------------------------: |
+| chromium | weber     |                     7.70 → 7.60 ms |
+| chromium | fast      |                   17.00 → 17.80 ms |
+| chromium | original  |                   33.50 → 27.20 ms |
+| chromium | bezkrovny |                     6.80 → 5.90 ms |
+| firefox  | weber     |                    10.00 → 9.00 ms |
+| firefox  | fast      |                   20.00 → 18.00 ms |
+| firefox  | original  |                   44.00 → 43.00 ms |
+| firefox  | bezkrovny |                    10.00 → 8.00 ms |
+| webkit   | weber     |                     9.00 → 6.00 ms |
+| webkit   | fast      |                   17.00 → 14.00 ms |
+| webkit   | original  |                   55.00 → 19.00 ms |
+| webkit   | bezkrovny |                     8.00 → 5.00 ms |
 
 <!-- ALL_MODE_BROWSER:END -->
 
@@ -195,10 +200,10 @@ included. [Complete Canvas samples and initialization times](benchmarks/canvas-w
 <!-- ALL_MODE_CANVAS:START -->
 
 | Engine, 512×384 Canvas | Gaussian fast: before → after | Gaussian original: before → after | External scalar WASM | External SIMD WASM |
-| --- | ---: | ---: | ---: | ---: |
-| chromium | 24.65 → 22.85 ms | 81.05 → 51.30 ms | 33.65 ms | 14.65 ms |
-| firefox | 38.00 → 37.00 ms | 110.00 → 100.50 ms | 41.00 ms | 17.00 ms |
-| webkit | 29.00 → 30.00 ms | 73.00 → 53.50 ms | 35.00 ms | 17.00 ms |
+| ---------------------- | ----------------------------: | --------------------------------: | -------------------: | -----------------: |
+| chromium               |              24.65 → 22.85 ms |                  81.05 → 51.30 ms |             33.65 ms |           14.65 ms |
+| firefox                |              38.00 → 37.00 ms |                110.00 → 100.50 ms |             41.00 ms |           17.00 ms |
+| webkit                 |              29.00 → 30.00 ms |                  73.00 → 53.50 ms |             35.00 ms |           17.00 ms |
 
 The external constant-image mean RGB error is 1.07e-4 versus the luminance closed form; this is not a same-output ranking.
 

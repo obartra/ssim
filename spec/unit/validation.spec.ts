@@ -125,7 +125,7 @@ it('bounds bitDepth and preserves the optional maxSize fallback', () => {
     assert.throws(() => compare(image(), options), TypeError)
   })
 )
-;(['weber', 'fast', 'original'] as const).forEach((algorithm, index) =>
+;(['weber', 'gaussian'] as const).forEach((algorithm, index) =>
   it(`value rejects a sliding window larger than either effective dimension [${index}]`, () => {
     for (const [width, height] of [
       [10, 11],
@@ -156,12 +156,6 @@ it('bounds bitDepth and preserves the optional maxSize fallback', () => {
     )
   })
 )
-it('retains Bezkrovny partial windows and 1x1 images', () => {
-  assert.strictEqual(
-    ssim(image(1, 1), image(1, 1), { ssim: 'bezkrovny' }).mssim,
-    1
-  )
-})
 it('does not mutate caller pixels or settings', () => {
   const pixels = image()
   const before = pixels.data.slice()
@@ -173,22 +167,15 @@ it('does not mutate caller pixels or settings', () => {
   assert.strictEqual(getOptions().windowSize, 11)
 })
 
-it('checks the actual odd kernel used for even fast windows', () => {
-  assert.throws(
-    () => ssim(image(2, 2), image(2, 2), { ssim: 'fast', windowSize: 2 }),
-    /windowSize/
-  )
-  assert(
-    Math.abs(
-      ssim(image(3, 3), image(3, 3), { ssim: 'fast', windowSize: 2 }).mssim - 1
-    ) <
-      0.5 * 10 ** -2
-  )
-  assert(
-    Math.abs(
-      ssim(image(2, 2), image(2, 2), { ssim: 'original', windowSize: 2 })
-        .mssim - 1
-    ) <
-      0.5 * 10 ** -2
-  )
+it('rejects removed algorithms rather than silently changing their scores', () => {
+  for (const algorithm of ['fast', 'original', 'bezkrovny']) {
+    assert.throws(
+      () => compare(image(), { ssim: algorithm }),
+      /ssim must be gaussian or weber/
+    )
+    assert.throws(
+      () => getOptions({ ssim: algorithm } as unknown as Partial<Options>),
+      /ssim must be gaussian or weber/
+    )
+  }
 })

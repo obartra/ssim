@@ -23,6 +23,9 @@ across three rounds and reports the median of 27 samples. Batched samples target
 8 ms with at most 16 calls. Input hashes, raw samples, browser version and bundle
 hashes are included in the downloadable JSON. Inputs are checked for mutation.
 
+The supported choices are Gaussian and Weber. The optional benchmark also includes
+two pinned external comparison paths.
+
 All rows receive the same decoded RGBA and 11×11 windows. Gaussian rows use automatic scale selection; box/coarse rows use full resolution. Sampling alignment, rounding and retained dimensions can differ between packages. Different weights,
 grayscale precision, sampling and output contracts mean their scores need not
 match. SSIM.js returns a numeric map; the pinned BlazeDiff paths return scores.

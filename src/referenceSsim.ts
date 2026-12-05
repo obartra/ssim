@@ -13,7 +13,7 @@ export function referenceSsim(
   const c1 = (options.k1 * L) ** 2,
     c2 = (options.k2 * L) ** 2
   if (c1 > 0 && c2 > 0)
-    return gaussianSsim(a, b, options, options.windowSize % 2 === 1, true, map)
+    return gaussianSsim(a, b, options, options.windowSize % 2 === 1, map)
 
   // Cold path for zero/underflowed constants: preserve the author's piecewise
   // equation, including 1 for two zero-valued patches, without changing legacy modes.

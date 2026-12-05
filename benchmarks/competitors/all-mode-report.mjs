@@ -144,7 +144,7 @@ for (const engine of browser.results)
       if (row.medianMs.after < original.medianMs.after) browserWins++
     }
   }
-const decision = `Retain \`fast\`: it beats \`original\` on **${fastWins}/${main['ssim-gaussian'].length} Node fixtures** and **${browserWins}/${browserCases} matched browser cases** in these runs. The reference mode improved substantially, but did not overtake the separable mode. Deprecating \`fast\` is not justified by this evidence. Comparisons use matching odd windows; even-window geometry differs.`
+const decision = `Historical result: \`fast\` beat \`original\` on **${fastWins}/${main['ssim-gaussian'].length} Node fixtures** and **${browserWins}/${browserCases} matched browser cases** in these runs. This comparison predates the two-algorithm API: 5.0.1 removes both historical selections and keeps the optimized author-reference Gaussian profile plus Weber. Comparisons used matching odd windows; even-window geometry differed.`
 let text = await read('../../docs/All-mode-optimization.md')
 function section(id, body) {
   const start = `<!-- ${id}:START -->`,

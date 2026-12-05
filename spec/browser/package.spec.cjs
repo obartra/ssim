@@ -17,7 +17,7 @@ for (const format of ['esm', 'script']) {
     })
     const a = image(0)
     const b = image(11)
-    const expected = ['weber', 'original', 'fast', 'bezkrovny'].map((ssim) => {
+    const expected = ['weber'].map((ssim) => {
       const options = { ssim, downsample: false }
       const result = baseline.ssim(
         { ...a, data: new Uint8ClampedArray(a.data) },

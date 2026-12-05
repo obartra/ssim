@@ -3,7 +3,7 @@ export type Options = {
   rgb2grayVersion: 'original' | 'integer' | 'matlab'
   k1: number
   k2: number
-  ssim: 'gaussian' | 'fast' | 'original' | 'bezkrovny' | 'weber'
+  ssim: 'gaussian' | 'weber'
   windowSize: number
   bitDepth: number
   downsample: 'wang' | 'original' | 'fast' | false

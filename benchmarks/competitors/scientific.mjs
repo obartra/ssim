@@ -8,7 +8,12 @@ import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { parseArgs } from 'node:util'
 import { performance } from 'node:perf_hooks'
-import { ssim } from '../../dist/index.mjs'
+import { ssim as currentSsim } from '../../dist/index.mjs'
+import { ssim as initialSsim } from 'ssim-v5-initial'
+const ssim = (a, b, options) =>
+  (['fast', 'original', 'bezkrovny'].includes(options?.ssim)
+    ? initialSsim
+    : currentSsim)(a, b, { ...options, map: true })
 import { fixtures, fingerprint } from './fixtures.mjs'
 const { values } = parseArgs({
   options: {
@@ -32,6 +37,7 @@ const profiles = [
     id: 'ssim-gaussian',
     implementation: 'node',
     options: { ssim: 'fast' },
+    packageVersion: '5.0.0 (historical fixture)',
     sampling: 'Gaussian, automatic downsampling, valid windows',
     output: 'mean + numeric valid map',
   },
@@ -39,13 +45,14 @@ const profiles = [
     id: 'ssim-reference',
     implementation: 'node',
     options: { ssim: 'original' },
+    packageVersion: '5.0.0 (historical fixture)',
     sampling: '2D Gaussian reference, automatic downsampling, valid windows',
     output: 'mean + numeric valid map',
   },
   {
     id: 'ssim-uniform',
     implementation: 'node',
-    options: { downsample: false },
+    options: { ssim: 'weber', downsample: false },
     sampling: 'uniform stride 1, no downsampling, quantized moments',
     output: 'mean + numeric valid map',
   },

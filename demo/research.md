@@ -63,11 +63,11 @@ The 5.0.0 release passed 121 tests and 100% core line, branch and function cover
 
 ## How fast is it?
 
-The core is **4.91 KiB gzip**, with zero runtime dependencies. Performance depends on image size, algorithm, output and device.
+The core is **3.92 KiB gzip**, with zero runtime dependencies. Performance depends on image size, algorithm, output and device.
 
 ![Recorded JavaScript Gaussian comparison timings](docs/assets/comparison-js.svg)
 
-These are recorded, warmed Node measurements on decoded images, with score-only output. Preprocessing differs between implementations. They do not establish identical numerical behavior or a universal speed advantage.
+These are recorded 5.0.0 measurements, using warmed Node calls on decoded images, with score-only output. Preprocessing differs between implementations. They do not establish identical numerical behavior or a universal speed advantage.
 
 Try the optional benchmark in the [playground](./) on your device, or inspect the [full comparison and protocol](docs/Comparison.md).
 
@@ -79,6 +79,8 @@ npm run build
 npm run validate:reference -- --output /tmp/author-reference.json
 npm run validate:corpus -- --all-live --output /tmp/ssim-corpus.json
 ```
+
+The public API now offers Gaussian and Weber only; historical comparison rows are research fixtures.
 
 Reference reports record input, source and build hashes, options and per-image scores. A maximum author-score error of `1e-10` is enforced. Human-rating analysis uses the published opinion data with checked ordering and tie-aware ranks.
 

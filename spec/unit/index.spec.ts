@@ -10,7 +10,6 @@ import { ssimWithMap } from '../helpers/ssimWithMap.ts'
 const lib = { ...api, ssim: ssimWithMap }
 import lenaScores from '../samples/lena.json' with { type: 'json' }
 import { join, resolve } from 'path'
-import { roundTo } from '../helpers/round.ts'
 import { readpixels } from '../helpers/readpixels.ts'
 import type { Options } from '../../dist/types.js'
 
@@ -85,12 +84,12 @@ describe('ssim', () => {
     assert.strictEqual(typeof lib.ssim, 'function')
   })
 
-  test('should produce a comparable SSIM for bmp images as well (avion) between "original" and "weber"', () => {
+  test('should produce a comparable SSIM for bmp images as well (avion) between "gaussian" and "weber"', () => {
     const { mssim: mssimFast } = lib.ssim(
       samples.avion,
       samples.avion_j2000_r1,
       {
-        ssim: 'fast',
+        ssim: 'gaussian',
       }
     )
     const { mssim: mssimWeber } = lib.ssim(
@@ -119,38 +118,6 @@ describe('ssim', () => {
     )
 
     assert.strictEqual(Math.abs(mssimFast - mssimOriginal) < 0.05, true)
-  })
-
-  test('ssim should produce the same output than originalSsim', () => {
-    const { mssim: fast } = lib.ssim(samples.avion, samples.avion_j2000_r1, {
-      ssim: 'fast',
-    })
-    const { mssim: original } = lib.ssim(
-      samples.avion,
-      samples.avion_j2000_r1,
-      {
-        ssim: 'original',
-      }
-    )
-
-    assert.deepStrictEqual(roundTo(fast, 5), roundTo(original, 5))
-  })
-
-  test('ssim should produce the same output than originalSsim using floating point rgb', () => {
-    const { mssim: fast } = lib.ssim(samples.avion, samples.avion_j2000_r1, {
-      ssim: 'fast',
-      rgb2grayVersion: 'original',
-    })
-    const { mssim: original } = lib.ssim(
-      samples.avion,
-      samples.avion_j2000_r1,
-      {
-        ssim: 'original',
-        rgb2grayVersion: 'original',
-      }
-    )
-
-    assert.deepStrictEqual(roundTo(fast, 5), roundTo(original, 5))
   })
 
   test('should fail if an invalid ssim value is specified', () => {

@@ -78,8 +78,8 @@ export async function scoreLiveRows(
   rows,
   {
     images,
-    algorithm = 'original',
-    grayscale = 'original',
+    algorithm = 'gaussian',
+    grayscale = 'matlab',
     windowSize = 11,
     limit = rows.length,
   } = {}

@@ -21,8 +21,7 @@ register images, detect objects, or compensate for shifts.
 ## Choose a profile
 
 The default is the authors' Gaussian reference profile: `ssim: 'gaussian'`,
-`rgb2grayVersion: 'matlab'` and `downsample: 'wang'`. Explicit legacy profiles
-retain their historical preprocessing defaults. To keep the previous default
+`rgb2grayVersion: 'matlab'` and `downsample: 'wang'`. Weber retains its historical preprocessing defaults. To keep the previous default
 pipeline, select `{ ssim: 'weber' }`. See [Migration](Migration.md) and
 [Reference fidelity](Reference-fidelity.md).
 
@@ -31,22 +30,21 @@ omitting it does not change the score calculation or precision.
 
 ## Options
 
-| Option            | Default      | Accepted values / behavior                                     |
-| ----------------- | ------------ | -------------------------------------------------------------- |
-| `map`             | `false`      | Boolean; allocate and return the local map only when true      |
-| `ssim`            | `'gaussian'` | `'gaussian'`, `'weber'`, `'bezkrovny'`, `'fast'`, `'original'` |
-| `windowSize`      | `11`         | Local window size; use a positive integer                      |
-| `k1`              | `0.01`       | Nonnegative first stability constant                           |
-| `k2`              | `0.03`       | Nonnegative second stability constant                          |
-| `bitDepth`        | `8`          | Channel bit depth used for the dynamic-range constants         |
-| `downsample`      | `'wang'`     | `'wang'`, `'original'`, `false`, or legacy `'fast'`            |
-| `maxSize`         | `256`        | Scale parameter used by `wang` / `original` downsampling       |
-| `rgb2grayVersion` | `'matlab'`   | `'integer'`, `'original'`, or `'matlab'`                       |
+| Option            | Default      | Accepted values / behavior                                |
+| ----------------- | ------------ | --------------------------------------------------------- |
+| `map`             | `false`      | Boolean; allocate and return the local map only when true |
+| `ssim`            | `'gaussian'` | `'gaussian'`, `'weber'`                                   |
+| `windowSize`      | `11`         | Local window size; use a positive integer                 |
+| `k1`              | `0.01`       | Nonnegative first stability constant                      |
+| `k2`              | `0.03`       | Nonnegative second stability constant                     |
+| `bitDepth`        | `8`          | Channel bit depth used for the dynamic-range constants    |
+| `downsample`      | `'wang'`     | `'wang'`, `'original'`, `false`, or legacy `'fast'`       |
+| `maxSize`         | `256`        | Scale parameter used by `wang` / `original` downsampling  |
+| `rgb2grayVersion` | `'matlab'`   | `'integer'`, `'original'`, or `'matlab'`                  |
 
-The optional Weber implementation uses a fast approximation. Bezkrovny is another
-approximation. Original retains the historical MATLAB port; fast uses an
-optimized version of that approach. Do not assume equal scores across algorithms.
-For reference comparisons, select the algorithm and grayscale conversion explicitly.
+Weber is the dense-box speed alternative. Gaussian is the author-reference default.
+Do not assume equal scores across them. Removed 5.0.0 algorithm names throw
+`TypeError`; see [Migration](Migration.md).
 
 Original downsampling applies a low-pass filter and an integer stride derived from
 image size and `maxSize`; it does not guarantee a strict output dimension limit.
@@ -55,7 +53,7 @@ performed that resize during image loading, which the current package does not d
 
 `bitDepth` affects the stability constants, not image decoding or data storage.
 Changing it does not convert 8-bit input into higher precision data. Zero stability
-constants can create undefined divisions in legacy modes. The `gaussian` profile
+constants can create undefined divisions in Weber. The `gaussian` profile
 preserves the authors' piecewise rule for degenerate patches. Use the defaults
 unless reproducing a specific reference configuration.
 
@@ -65,8 +63,7 @@ For `original` and `wang`, the stride is
 `max(1, round(min(width,height) / (maxSize ?? 256)))`. The retained dimensions
 are `ceil(width / stride)` by `ceil(height / stride)`. `maxSize` is not a bound
 on the longer dimension. A dense k×k map then has retained width/height minus
-k plus one; legacy `fast` uses the next odd k when an even window is requested.
-Bezkrovny instead returns `ceil(retainedWidth/k)` by `ceil(retainedHeight/k)`.
+k plus one. Both algorithms retain the requested window size.
 
 The two automatic modes differ in the averaging-window origin for even strides.
 `wang` follows MATLAB; `original` retains the historical port. Both convert RGB
@@ -87,9 +84,8 @@ has the same dimensions as the input. A score of `1` indicates maximum similarit
 under the configuration, not proof of exact RGBA equality. Negative scores are possible; scores are not percentages.
 There is no universal threshold for acceptable quality.
 
-The `gaussian`, `weber`, `fast`, and `original` implementations throw `RangeError` if either
-effective image dimension after downsampling is smaller than `windowSize`. Bezkrovny preserves partial
-windows, including 1x1 images.
+Both algorithms throw `RangeError` if either effective image dimension after
+downsampling is smaller than `windowSize`.
 
 ## Validation
 
@@ -118,10 +114,7 @@ algorithm, grayscale conversion, window, stability constants, bit depth, and
 resize/downsample settings. For timing, measure several warmed-up comparisons on
 the target device; the `performance` field is not a portable benchmark.
 
-For the legacy `fast` implementation, an even `windowSize` uses the next odd kernel
-size. For example, `windowSize: 2` requires an effective image of at least 3x3.
-Other implementations use the configured size directly. Validation follows the
-actual kernel without changing its arithmetic or silently choosing another window.
+Both algorithms use the requested window size, including even sizes.
 
 Large-window Weber comparisons use widened sum buffers in 5.x to prevent signed
 32-bit overflow. Scores for previously overflowing comparisons intentionally change;
@@ -131,6 +124,6 @@ see [Migration](Migration.md) and [performance notes](Performance.md).
 
 Use `{ ssim: 'gaussian' }` to reproduce the authors' Gaussian SSIM configuration.
 This selects `rgb2grayVersion: 'matlab'` and `downsample: 'wang'` unless explicitly
-overridden. Explicit legacy profiles retain their historical preprocessing defaults.
+overridden. Weber retains its historical preprocessing defaults.
 Explicit even Gaussian windows keep the requested size. See [Reference fidelity](Reference-fidelity.md)
 for the full published-score and numerical contract.

@@ -61,7 +61,7 @@ function image(spec, offset) {
   }
 }
 const cases = []
-for (const ssim of ['weber', 'original', 'fast', 'bezkrovny'])
+for (const ssim of ['weber'])
   for (const rgb2grayVersion of ['integer', 'original'])
     for (const downsample of [false, 'original'])
       for (const windowSize of [3, 11])

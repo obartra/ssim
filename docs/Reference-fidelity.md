@@ -1,5 +1,10 @@
 # Fidelity to the SSIM authors' reference
 
+> Version note: the multi-algorithm measurements below are recorded historical
+> evidence from the modernization study. Since 5.0.1, the public API supports only
+> Gaussian and Weber; removed algorithms are available only as pinned private
+> research fixtures. See [Algorithms](Algorithms.md) and [Migration](Migration.md).
+
 SSIM.js now has an explicit `gaussian` author-reference profile. It uses the fast
 separable Gaussian implementation with the MATLAB luminance and downsampling
 conventions needed to reproduce the authors' published scores. The old `original`
@@ -18,7 +23,7 @@ profile; overrides change which published reference/settings apply. Alpha is
 ignored; composite transparent images before comparing them.
 
 `ssim(a,b)` selects this author-reference profile in version 5. Use `{ ssim: 'weber' }` for the previous default pipeline.
-`fast` and `original` remain available with legacy preprocessing. The canonical
+`fast` and `original` used legacy preprocessing in 5.0.0; they were removed from the public API in 5.0.1. The canonical
 profile can be adopted explicitly without changing existing application thresholds.
 
 ## Why the previous port was close but not identical
@@ -73,19 +78,19 @@ All **1,167 published-score comparisons** pass. The author Gaussian profile has
 maximum absolute mean-score error **8.17e-14**, and mean absolute error **6.08e-15**.
 This is numerical reproduction to floating-point precision, not bitwise equality.
 
-| Public profile | Mean absolute error | Maximum absolute error |
-| --- | ---: | ---: |
-| SSIM.js author Gaussian | 6.08e-15 | 8.17e-14 |
-| SSIM.js legacy fast | 0.00342 | 0.122 |
-| SSIM.js historical original | 0.00342 | 0.122 |
-| SSIM.js Weber | 0.0240 | 0.154 |
-| SSIM.js Bezkrovny | 0.0230 | 0.148 |
-| BlazeDiff JS Gaussian | 0.00348 | 0.121 |
-| BlazeDiff Rust Gaussian | 0.00348 | 0.121 |
-| ssim-grey | 0.0569 | 0.271 |
-| 4bitlabs | 0.0614 | 0.306 |
-| image-ssim | 0.0614 | 0.306 |
-| BlazeDiff default CoV | 0.0691 | 0.933 |
+| Public profile              | Mean absolute error | Maximum absolute error |
+| --------------------------- | ------------------: | ---------------------: |
+| SSIM.js author Gaussian     |            6.08e-15 |               8.17e-14 |
+| SSIM.js legacy fast         |             0.00342 |                  0.122 |
+| SSIM.js historical original |             0.00342 |                  0.122 |
+| SSIM.js Weber               |              0.0240 |                  0.154 |
+| SSIM.js Bezkrovny           |              0.0230 |                  0.148 |
+| BlazeDiff JS Gaussian       |             0.00348 |                  0.121 |
+| BlazeDiff Rust Gaussian     |             0.00348 |                  0.121 |
+| ssim-grey                   |              0.0569 |                  0.271 |
+| 4bitlabs                    |              0.0614 |                  0.306 |
+| image-ssim                  |              0.0614 |                  0.306 |
+| BlazeDiff default CoV       |              0.0691 |                  0.933 |
 
 ![Score error against the published author reference](assets/reference-fidelity.svg)
 
@@ -114,11 +119,11 @@ approximately 0.801893; a contrast-reversed checkerboard has negative mean SSIM.
 
 <!-- REFERENCE_CONFORMANCE:START -->
 
-| Analytical case | Author Gaussian | BlazeDiff default CoV | Same sparse API, mean pooling |
-| --- | ---: | ---: | ---: |
-| identity | 1.000000 | 1.000000 | 1.000000 |
-| constant-luminance-change | 0.801893 | 1.000000 | 0.801893 |
-| contrast-reversal | -0.996406 | 1.000000 | -0.996270 |
+| Analytical case           | Author Gaussian | BlazeDiff default CoV | Same sparse API, mean pooling |
+| ------------------------- | --------------: | --------------------: | ----------------------------: |
+| identity                  |        1.000000 |              1.000000 |                      1.000000 |
+| constant-luminance-change |        0.801893 |              1.000000 |                      0.801893 |
+| contrast-reversal         |       -0.996406 |              1.000000 |                     -0.996270 |
 
 <!-- REFERENCE_CONFORMANCE:END -->
 
@@ -142,13 +147,13 @@ or fabricated human-opinion label is introduced.
 The new Gaussian profile reproduces both published rank-correlation results,
 including the underlying full-precision coefficients:
 
-| Profile | LIVE Spearman | LIVE Kendall tau-b | IVC Spearman | IVC Kendall tau-b |
-| --- | ---: | ---: | ---: | ---: |
-| Published authors | 0.947904 | 0.796291 | 0.901820 | 0.722305 |
-| SSIM.js author Gaussian | 0.947904 | 0.796291 | 0.901820 | 0.722305 |
-| SSIM.js legacy fast | 0.944689 | 0.789677 | 0.844240 | 0.653329 |
-| SSIM.js Weber | 0.946737 | 0.794720 | 0.848942 | 0.660770 |
-| SSIM.js Bezkrovny | 0.947348 | 0.795862 | 0.843206 | 0.654628 |
+| Profile                 | LIVE Spearman | LIVE Kendall tau-b | IVC Spearman | IVC Kendall tau-b |
+| ----------------------- | ------------: | -----------------: | -----------: | ----------------: |
+| Published authors       |      0.947904 |           0.796291 |     0.901820 |          0.722305 |
+| SSIM.js author Gaussian |      0.947904 |           0.796291 |     0.901820 |          0.722305 |
+| SSIM.js legacy fast     |      0.944689 |           0.789677 |     0.844240 |          0.653329 |
+| SSIM.js Weber           |      0.946737 |           0.794720 |     0.848942 |          0.660770 |
+| SSIM.js Bezkrovny       |      0.947348 |           0.795862 |     0.843206 |          0.654628 |
 
 [Complete analysis, including competitor correlations](benchmarks/author-opinion.json).
 
@@ -169,11 +174,11 @@ JavaScript Gaussian path on **7/7 fixtures** (2.20–4.99× speedup).
 These are three isolated rounds of full calls including preparation and map output.
 Native Rust Gaussian is faster on **7/7**; preprocessing and output contracts differ.
 
-| Gaussian profile | 256×256 noise | 1024×768 UI | 1080p UI |
-| --- | ---: | ---: | ---: |
-| SSIM.js author Gaussian | 4.49 ms | 11.76 ms | 24.56 ms |
-| BlazeDiff JS Gaussian | 10.01 ms | 44.41 ms | 122.68 ms |
-| BlazeDiff Rust Gaussian | 0.77 ms | 6.00 ms | 18.87 ms |
+| Gaussian profile        | 256×256 noise | 1024×768 UI |  1080p UI |
+| ----------------------- | ------------: | ----------: | --------: |
+| SSIM.js author Gaussian |       4.49 ms |    11.76 ms |  24.56 ms |
+| BlazeDiff JS Gaussian   |      10.01 ms |    44.41 ms | 122.68 ms |
+| BlazeDiff Rust Gaussian |       0.77 ms |     6.00 ms |  18.87 ms |
 
 Accuracy is measured on LIVE/IVC above; timing uses the seven separately described
 [benchmark fixtures](Comparison.md). The fastest uniform/block/pixel-count path

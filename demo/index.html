@@ -84,9 +84,6 @@
             >Algorithm<select id="profile">
               <option value="gaussian">Gaussian · author reference</option>
               <option value="weber">Weber · dense boxes</option>
-              <option value="original">Original · legacy Gaussian</option>
-              <option value="fast">Fast · legacy Gaussian</option>
-              <option value="bezkrovny">Bezkrovny · coarse blocks</option>
             </select></label
           ><button id="run" disabled>Compare images</button
           ><button id="benchmark" class="secondary" disabled>
@@ -221,9 +218,8 @@
               Every row receives the same decoded RGBA bytes with 11×11 windows.
               Gaussian rows use automatic scale selection; box rows use full
               resolution. SSIM.js includes luminance preparation, comparison and
-              its returned numeric map. BlazeDiff returns a score only.
-              Gaussian, box and coarse-window scores are different metric
-              configurations.
+              its returned numeric map. BlazeDiff returns a score only. Gaussian
+              and box-window scores are different metric configurations.
             </p>
             <p>
               Decoding, imports, worker startup and rendering happen outside the
@@ -232,7 +228,7 @@
               benchmark, not a guarantee for every machine or workload.
             </p>
             <p>
-              All five SSIM.js profiles are shown alongside pinned BlazeDiff
+              Both SSIM.js profiles are shown alongside pinned BlazeDiff
               JavaScript Gaussian and dense mean-box paths. Native Rust and WASM
               are covered by the separate repository studies. Images are never
               uploaded, resized or cropped here. Inputs must have matching
@@ -244,6 +240,7 @@
       </details>
     </main>
     <footer>
+      <a href="./changelog.html">Changelog</a>
       <span
         >SSIM.js · <a href="./guide.html">Developer guide</a> ·
         <a href="./research.html">Research</a></span

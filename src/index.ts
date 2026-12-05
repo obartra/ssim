@@ -1,7 +1,4 @@
 /** Synchronous JavaScript SSIM API; image decoding stays in the application. */
-import { ssim as fastSsim } from './ssim'
-import { originalSsim } from './originalSsim'
-import { bezkrovnySsim } from './bezkrovnySsim'
 import { weberSsim } from './weberSsim'
 import { referenceSsim } from './referenceSsim'
 import { prepareComparison } from './prepare'
@@ -19,9 +16,6 @@ export type {
 
 const kernels = {
   gaussian: referenceSsim,
-  fast: fastSsim,
-  original: originalSsim,
-  bezkrovny: bezkrovnySsim,
   weber: weberSsim,
 }
 
