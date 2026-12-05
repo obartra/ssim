@@ -2,10 +2,10 @@
 
 ## Before you open a pull request
 
-External contributors sign the [individual CLA](CLA.md) when CLA Assistant asks on the
-pull request. Follow the bot’s link. A sign-off line or a checkbox is not a signature.
-Identify any third-party code and its license. See
-[Contributors](docs/Contributors.md) for how the check works.
+Contributions are licensed under the project's [MIT license](LICENSE). GitHub's terms
+apply a repository's license to whatever is contributed to it, so there is nothing to
+sign. By opening a pull request you confirm that you have the right to contribute the
+code. Identify any third-party code and its license in the pull request.
 
 ## Set up
 

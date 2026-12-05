@@ -37,4 +37,3 @@ publishing.
 - The optional reviewer template in `.github/release-environment.json` adds `obartra` as
   a reviewer with self-review allowed. With a required reviewer, a dispatched release
   waits for approval before its checks and publication run.
-- Contributions need a signed agreement. See [Contributors](Contributors.md).

@@ -80,7 +80,7 @@ Times are medians of score-only calls on decoded pixels, measured with Node 22.2
 | 1,201-pair Weber corpus               | More than 190 million local map values, held to pinned reference results.     |
 | Package and browser checks            | ESM, CommonJS, declarations, Chromium, Firefox, WebKit and actual Safari.     |
 
-The release passes 92 tests with 100% line, branch and function coverage of the core, plus the full corpus and reference checks. Coverage is one safeguard; it is not a proof of correctness.
+The release passes 89 tests with 100% line, branch and function coverage of the core, plus the full corpus and reference checks. Coverage is one safeguard; it is not a proof of correctness.
 
 [How SSIM.js is checked](docs/Validation.md) · [Current CI](https://github.com/obartra/ssim/actions)
 
