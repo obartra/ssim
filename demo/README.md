@@ -1,7 +1,9 @@
-# SSIM.js browser demo
+# SSIM.js website and playground
+
+Live site: [obartra.github.io/ssim](https://obartra.github.io/ssim/).
 
 Compare the repository's Einstein images or load your own images, inspect the
-similarity map and benchmark the same decoded bytes locally. Nothing is uploaded.
+similarity map and optionally benchmark the same decoded bytes locally. Nothing is uploaded.
 
 From the source checkout:
 
@@ -32,3 +34,14 @@ demo; see the repository studies for those comparisons.
 Sources: `spec/samples/einstein/`; comparators: `@blazediff/ssim@2.0.0` (MIT,
 license copied into the built site). Images retain natural dimensions. Mismatched,
 too-small and over-8-million-pixel inputs are rejected by the demo.
+
+## Site structure
+
+- `index.html`, `app.mjs`, `style.css`: playground and gentle introduction.
+- `guide.md`: getting started with browser and Node examples.
+- `research.md`: evidence overview; figures derive from committed per-image data.
+- `../docs/*.md`: detailed API, methods and research, rendered by `build-site.mjs`.
+
+`npm run test:site` checks generated links and browser interactions. GitHub Actions
+builds, checks and publishes this directory on changes to `master`; the wiki now
+contains signposts instead of a separately maintained documentation copy.

@@ -203,3 +203,35 @@ no silent native-to-JS fallback or missing-result speed claim.
 - [@4bitlabs/ssim](https://github.com/32bitkid/4bitlabs.ssim): block scores and cached-reference comparisons.
 - [image-ssim](https://github.com/darosh/image-ssim-js): the related original block implementation.
 - [pixelmatch](https://github.com/mapbox/pixelmatch): changed-pixel counts and anti-alias filtering.
+
+## Default Gaussian timing
+
+<!-- AUTHOR_PERFORMANCE:START -->
+
+JavaScript Gaussian SSIM, including normal preparation and score calculation:
+
+| Implementation | 256×256 noise | 1024×768 local edit | 1920×1080 local edit |
+| --- | ---: | ---: | ---: |
+| SSIM.js default · score only | 4.34 ms | 11.89 ms | 24.76 ms |
+| BlazeDiff JS · score only | 10.01 ms | 44.41 ms | 122.68 ms |
+
+The current default is **2.14–4.96× faster** than the measured BlazeDiff JS Gaussian path across all seven fixtures.
+See the recorded configurations and workload limits below.
+
+<!-- AUTHOR_PERFORMANCE:END -->
+
+## Comparison families
+
+<!-- COMPARISON:START -->
+
+The broader JavaScript comparison separates three metric families:
+
+| Family | JavaScript implementations measured | Output / work |
+| --- | --- | --- |
+| Gaussian SSIM | SSIM.js, BlazeDiff JS | Dense weighted windows; default score-only calls above |
+| Uniform / block SSIM | SSIM.js Weber/Bezkrovny, ssim-grey, 4bitlabs, image-ssim, BlazeDiff JS box variants | Dense or non-overlapping windows; maps and pooling differ |
+| Pixel differences | pixelmatch, BlazeDiff core | Thresholded color-difference counts and anti-alias handling |
+
+Fewer windows or a pixel count changes the comparison contract. Compare timings within the required task, and evaluate detection quality separately.
+
+<!-- COMPARISON:END -->

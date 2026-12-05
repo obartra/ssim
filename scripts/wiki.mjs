@@ -221,7 +221,24 @@ export async function syncWiki({
     target !== root && !target.startsWith(root + sep),
     'Wiki destination must be outside the source checkout'
   )
-  const pages = await preparedWiki()
+  const validated = await preparedWiki()
+  // Retain old URLs as signposts; GitHub Pages is the single maintained publication.
+  const site = 'https://obartra.github.io/ssim/'
+  const pages = new Map(
+    [...validated].map(([name]) => {
+      const special = ['Home.md', '_Sidebar.md', '_Footer.md'].includes(name)
+      const destination = special
+        ? site
+        : site + 'docs/' + name.replace(/\.md$/, '.html')
+      const title = special
+        ? 'SSIM.js documentation has moved'
+        : name.slice(0, -3).replace(/-/g, ' ')
+      return [
+        name,
+        `# ${title}\n\nThe maintained documentation now lives on GitHub Pages.\n\n[Read this page](${destination}) · [Playground](${site}) · [Developer guide](${site}guide.html) · [Research and results](${site}research.html)\n\nThis wiki is retired. Its previous content remains in Git history and the repository documentation.\n`,
+      ]
+    })
+  )
   if (sourcesOnly) return { pages: pages.size, changed: [], unmanaged: [] }
   if (write) await mkdir(target, { recursive: true })
   const changed = []

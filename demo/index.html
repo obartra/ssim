@@ -3,35 +3,46 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>SSIM.js · Compare structure</title>
+    <title>SSIM.js · Image comparison playground</title>
+    <meta
+      name="description"
+      content="Compare images in your browser. Explore structural similarity, learn the JavaScript API, and inspect published reference validation."
+    />
     <link rel="stylesheet" href="./style.css" />
   </head>
   <body>
+    <a class="skip-link" href="#playground">Skip to playground</a>
     <header>
       <a class="wordmark" href="./">SSIM<span>.js</span></a>
-      <nav>
-        <a href="https://github.com/obartra/ssim">GitHub</a
-        ><a href="https://github.com/obartra/ssim/wiki">Documentation</a>
+      <nav aria-label="Main navigation">
+        <a href="./" aria-current="page">Playground</a
+        ><a href="./guide.html">Guide</a><a href="./research.html">Research</a
+        ><a href="https://github.com/obartra/ssim">GitHub</a>
       </nav>
     </header>
     <main>
       <section class="intro">
-        <p class="eyebrow">STRUCTURAL IMAGE SIMILARITY</p>
-        <h1>The science of<br /><em>looking alike.</em></h1>
+        <p class="eyebrow">SSIM.js / STRUCTURAL IMAGE SIMILARITY</p>
+        <h1>See what changes.<br /><em>Measure what matters.</em></h1>
         <p class="lede">
-          Compare images. Inspect local differences. Measure the JavaScript on
-          your own machine.
+          Two images. One similarity score. Explore how compression and edits
+          change image structure, right in your browser.
         </p>
-        <div class="facts">
-          <span>Author-reference SSIM</span><span>No runtime dependencies</span
-          ><span>Everything stays in your browser</span>
+        <div class="hero-links">
+          <a class="pill" href="#playground">Try your images</a
+          ><a href="./guide.html">Use it in JavaScript</a
+          ><code>npm install ssim.js</code>
         </div>
       </section>
-      <section class="workspace" aria-labelledby="compare-title">
+      <section
+        class="workspace"
+        id="playground"
+        aria-labelledby="compare-title"
+      >
         <div class="section-head">
           <div>
-            <p class="eyebrow">TRY IT YOURSELF</p>
-            <h2 id="compare-title">One image, two stories.</h2>
+            <p class="eyebrow">COMPARE • NO UPLOADS</p>
+            <h2 id="compare-title">The playground.</h2>
           </div>
           <label class="preset"
             >Sample distortion<select id="preset">
@@ -70,17 +81,23 @@
         </div>
         <div class="controls">
           <label
-            >Map profile<select id="profile">
+            >Algorithm<select id="profile">
               <option value="gaussian">Gaussian · author reference</option>
               <option value="weber">Weber · dense boxes</option>
               <option value="original">Original · legacy Gaussian</option>
               <option value="fast">Fast · legacy Gaussian</option>
               <option value="bezkrovny">Bezkrovny · coarse blocks</option>
             </select></label
-          ><button id="run" disabled>Compare &amp; benchmark</button
+          ><button id="run" disabled>Compare images</button
+          ><button id="benchmark" class="secondary" disabled>
+            Benchmark speed</button
           ><button id="cancel" class="secondary" hidden>Cancel</button
           ><button id="reset" class="secondary">Reset samples</button>
         </div>
+        <p class="caption">
+          Choose a sample or load two images of the same size. Everything stays
+          on your device. <a href="#intro">What does SSIM measure?</a>
+        </p>
         <p id="status" role="status" aria-live="polite">Preparing images…</p>
         <div class="results" id="results" hidden>
           <div class="score-card">
@@ -128,38 +145,108 @@
           <p class="caption" id="decode"></p>
         </div>
       </section>
-      <section class="notes">
-        <div>
-          <p class="eyebrow">A FAIRER COMPARISON</p>
-          <h2>Time the work.<br />Keep the context.</h2>
+      <section class="learn-section" id="intro">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">A GENTLE INTRODUCTION</p>
+            <h2>Beyond “which pixels changed?”</h2>
+          </div>
+          <a href="./research.html">Explore the research</a>
         </div>
+        <p class="section-lede">
+          Two edits can have the same average pixel error and look very
+          different. Structural similarity compares small regions in three ways.
+        </p>
+        <div class="concept-grid">
+          <article>
+            <span class="concept-icon" aria-hidden="true">◐</span>
+            <h3>Brightness</h3>
+            <p>Has the overall light level changed?</p>
+          </article>
+          <article>
+            <span class="concept-icon" aria-hidden="true">◑</span>
+            <h3>Contrast</h3>
+            <p>Are light and dark areas still distinct?</p>
+          </article>
+          <article>
+            <span class="concept-icon" aria-hidden="true">▥</span>
+            <h3>Structure</h3>
+            <p>Do edges and patterns line up?</p>
+          </article>
+        </div>
+        <p class="section-lede">
+          A score near 1 means similar structure under these settings. It is not
+          a percentage. A local map helps you see where the average hides a
+          difference.
+        </p>
+        <details>
+          <summary>When should I use something else?</summary>
+          <p>
+            Use pixel differences for exact colors and tiny UI edits. Align
+            images before comparing; SSIM does not find matching objects, undo
+            rotations or search for duplicates. Calibrate thresholds on your own
+            examples.
+          </p>
+        </details>
+      </section>
+      <section class="research-teaser">
         <div>
+          <p class="eyebrow">CHECKED, NOT JUST CLAIMED</p>
+          <h2>
+            Faithful to the original.<br />Down to floating-point precision.
+          </h2>
           <p>
-            Every row receives the same decoded RGBA bytes with 11×11 windows.
-            Gaussian rows use automatic scale selection; box rows use full
-            resolution. SSIM.js includes luminance preparation, comparison and
-            its returned numeric map. BlazeDiff returns a score only. Gaussian,
-            box and coarse-window scores are different metric configurations.
+            We reproduce the authors’ published scores and their agreement with
+            human quality ratings. The datasets, methods and raw results are
+            open.
           </p>
-          <p>
-            Decoding, imports, worker startup and rendering happen outside the
-            timer. Three rounds rotate implementation order after warmup; the
-            table shows medians of repeated API calls. This is a browser
-            benchmark, not a guarantee for every machine or workload.
-          </p>
-          <p>
-            All five SSIM.js profiles are shown alongside pinned BlazeDiff
-            JavaScript Gaussian and dense mean-box paths. Native Rust and WASM
-            are covered by the separate repository studies. Images are never
-            uploaded, resized or cropped here. Inputs must have matching
-            dimensions, fit the window and contain at most 8 million pixels per
-            image. Alpha is ignored.
-          </p>
+          <a class="pill" href="./research.html">See the evidence</a>
+        </div>
+        <div class="teaser-stats">
+          <strong>1,167<span>published scores reproduced</span></strong
+          ><strong
+            >8.17 × 10⁻¹⁴<span>maximum absolute score error</span></strong
+          >
         </div>
       </section>
+      <details class="method-notes">
+        <summary>How the optional benchmark works</summary>
+        <div class="notes">
+          <div>
+            <p class="eyebrow">A FAIRER COMPARISON</p>
+            <h2>Time the work.<br />Keep the context.</h2>
+          </div>
+          <div>
+            <p>
+              Every row receives the same decoded RGBA bytes with 11×11 windows.
+              Gaussian rows use automatic scale selection; box rows use full
+              resolution. SSIM.js includes luminance preparation, comparison and
+              its returned numeric map. BlazeDiff returns a score only.
+              Gaussian, box and coarse-window scores are different metric
+              configurations.
+            </p>
+            <p>
+              Decoding, imports, worker startup and rendering happen outside the
+              timer. Three rounds rotate implementation order after warmup; the
+              table shows medians of repeated API calls. This is a browser
+              benchmark, not a guarantee for every machine or workload.
+            </p>
+            <p>
+              All five SSIM.js profiles are shown alongside pinned BlazeDiff
+              JavaScript Gaussian and dense mean-box paths. Native Rust and WASM
+              are covered by the separate repository studies. Images are never
+              uploaded, resized or cropped here. Inputs must have matching
+              dimensions, fit the window and contain at most 8 million pixels
+              per image. Alpha is ignored.
+            </p>
+          </div>
+        </div>
+      </details>
     </main>
     <footer>
-      <span>SSIM.js · Wang et al., 2004</span
+      <span
+        >SSIM.js · <a href="./guide.html">Developer guide</a> ·
+        <a href="./research.html">Research</a></span
       ><a href="./COMPARATOR-LICENSE.md"
         >Comparator attribution · @blazediff/ssim 2.0.0</a
       >

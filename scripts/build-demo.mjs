@@ -62,3 +62,4 @@ await writeFile(
 console.log(
   'Built local demo in demo/dist; comparator dependencies are not part of the npm library'
 )
+await import('./build-site.mjs')

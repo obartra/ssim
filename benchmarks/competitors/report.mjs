@@ -101,7 +101,7 @@ function section(text, id, body) {
   if (a < 0 || b < 0) throw new Error(`Missing ${id} markers`)
   return text.slice(0, a) + start + '\n\n' + body + '\n\n' + text.slice(b)
 }
-let readme = await read('../../README.md')
+let readme = await read('../../docs/Comparison.md')
 readme = section(readme, 'COMPARISON', lines.join('\n'))
 const authorLines = [
   'JavaScript Gaussian SSIM, including normal preparation and score calculation:',
@@ -122,7 +122,7 @@ const authorLines = [
   'See the recorded configurations and workload limits below.',
 ]
 readme = section(readme, 'AUTHOR_PERFORMANCE', authorLines.join('\n'))
-await writeFile(new URL('../../README.md', import.meta.url), readme)
+await writeFile(new URL('../../docs/Comparison.md', import.meta.url), readme)
 let details = await read('../../docs/Comparison.md')
 const metadata = Object.fromEntries(report.adapters.map((a) => [a.id, a]))
 const table = [

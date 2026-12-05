@@ -35,7 +35,9 @@
     "demo:build": "npm run build && node scripts/build-demo.mjs",
     "dev": "node scripts/serve-demo.mjs",
     "bundle:size": "node scripts/bundle-size.mjs",
-    "test:demo": "node scripts/test-demo.mjs"
+    "test:demo": "node scripts/test-demo.mjs",
+    "site:build": "npm run demo:build",
+    "test:site": "node scripts/test-site.mjs"
   },
   "repository": {
     "url": "https://github.com/obartra/ssim.git",
@@ -70,7 +72,7 @@
     "CLA.md",
     "CONTRIBUTING.md"
   ],
-  "homepage": "https://github.com/obartra/ssim#readme",
+  "homepage": "https://obartra.github.io/ssim/",
   "devDependencies": {
     "@eslint/js": "10.0.1",
     "@playwright/test": "1.65.1",
@@ -79,6 +81,7 @@
     "esbuild": "0.28.2",
     "eslint": "10.16.0",
     "globals": "17.14.0",
+    "marked": "18.4.0",
     "prettier": "3.10.1",
     "ssim-legacy": "npm:ssim.js@3.5.0",
     "typescript": "6.0.3",
