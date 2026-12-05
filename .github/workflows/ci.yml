@@ -56,6 +56,8 @@ jobs:
       - run: npm run demo:build
       - run: npm run bundle:size
       - run: npm run test:demo
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:site
 
   browsers:
     runs-on: ubuntu-latest

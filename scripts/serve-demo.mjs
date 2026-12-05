@@ -16,6 +16,8 @@ const mime = {
   '.mjs': 'text/javascript',
   '.js': 'text/javascript',
   '.gif': 'image/gif',
+  '.svg': 'image/svg+xml',
+  '.png': 'image/png',
   '.json': 'application/json',
   '.md': 'text/plain',
 }

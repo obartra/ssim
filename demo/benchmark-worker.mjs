@@ -19,8 +19,14 @@ async function fingerprint(image) {
     (b) => b.toString(16).padStart(2, '0')
   ).join('')
 }
-self.onmessage = async ({ data: { a, b, profile, build } }) => {
+self.onmessage = async ({ data: { a, b, profile, build, mode } }) => {
   try {
+    if (mode === 'compare') {
+      self.postMessage({
+        result: ssim(a, b, { ...settings(profile), map: true }),
+      })
+      return
+    }
     const hashes = await Promise.all([fingerprint(a), fingerprint(b)])
     const implementations = [
       'gaussian',

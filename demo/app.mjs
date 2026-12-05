@@ -20,6 +20,7 @@ function cancel() {
   worker = undefined
   $('cancel').hidden = true
   $('run').disabled = images.length !== 2 || images.some((i) => !i)
+  $('benchmark').disabled = $('run').disabled
   if (images.length === 2 && images.every(Boolean))
     status(
       'Ready. Images are decoded; timing starts only when comparison begins.'
@@ -59,13 +60,17 @@ async function samples() {
   images = []
   const token = ++generation
   $('run').disabled = true
+  $('benchmark').disabled = true
   status('Decoding Einstein samples…')
   try {
     await Promise.all([
       read('./samples/Q1.gif', 0, 'Einstein reference', token),
       read('./samples/' + $('preset').value, 1, 'Einstein comparison', token),
     ])
-    if (token === generation) cancel()
+    if (token === generation) {
+      cancel()
+      if (!$('run').disabled) compare()
+    }
   } catch (error) {
     if (token === generation) status(error.message, true)
   }
@@ -82,10 +87,14 @@ for (const [id, index] of [
     const token = ++generation
     images[index] = undefined
     $('run').disabled = true
+    $('benchmark').disabled = true
     status('Decoding ' + file.name + '…')
     try {
       await read(file, index, file.name, token)
-      if (token === generation) cancel()
+      if (token === generation) {
+        cancel()
+        if (!$('run').disabled) compare()
+      }
     } catch (error) {
       if (token === generation)
         status('Could not load image: ' + error.message, true)
@@ -100,8 +109,9 @@ $('cancel').addEventListener('click', () => {
 $('profile').addEventListener('change', () => {
   cancel()
   clearResults()
+  if (!$('run').disabled) compare()
 })
-$('run').addEventListener('click', () => {
+function compare(mode = 'compare') {
   cancel()
   clearResults()
   const [a, b] = images
@@ -117,6 +127,7 @@ $('run').addEventListener('click', () => {
     return
   }
   $('run').disabled = true
+  $('benchmark').disabled = true
   $('cancel').hidden = false
   status('Starting worker…')
   worker = new Worker('./benchmark-worker.mjs', { type: 'module' })
@@ -134,7 +145,7 @@ $('run').addEventListener('click', () => {
       status(data.error, true)
       return
     }
-    report = { ...data.report, decodeMs: decodeTimes }
+    report = data.report ? { ...data.report, decodeMs: decodeTimes } : undefined
     const result = data.result
     $('score').textContent = result.mssim.toFixed(6)
     $('geometry').textContent =
@@ -146,34 +157,40 @@ $('run').addEventListener('click', () => {
       pixels.set([value, value, value, 255], i * 4)
     }
     draw('map', { width: map.width, height: map.height, data: pixels })
-    $('timings').replaceChildren()
-    const max = Math.max(...report.rows.map((r) => r.medianMs))
-    for (const row of report.rows) {
-      const tr = document.createElement('tr')
-      tr.classList.toggle('selected', row.id === $('profile').value)
-      for (const value of [row.label, row.contract, row.score.toFixed(6)]) {
-        const cell = document.createElement('td')
-        cell.textContent = value
+    if (report) {
+      $('timings').replaceChildren()
+      const max = Math.max(...report.rows.map((r) => r.medianMs))
+      for (const row of report.rows) {
+        const tr = document.createElement('tr')
+        tr.classList.toggle('selected', row.id === $('profile').value)
+        for (const value of [row.label, row.contract, row.score.toFixed(6)]) {
+          const cell = document.createElement('td')
+          cell.textContent = value
+          tr.append(cell)
+        }
+        const cell = document.createElement('td'),
+          bar = document.createElement('span')
+        bar.className = 'bar'
+        bar.style.width = `${Math.max(2, (60 * row.medianMs) / max)}px`
+        cell.append(bar, `${row.medianMs.toFixed(3)} ms`)
         tr.append(cell)
+        $('timings').append(tr)
       }
-      const cell = document.createElement('td'),
-        bar = document.createElement('span')
-      bar.className = 'bar'
-      bar.style.width = `${Math.max(2, (60 * row.medianMs) / max)}px`
-      cell.append(bar, `${row.medianMs.toFixed(3)} ms`)
-      tr.append(cell)
-      $('timings').append(tr)
+      $('decode').textContent =
+        `Decode / pixel extraction: ${decodeTimes.map((t) => t.toFixed(1) + ' ms').join(' + ')} (excluded). Each median uses 27 samples over three rounds. Import and display costs excluded.`
     }
-    $('decode').textContent =
-      `Decode / pixel extraction: ${decodeTimes.map((t) => t.toFixed(1) + ' ms').join(' + ')} (excluded). Each median uses 27 samples over three rounds. Import and display costs excluded.`
     $('results').hidden = false
-    $('bench').hidden = false
+    $('bench').hidden = !report
     status(
-      'Complete. Results are local to this browser; download includes raw samples and input hashes.'
+      report
+        ? 'Benchmark complete. Download includes raw samples and input hashes.'
+        : 'Comparison complete. Darker map regions have less similar structure.'
     )
   }
-  worker.postMessage({ a, b, profile: $('profile').value, build })
-})
+  worker.postMessage({ a, b, profile: $('profile').value, build, mode })
+}
+$('run').addEventListener('click', () => compare())
+$('benchmark').addEventListener('click', () => compare('benchmark'))
 $('download').addEventListener('click', () => {
   if (!report) return
   const url = URL.createObjectURL(

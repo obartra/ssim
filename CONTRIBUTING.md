@@ -57,7 +57,7 @@ runtimes, and [Modernization](docs/Modernization.md) for architecture and releas
 The excluded WASM/Go experiments are documented in [Performance](docs/Performance.md).
 
 Use conventional commits if useful to reviewers; there is no required commit CLI.
-Update repository guides and wiki together. Publishing is a deliberate release:
+Update the site and repository guides together. Publishing is a deliberate release:
 review a version bump, run the full checks, inspect `npm pack --dry-run`, and configure
 npm trusted publishing/provenance in a protected release job before publishing.
 The release manifest is 5.0.0. Publication uses the manually dispatched release workflow.
@@ -94,26 +94,36 @@ returned outputs and use the fingerprinted harness; do not turn host-specific
 timings into correctness thresholds. See [Algorithms](docs/Algorithms.md),
 [Comparison](docs/Comparison.md), and [Setup access](docs/Setup-access.md).
 
-## Documentation and the local wiki
+## Documentation and GitHub Pages
 
-Edit canonical guides under `docs/`; Home, Sidebar and Footer sources live under
-`docs/wiki/`. The prepared wiki is generated from those sources rather than edited
-independently:
+The public home is [obartra.github.io/ssim](https://obartra.github.io/ssim/).
+Edit the playground under `demo/`, the short introductions in `demo/guide.md` and
+`demo/research.md`, and deeper guides under `docs/`. The build renders Markdown
+with local navigation, figures, evidence downloads and heading links.
 
 ```sh
+npm ci --prefix benchmarks/competitors
+npm run site:build
+npm run dev
 npm run docs:check
-npm run wiki:sync -- --wiki-dir ../ssim-wiki
-npm run wiki:check -- --wiki-dir ../ssim-wiki
+npm run test:site
 ```
 
-These commands only read/write local files; they never fetch, push or update GitHub.
-Unmanaged local wiki pages are preserved and reported. The read-only check rejects
-missing/stale pages, broken local targets/anchors/assets and changed historical
-archive bodies. Wiki synchronization requires a destination outside the source
-checkout. Prepared CI runs the source/workflow checks without needing a wiki clone.
+The site test needs Playwright Chromium (`npx playwright install chromium`). It
+checks every generated page's local links/anchors, live comparison, image upload,
+benchmark export and mobile layouts. The Pages workflow repeats that check before
+deploying `demo/dist` from `master`. No npm publication is needed for site updates.
+The README quick start is exercised by `npm run test:package`.
 
-The browser suite executes the literal marked module/worker snippets in
-`docs/Node-and-Browsers.md`; keep those examples runnable. Historical wiki bodies
-are formatter-excluded provenance: correct the current guides or archive notice,
-not the preserved old text. [Wiki review](docs/Wiki-review.md) records the audited
-scope and the distinction between local checks and live external availability.
+Research figures are generated from committed per-image evidence by
+`scripts/plot-site-research.py` (Python with matplotlib); commit regenerated SVGs
+with changes to their source reports. Keep numerical claims tied to the recorded
+settings and datasets. The short overview links to full methods and raw data.
+
+The wiki is retired. `npm run wiki:sync -- --wiki-dir ../ssim-wiki` generates
+signposts to the corresponding Pages documents, preserving old URLs. It never
+pushes; `wiki:check` detects drift. Existing wiki history and historical source
+bodies remain available. Do not edit the preserved archive text.
+
+The browser suite executes the marked module/worker snippets in
+`docs/Node-and-Browsers.md`; keep those examples runnable.
