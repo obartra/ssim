@@ -1,62 +1,243 @@
-[![CircleCI](https://circleci.com/gh/obartra/ssim/tree/master.svg?style=shield)](https://circleci.com/gh/obartra/ssim/tree/master) [![Test Coverage](https://codeclimate.com/github/obartra/ssim/badges/coverage.svg)](https://codeclimate.com/github/obartra/ssim/coverage) [![license](https://img.shields.io/github/license/mashape/apistatus.svg)](https://opensource.org/licenses/MIT) [![npm](https://img.shields.io/npm/v/ssim.js.svg)](https://www.npmjs.com/package/ssim.js)
+# SSIM.js
 
-# SSIM.JS
+**Reference-faithful image comparison for JavaScript.**
 
-> Get a `0` to `1` score on how similar two images are
+Measure structural changes from compression or image processing, inspect local
+screenshot differences, and verify aligned image candidates. Get a similarity
+score with one call and request a local map when needed, in Node.js or the browser.
 
-The closer [SSIM](https://en.wikipedia.org/wiki/Structural_similarity) is to `1` the higher the similarity. It correlates better with subjective ratings than other measures like [PSNR](https://en.wikipedia.org/wiki/Peak_signal-to-noise_ratio) and [MSE](https://en.wikipedia.org/wiki/Mean_squared_error). For instance:
+- **Reference faithful by default:** Gaussian SSIM with MATLAB-compatible luminance and scale alignment.
+- **Zero runtime dependencies.** No native binary or WASM startup.
+- **Float64 calculations**, TypeScript declarations, ESM and CommonJS.
 
-|                                                                                            |                                                                                            |                                                                                            |
-| ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ |
-| ![](https://raw.githubusercontent.com/obartra/ssim/master/spec/samples/einstein/Q1.gif)    | ![](https://raw.githubusercontent.com/obartra/ssim/master/spec/samples/einstein/Q0988.gif) | ![](https://raw.githubusercontent.com/obartra/ssim/master/spec/samples/einstein/Q0913.gif) |
-| Original, MSE = 0, SSIM = 1                                                                | MSE = 144, SSIM = 0.988                                                                    | MSE = 144, SSIM = 0.913                                                                    |
-| ![](https://raw.githubusercontent.com/obartra/ssim/master/spec/samples/einstein/Q0840.gif) | ![](https://raw.githubusercontent.com/obartra/ssim/master/spec/samples/einstein/Q0694.gif) | ![](https://raw.githubusercontent.com/obartra/ssim/master/spec/samples/einstein/Q0662.gif) |
-| MSE = 144, SSIM = 0.840                                                                    | MSE = 144, SSIM = 0.694                                                                    | MSE = 142, SSIM = 0.662                                                                    |
+<!-- BUNDLE_SIZE:START -->
 
-_Table extracted from http://www.cns.nyu.edu/~lcv/ssim/_
+**4.91 KiB gzip** / 11.70 KiB minified for the complete core ESM, with **zero runtime dependencies**.
+[Reproduce the measurement](docs/bundle-size.json).
 
-## 🖥 Install
+<!-- BUNDLE_SIZE:END -->
 
-```shell
+[Quick start](#quick-start) · [Image files](#compare-image-files) · [Browser loading](#load-images-in-a-browser) · [Applications](#applications) · [Interactive demo](demo/README.md) · [Performance](#performance) · [API](docs/Usage.md)
+
+Upgrading from v3 or the historical v4 releases? Read the [migration guide](docs/Migration.md): the default
+algorithm changes to Gaussian SSIM and local maps require `{ map: true }`.
+
+## Quick start
+
+```sh
 npm install ssim.js
 ```
 
-You can also use the web version directly from [unpkg](https://unpkg.com)'s CDN: `https://unpkg.com/ssim.js@{{version}}/dist/ssim.web.js`.
-
-## 📝 Usage
-
-Check out the [playground](https://ssim-comparison.gomix.me/) for node and web usage examples.
-
-SSIM.js takes in 2 image buffers and optional options parameter. You can find all options available [here](https://github.com/obartra/ssim/wiki/Usage#options).
-
-For examples on how to implement image loading strategies for both node and the web, check out [this wiki page](https://github.com/obartra/ssim/wiki/Node-and-Browsers).
-
 ```js
-import ssim from "ssim.js";
+import { ssim } from 'ssim.js'
 
-const img1 = loadImage("./img1.jpg");
-const img2 = loadImage("./img2.jpg");
+const image = {
+  width: 16,
+  height: 16,
+  data: new Uint8ClampedArray(16 * 16 * 4).fill(255),
+}
 
-const { mssim, performance } = ssim(img1, img2);
-
-console.log(`SSIM: ${mssim} (${performance}ms)`);
+const { mssim } = ssim(image, image)
+console.log(mssim) // 1
 ```
 
-## 📖 Documentation
+CommonJS: `const { ssim } = require('ssim.js')`. Requires Node 22.14+ or an evergreen browser.
+Pass matching decoded RGBA objects: `{ width, height, data }`, with exactly
+`width * height * 4` bytes in a `Uint8Array`, `Uint8ClampedArray` or Node `Buffer`.
+Browser `ImageData` works directly. Alpha is ignored; composite onto the same
+background first when rendered transparency matters.
 
-If you run into any issues or want a more info, check the [wiki](https://github.com/obartra/ssim/wiki).
+## Compare image files
 
-The code is fully documented but feel free to create an issue [here](https://github.com/obartra/ssim/issues/new) if you have any questions.
+Install an image decoder separately: `npm install sharp`. The library itself has no dependencies.
 
-## 🏁 Metrics
+```js
+import sharp from 'sharp'
+import { ssim } from 'ssim.js'
 
-| Process      | Status                                                                                                                                                                                                                                                                                                |
-| ------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Versioning   | [![semantic-release](https://img.shields.io/badge/%20%20%F0%9F%93%A6%F0%9F%9A%80-semantic--release-e10079.svg)](https://github.com/semantic-release/semantic-release) [![Commitizen friendly](https://img.shields.io/badge/commitizen-friendly-brightgreen.svg)](http://commitizen.github.io/cz-cli/) |
-| Dependencies | [![Known Vulnerabilities](https://snyk.io/test/github/obartra/ssim/badge.svg)](https://snyk.io/test/github/obartra/ssim) [![DavidDM](https://david-dm.org/obartra/ssim.svg)](https://david-dm.org/obartra/ssim)                                                                                       |
+async function readPixels(file) {
+  const { data, info } = await sharp(file)
+    .rotate()
+    .toColourspace('srgb')
+    .ensureAlpha()
+    .raw()
+    .toBuffer({ resolveWithObject: true })
+  return { width: info.width, height: info.height, data }
+}
 
-## 💡 Credits
+const files = process.argv.slice(2)
+if (files.length !== 2)
+  throw new Error('Usage: node compare.mjs before.png after.png')
+const [before, after] = await Promise.all(files.map(readPixels))
+console.log(ssim(before, after).mssim)
+```
 
-This project is a direct port of algorithms published by [Wang, et al. 2004](/assets/ssim.pdf) on "Image Quality Assessment: From Error Visibility to Structural Similarity". The original Matlab scripts are available [here](https://ece.uwaterloo.ca/~z70wang/research/iwssim/) with their datasets. To view the steps taken to validate `ssim.js` results, check the [wiki](https://github.com/obartra/ssim/wiki/Results-Validation).
+Save as `compare.mjs` and run `node compare.mjs before.png after.png`.
+The loader normalizes orientation and preserves dimensions; it does not align or resize images.
 
-The current (default) implementation uses the Weber algorithm, originally developed by Dan Weber, 2020 at [notatypical.agency](https://notatypical.agency/).
+## Load images in a browser
+
+```js
+import { compareImages, loadImage } from 'ssim.js/browser'
+import { ssim } from 'ssim.js'
+
+// URLs, File/Blob objects and HTMLImageElements are accepted.
+const result = await compareImages('/before.png', '/after.png')
+console.log(result.mssim)
+
+// Decode once when comparing repeatedly or measuring performance.
+const [before, after] = await Promise.all([
+  loadImage('/before.png'),
+  loadImage('/after.png'),
+])
+console.log(ssim(before, after).mssim)
+```
+
+The optional browser entry has no dependencies and keeps DOM/image-loading code
+out of the core entry. Decoding is asynchronous and excluded from the result’s
+comparison time. Cross-origin images need CORS; image dimensions must match.
+For large comparisons, use a [worker](docs/Node-and-Browsers.md#browser-worker).
+Without a bundler, serve `dist/browser.mjs` or `dist/index.mjs` directly.
+
+## Understand the result
+
+| Field         | Meaning                                                                                                                            |
+| ------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| `mssim`       | Mean SSIM. Higher means more similar under the chosen settings; negative scores are possible.                                      |
+| `ssim_map`    | `{ width, height, data }`, with local scores in row-major order; present only with `map: true`.                                    |
+| `performance` | Comparison milliseconds, including preparation and excluding decoding. Use `performance.now()` around warmed calls for benchmarks. |
+
+SSIM is not a percentage, exact-pixel equality check, or universal pass/fail threshold.
+A high mean can hide a small edit. Inspect the map or use a pixel-diff tool when
+individual pixels matter. `mssim` means mean SSIM, not the separate MS-SSIM algorithm.
+
+To inspect local differences, request a map explicitly:
+
+```js
+const { mssim, ssim_map } = ssim(before, after, { map: true })
+console.log(mssim, ssim_map.width, ssim_map.height)
+```
+
+The default returns the score without allocating a full local map. It still
+computes every required window with the same Gaussian weights and precision.
+
+## Applications
+
+| Task                                    | How SSIM helps                                                                                               | What else matters                                                               |
+| --------------------------------------- | ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------- |
+| Compression and image-processing checks | Measure structural change against the original; select the smallest encoded file meeting your quality target | Calibrate targets for your content; a score is not a human acceptance guarantee |
+| Screenshot diagnostics                  | Inspect a full-resolution map and its worst regions to find small structural defects                         | Add color/pixel checks when exact colors matter; calibrate nuisance tolerance   |
+| Aligned near-duplicate verification     | Compare a retrieved candidate with a reference after resizing/alignment                                      | Retrieval, crops, rotations and semantic matching need additional methods       |
+
+Our [measured application study](docs/Applications.md) includes 704 pairs,
+separate calibration/evaluation images, competing screenshot tools and explicit
+failure cases. Regional diagnostics retain the SSIM map but use different pooling;
+they are separate from the author-reference mean returned by default.
+
+## Accuracy
+
+The default is the authors’ Gaussian profile: 11×11 windows, sigma 1.5, population
+moments, MATLAB luminance and correctly aligned scale selection. Independent
+centered-moment, negative-score and degenerate-patch tests complement the published
+LIVE/IVC results. Scientific golden values are preserved.
+
+<!-- REFERENCE_SUMMARY:START -->
+
+The author Gaussian profile matches all **1,167 published LIVE/IVC scores** with
+maximum mean-score error **8.17e-14**, and reproduces the authors' human-rating
+rank correlations. See the study for configurations and limits.
+
+<!-- REFERENCE_SUMMARY:END -->
+
+[Reference fidelity](docs/Reference-fidelity.md) records exact errors, input/source
+hashes, human-rating correlations and comparator settings. Matching reference
+SSIM does not imply the best possible predictor of human preference on every dataset.
+
+## Performance
+
+<!-- AUTHOR_PERFORMANCE:START -->
+
+JavaScript Gaussian SSIM, including normal preparation and score calculation:
+
+| Implementation | 256×256 noise | 1024×768 local edit | 1920×1080 local edit |
+| --- | ---: | ---: | ---: |
+| SSIM.js default · score only | 4.34 ms | 11.89 ms | 24.76 ms |
+| BlazeDiff JS · score only | 10.01 ms | 44.41 ms | 122.68 ms |
+
+The current default is **2.14–4.96× faster** than the measured BlazeDiff JS Gaussian path across all seven fixtures.
+See the recorded configurations and workload limits below.
+
+<!-- AUTHOR_PERFORMANCE:END -->
+
+![JavaScript Gaussian SSIM timings](docs/assets/comparison-js.svg)
+
+These are our own three-round measurements on seven fixtures, using warm,
+repeated decoded-RGBA calls. Both rows return scores without maps; ordinary
+preparation and allocations are timed. Imports, decoding and initialization are
+excluded. Preprocessing and numerical choices differ, so these are complete API
+measurements rather than assertions of identical scores.
+
+The default Gaussian path uses separable filtering and symmetric taps with Float64
+moments. Every Gaussian tap is retained; the local map is opt-in.
+
+<!-- COMPARISON:START -->
+
+The broader JavaScript comparison separates three metric families:
+
+| Family | JavaScript implementations measured | Output / work |
+| --- | --- | --- |
+| Gaussian SSIM | SSIM.js, BlazeDiff JS | Dense weighted windows; default score-only calls above |
+| Uniform / block SSIM | SSIM.js Weber/Bezkrovny, ssim-grey, 4bitlabs, image-ssim, BlazeDiff JS box variants | Dense or non-overlapping windows; maps and pooling differ |
+| Pixel differences | pixelmatch, BlazeDiff core | Thresholded color-difference counts and anti-alias handling |
+
+Fewer windows or a pixel count changes the comparison contract. Compare timings within the required task, and evaluate detection quality separately.
+
+<!-- COMPARISON:END -->
+
+[Full JavaScript results and benchmark protocol](docs/Comparison.md) cover all seven
+fixtures and explain the different algorithms. [Application measurements](docs/Applications.md)
+report defect detection, false alarms and compression tradeoffs separately from speed.
+Changing-image/reference-reuse workloads, startup, memory and browser measurements
+have their own scopes; a repeated-pair Node result is not a universal speed guarantee.
+[Run the interactive demo](demo/README.md) with Einstein samples or your own images.
+
+## Choose a profile
+
+| Profile                  | Purpose                                                                      |
+| ------------------------ | ---------------------------------------------------------------------------- |
+| **`gaussian` (default)** | Match the original authors’ Gaussian SSIM reference.                         |
+| `weber`                  | Fast dense box windows, with the previous default pipeline.                  |
+| `bezkrovny`              | Coarse non-overlapping boxes and partial edge blocks.                        |
+| `fast`                   | Historical separable Gaussian pipeline and preprocessing.                    |
+| `original`               | Historical direct Gaussian port, retained as a compatibility/reference path. |
+
+Profiles are not numerically interchangeable. Gaussian weights, box weights,
+preprocessing, stride and edge coverage affect scores. [Algorithms](docs/Algorithms.md)
+explains what is equivalent and what differs.
+
+By default, automatic downsampling uses the shorter dimension and `maxSize: 256`;
+this is a scale parameter, not a strict size cap. Set `downsample: false` to inspect
+every full-resolution window. Sliding windows must fit after scaling.
+
+Upgrading from 3.x? The default now prioritizes author-reference fidelity. Review
+thresholds, or select `{ ssim: 'weber' }` to retain the previous default pipeline.
+See [Migration](docs/Migration.md).
+
+## Choose the right tool
+
+Use SSIM.js for Gaussian reference fidelity and numeric local maps across Node and
+browsers. [BlazeDiff SSIM](https://github.com/teimurjan/blazediff) also offers MS-SSIM
+and alternative pooling choices. [@4bitlabs/ssim](https://github.com/32bitkid/4bitlabs.ssim)
+offers sparse windows and reference reuse. [pixelmatch](https://github.com/mapbox/pixelmatch)
+counts changed pixels instead. Their scores and workloads differ; see [Comparison](docs/Comparison.md).
+
+## Validation and contributing
+
+[Validation](docs/Validation.md) covers published scores, full maps, native Node
+coverage, package consumers and browser engines. [Contributing](CONTRIBUTING.md)
+explains the checks and existing [individual CLA](CLA.md).
+
+Based on Wang et al. (2004), _Image Quality Assessment: From Error Visibility to
+Structural Similarity_ ([paper](assets/ssim.pdf), [reference](https://ece.uwaterloo.ca/~z70wang/research/iwssim/)).
+Dan Weber’s implementation and third-party attributions remain in [LICENSES](LICENSES).
+[MIT](LICENSE).

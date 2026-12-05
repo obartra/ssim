@@ -1,0 +1,16 @@
+{
+  "name": "ssim-comparison-benchmarks",
+  "private": true,
+  "type": "module",
+  "description": "Isolated comparison tools; none are dependencies of the published library.",
+  "dependencies": {
+    "@4bitlabs/ssim": "1.0.1",
+    "@blazediff/core": "2.0.3",
+    "@blazediff/ssim": "2.0.0",
+    "@blazediff/ssim-native": "6.2.1",
+    "@dannadori/image-score-js": "1.0.13",
+    "image-ssim": "0.2.0",
+    "pixelmatch": "8.0.0",
+    "ssim-grey": "0.1.0"
+  }
+}

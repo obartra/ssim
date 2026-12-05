@@ -1,0 +1,6 @@
+# Preserve the exact historical agreement and its recorded content hash.
+CLA.md
+
+# Preserve verbatim upstream wiki bodies and their recorded checksums.
+docs/history/wiki-baseline/*.md
+docs/history/Results-validation-original.md

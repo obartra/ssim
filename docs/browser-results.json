@@ -1,0 +1,151 @@
+{
+  "date": "2026-11-29",
+  "platform": "Linux x86_64",
+  "releaseMetadata": {
+    "edge": "https://edgeupdates.microsoft.com/api/products?view=enterprise",
+    "chrome": "https://googlechromelabs.github.io/chrome-for-testing/last-known-good-versions-with-downloads.json",
+    "firefox": "https://product-details.mozilla.org/1.0/firefox_versions.json"
+  },
+  "vendorResults": [
+    {
+      "browser": "Chrome for Testing",
+      "version": "158.0.8127.88",
+      "binary": "/tmp/ssim-chrome-158.0.8127.88/chrome-linux64/chrome",
+      "source": "https://storage.googleapis.com/chrome-for-testing-public/158.0.8127.88/linux64/chrome-linux64.zip",
+      "sha256": "59e3b43f8b3aaa292238fbdcfb36a93127debd53e212510dcdc2cc8812b4b57e",
+      "runner": "Playwright",
+      "cases": ["esm", "script"],
+      "status": "passed",
+      "bundleSha256": "4225b67448fac0ac1b4861f95fce59f1706c220ae9973632ee28905073f1ccab"
+    },
+    {
+      "browser": "Chrome for Testing",
+      "version": "157.0.8103.78",
+      "binary": "/tmp/ssim-chrome-157.0.8103.78/chrome-linux64/chrome",
+      "source": "https://storage.googleapis.com/chrome-for-testing-public/157.0.8103.78/linux64/chrome-linux64.zip",
+      "sha256": "9223832977a13db3646201b1341c1f9cf08afa3ceae92540116d7b0c062364fb",
+      "runner": "Playwright",
+      "cases": ["esm", "script"],
+      "status": "passed",
+      "bundleSha256": "4225b67448fac0ac1b4861f95fce59f1706c220ae9973632ee28905073f1ccab"
+    },
+    {
+      "version": "158.0.4370.45",
+      "binary": "/tmp/ssim-edge-158.0.4370.45/opt/microsoft/msedge/msedge",
+      "source": "https://packages.microsoft.com/repos/edge/pool/main/m/microsoft-edge-stable/microsoft-edge-stable_158.0.4370.45-1_amd64.deb",
+      "sha256": "cff51a8f3f86515ac406aa0fdd59cf74bd35b4e5a497fd40fdd8df92fa34f91c",
+      "reportedVersion": "Microsoft Edge 158.0.4370.45 unknown",
+      "runner": "Playwright",
+      "cases": ["esm", "script"],
+      "status": "passed",
+      "browser": "MicrosoftEdge",
+      "bundleSha256": "4225b67448fac0ac1b4861f95fce59f1706c220ae9973632ee28905073f1ccab"
+    },
+    {
+      "version": "157.0.4341.60",
+      "binary": "/tmp/ssim-edge-157.0.4341.60/opt/microsoft/msedge/msedge",
+      "source": "https://packages.microsoft.com/repos/edge/pool/main/m/microsoft-edge-stable/microsoft-edge-stable_157.0.4341.60-1_amd64.deb",
+      "sha256": "492b2d336d9c337814db72c51293807038ee0104654427f283fd344bca17c500",
+      "reportedVersion": "Microsoft Edge 157.0.4341.60 unknown",
+      "runner": "Playwright",
+      "cases": ["esm", "script"],
+      "status": "passed",
+      "browser": "MicrosoftEdge",
+      "bundleSha256": "4225b67448fac0ac1b4861f95fce59f1706c220ae9973632ee28905073f1ccab"
+    },
+    {
+      "browser": "firefox",
+      "version": "161.0",
+      "binary": "/tmp/ssim-firefox-161.0/firefox/firefox",
+      "source": "https://archive.mozilla.org/pub/firefox/releases/161.0/linux-x86_64/en-US/firefox-161.0.tar.xz",
+      "sha256": "3e9b1e5132d7b53b1ad968c7300281e90e6a0ef57d0656b1516202d686d25733",
+      "platform": "linux",
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64; rv:161.0) Gecko/20100101 Firefox/161.0",
+      "casesPerBuild": 37,
+      "builds": ["esm", "script"],
+      "largeWindowFormulaChecks": 3,
+      "status": "passed",
+      "bundleSha256": "4225b67448fac0ac1b4861f95fce59f1706c220ae9973632ee28905073f1ccab"
+    },
+    {
+      "browser": "firefox",
+      "version": "160.0.1",
+      "binary": "/tmp/ssim-firefox-160.0.1/firefox/firefox",
+      "source": "https://archive.mozilla.org/pub/firefox/releases/160.0.1/linux-x86_64/en-US/firefox-160.0.1.tar.xz",
+      "sha256": "844d8a77aa4672a08ded949b6206f84d91bb82f6637c090fd58c3126e9d44119",
+      "platform": "linux",
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64; rv:160.0) Gecko/20100101 Firefox/160.0",
+      "casesPerBuild": 37,
+      "builds": ["esm", "script"],
+      "largeWindowFormulaChecks": 3,
+      "status": "passed",
+      "bundleSha256": "4225b67448fac0ac1b4861f95fce59f1706c220ae9973632ee28905073f1ccab"
+    }
+  ],
+  "webdriverHarnessValidation": {
+    "browser": "MicrosoftEdge",
+    "version": "158.0.4370.45",
+    "platform": "linux",
+    "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+    "casesPerBuild": 37,
+    "builds": ["esm", "script"],
+    "largeWindowFormulaChecks": 3,
+    "status": "passed",
+    "bundleSha256": "4225b67448fac0ac1b4861f95fce59f1706c220ae9973632ee28905073f1ccab"
+  },
+  "actualSafari": "pending macOS CI; not available on this Linux host",
+  "candidateBundleSha256": "89e08cd7153cbffc036cd528a4a8535b927d320202352c978764859513fb148f",
+  "standardEngines": {
+    "engines": ["Chromium", "Firefox", "WebKit"],
+    "formats": ["esm", "script"],
+    "status": "passed",
+    "checks": 12,
+    "libraryChecks": 6,
+    "documentationChecks": 3,
+    "imageLoaderChecks": 3,
+    "bundleSha256": "89e08cd7153cbffc036cd528a4a8535b927d320202352c978764859513fb148f",
+    "scoreDefault": "Passed: mssim returned without own ssim_map property; explicit maps remain checked in both formats"
+  },
+  "authorProfile": "gaussian checked in ESM/script through Chromium/Firefox/WebKit and vendor builds; WebDriver suite adds 2 author-profile configurations",
+  "documentationExamples": {
+    "source": "docs/Node-and-Browsers.md",
+    "engines": ["Chromium", "Firefox", "WebKit"],
+    "status": "passed",
+    "literalSnippets": {
+      "browser-module": "677c4a14b2e3660095b9f633496214c4120f17831e9ac2196aea0a9e0f9c7b8d",
+      "worker": "bc2682b2fec701b3288cec040d7fdb521b969eebfd15e2abfee447e8bb3f03f1",
+      "worker-client": "c87536af0125abee1e5cfd1b83b919eb59ecb1a5d452f073d067d3b38399fba7"
+    },
+    "fixture": "opaque constant PNG/RGBA, 16x24, same closed-form luminance result; sender buffers retained",
+    "nodeExample": "Node/Sharp literal CLI also passes 16x24 preservation and closed-form luminance checks"
+  },
+  "imageLoading": {
+    "entry": "ssim.js/browser",
+    "engines": ["Chromium", "Firefox", "WebKit"],
+    "status": "passed",
+    "cases": [
+      "URL",
+      "Blob/File bytes",
+      "HTMLImageElement",
+      "natural dimensions",
+      "decode failure cleanup",
+      "comparison-only timing boundary"
+    ]
+  },
+  "demoVerification": {
+    "worker": "passed on Einstein fixtures, seven rows and 27 samples per row",
+    "visualUi": "unverified: supported managed preview relay failed readiness on port 4173",
+    "published": false
+  },
+  "scopeNote": "Standard engine, documentation and loading checks use the current bundle. Vendor/WebDriver records retain their earlier bundle fingerprints and are historical evidence.",
+  "scoreOnlyApi": {
+    "default": true,
+    "optInMap": "map:true",
+    "engines": ["Chromium", "Firefox", "WebKit"],
+    "numericTests": 121,
+    "unitTests": 115,
+    "coreCoveragePercent": 100,
+    "publishedMeansBitIdenticalToFullMapBaseline": 1167,
+    "node22and26TargetedTestsEach": 11
+  }
+}

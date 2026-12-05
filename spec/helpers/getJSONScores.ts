@@ -1,58 +1,37 @@
-import { resolve, sep } from 'path'
-import { readdirSync } from 'fs'
-import { readpixels } from './readpixels'
+import type { DecodedImage } from './readpixels.ts'
+import { resolve } from 'node:path'
+import { readpixels } from './readpixels.ts'
 
 export type LoadedData = {
-  file: ImageData
+  file: DecodedImage
   mssim: number
-  reference: ImageData
+  reference: DecodedImage
 }
 
-function filterFiles(file = '', extension: string) {
-  return file.toLowerCase().endsWith(extension)
-}
-
-async function fileToObjectPath(
-  scores: { [key: string]: number },
-  path: string,
-  fileName: string,
-  extension: string
-): Promise<{ [key: string]: LoadedData }> {
-  let referenceFile = (fileName.split(sep).pop() || '').split('_')[0] || ''
-
-  if (!referenceFile.endsWith(`.${extension}`)) {
-    referenceFile += `.${extension}`
-  }
-
-  if (scores[fileName] === 0) {
-    return {}
-  }
-
-  const reference = resolve(path, referenceFile)
-  const file = resolve(path, fileName)
-
-  return {
-    [fileName]: {
-      reference: await readpixels(reference),
-      file: await readpixels(file),
-      mssim: scores[fileName] || 0,
-    },
-  }
-}
-
+/** Load the indexed corpus, including genuine zero scores. Extra unindexed files
+ * do not silently become tests with invented metadata. */
 export async function getJSONScores(
-  scores: { [key: string]: number },
-  path: string,
+  scores: Record<string, number>,
+  directory: string,
   extension: string
-) {
-  const objects = await Promise.all(
-    readdirSync(path)
-      .filter((file) => filterFiles(file, extension))
-      .map((fileName) => fileToObjectPath(scores, path, fileName, extension))
+): Promise<Record<string, LoadedData>> {
+  const results = await Promise.all(
+    Object.entries(scores).map(async ([name, mssim]) => {
+      if (!name.toLowerCase().endsWith(`.${extension}`))
+        throw new Error(`Unexpected fixture extension: ${name}`)
+      const stem = name.split('_')[0]
+      const referenceName = stem.endsWith(`.${extension}`)
+        ? stem
+        : `${stem}.${extension}`
+      return [
+        name,
+        {
+          reference: await readpixels(resolve(directory, referenceName)),
+          file: await readpixels(resolve(directory, name)),
+          mssim,
+        },
+      ] as const
+    })
   )
-
-  return objects.reduce(
-    (acc, curr) => ({ ...acc, ...curr }),
-    {} as { [key: string]: LoadedData }
-  )
+  return Object.fromEntries(results)
 }

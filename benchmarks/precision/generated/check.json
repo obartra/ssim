@@ -1,0 +1,73 @@
+{
+  "exhaustiveRgb": {
+    "values": 16777216,
+    "mismatches": 0
+  },
+  "results": [
+    {
+      "id": "baseline",
+      "maxMean": 0,
+      "maxMap": 0
+    },
+    {
+      "id": "fused-prepare",
+      "maxMean": 0,
+      "maxMap": 0
+    },
+    {
+      "id": "unrolled11",
+      "maxMean": 0,
+      "maxMap": 0
+    },
+    {
+      "id": "combined",
+      "maxMean": 0,
+      "maxMap": 0
+    },
+    {
+      "id": "workspace",
+      "maxMean": 0,
+      "maxMap": 0
+    },
+    {
+      "id": "score-only",
+      "maxMean": 0,
+      "maxMap": 0
+    },
+    {
+      "id": "mixed-rows",
+      "maxMean": 1.7938949292695128e-7,
+      "maxMap": 0.0000376854433367102
+    },
+    {
+      "id": "mixed-inputs",
+      "maxMean": 4.2957137846855176e-10,
+      "maxMap": 1.0632813873812097e-7
+    },
+    {
+      "id": "mixed-both",
+      "maxMean": 1.7938949292695128e-7,
+      "maxMap": 0.0000376854433367102
+    },
+    {
+      "id": "truncated9",
+      "maxMean": 0.003921594871651779,
+      "maxMap": 0.25598827340145613
+    },
+    {
+      "id": "scalar64",
+      "maxMean": 0,
+      "maxMap": 0
+    },
+    {
+      "id": "simd64",
+      "maxMean": 0,
+      "maxMap": 0
+    },
+    {
+      "id": "simd32",
+      "maxMean": 7.373236754482093e-8,
+      "maxMap": 0.00024117968979353588
+    }
+  ]
+}

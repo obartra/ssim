@@ -1,0 +1,59 @@
+{
+  "purpose": "Exploratory controlled application study, not human perceptual accuracy or a real-site bug benchmark",
+  "screenshots": {
+    "sources": 32,
+    "dimensions": [
+      [320, 240],
+      [768, 512]
+    ],
+    "split": "seed modulo 4 < 2 calibrates; remaining source images evaluate; every mutation of a source stays together",
+    "accepted": [
+      "identical",
+      "rounding-noise (deterministic RGB +/-1)",
+      "jpeg-99"
+    ],
+    "rejected": [
+      "missing-icon",
+      "missing-text",
+      "moved-button",
+      "equal-rounded-luminance color-only",
+      "border-line",
+      "tiny-mark",
+      "3x3 blur"
+    ],
+    "labels": "Planted mutations and an explicitly chosen tolerance policy, not human judgments; accepting JPEG noise is application-specific",
+    "secondPolicy": "Also evaluate a stricter lossless-screenshot policy, excluding jpeg-99 from calibration and evaluation. All other rows/metrics are identical. Both policies are specified before the full run."
+  },
+  "duplicates": {
+    "sources": 24,
+    "dimensions": [320, 240],
+    "selection": "First 24 sorted LIVE reference filenames, uniformly resized to a common thumbnail geometry",
+    "split": "source index modulo 4 < 2 calibrates; other sources evaluate; unrelated comparison images come from the same partition",
+    "accepted": [
+      "identical",
+      "jpeg-85",
+      "jpeg-55",
+      "3x3 blur",
+      "one-pixel-shift",
+      "75 percent resize roundtrip"
+    ],
+    "rejected": [
+      "next unrelated photograph in partition",
+      "offset unrelated photograph in partition"
+    ],
+    "labels": "Source provenance, not semantic duplicate labels; no crops, rotation, independent captures or retrieval-index claims"
+  },
+  "threshold": "For each continuous metric, the largest damage score among accepted calibration pairs. Flag strictly greater values. Zero calibration false alarms by construction; evaluation false alarms and recall reported separately. looks-same only exposes equality in this adapter: use its fixed boolean decision instead, and report its calibration/evaluation false alarms. AUROC uses evaluation pairs and half credit for ties.",
+  "regional": "Author Gaussian downsample:false map; sliding 16x16/32x32 square mean over local scores. Diagnostic aggregation changes pooling, not the computed SSIM map. Report separately from canonical mean.",
+  "hybrid": "Flag if either separately calibrated 16x16 regional SSIM or regional RGB RMS guard flags. This is a two-metric application rule, not a new SSIM score.",
+  "codec": "Eight JPEG settings .35/.5/.65/.75/.85/.9/.95/.99 on each photographic thumbnail. Choose smallest actual encoded size meeting canonical mean SSIM .95 or .99. Baseline is JPEG .99. No target tuning or human-acceptability claim; inspect all candidates rather than assume monotonicity.",
+  "measurements": "Every pair is recomputed three times with rotating metric order and identical-result assertions; input bytes hashed before/after. PNG encoding is outside comparison timers. Decoded APIs and encoded PNG APIs have different timing domains; these diagnostic timings are not a controlled cross-library throughput ranking.",
+  "precision": "Canonical library and defaults unchanged. Regional, RGB and hybrid outputs are additional application diagnostics only.",
+  "limits": [
+    "Small controlled synthetic UI sample",
+    "Fixed rendering stack; no cross-browser/font/DPR nuisance labels",
+    "Constructed duplicate negatives are not a hard semantic retrieval corpus",
+    "Only one JPEG encoder and thumbnail geometry",
+    "Exploratory, not a pristine preregistered human study"
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "node": "v24.22.3",
+  "algorithm": "weber",
+  "windowSize": 11,
+  "warmup": 8,
+  "iterations": 16,
+  "baselineSha256": "46b0b5c3f76eabb8f199e0c18d008cdd214f427e08dce973e9047eaf2262db04",
+  "bundleSha256": "1d6190dfee377445d5bf096eabbe00039bad9e488e09dc4fa69cdd1ef13b6d3d",
+  "results": [
+    {
+      "width": 256,
+      "height": 256,
+      "downsample": false,
+      "effectiveWidth": 256,
+      "effectiveHeight": 256,
+      "medianMs": {
+        "legacy": 19.454497499999974,
+        "javascript": 1.4711884999999825,
+        "baseline": 1.3930205000000342
+      },
+      "typedBufferEstimates": {
+        "unfusedWideJsAllocationBytes": 5586888,
+        "prefixJsAllocationBytes": 2641960,
+        "rollingJsAllocationBytes": 10240
+      }
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "downsample": "original",
+      "effectiveWidth": 342,
+      "effectiveHeight": 256,
+      "medianMs": {
+        "legacy": 79.35911749999991,
+        "javascript": 6.943639000000076,
+        "baseline": 8.552730999999994
+      },
+      "typedBufferEstimates": {
+        "unfusedWideJsAllocationBytes": 7493336,
+        "prefixJsAllocationBytes": 3526040,
+        "rollingJsAllocationBytes": 13680
+      }
+    }
+  ]
+}

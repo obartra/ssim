@@ -1,20 +1,19 @@
 {
-  "extends": ["config:base", "group:all"],
-  "automerge": true,
-  "updateLockFiles": true,
-  "ignoreDeps": [],
+  "extends": ["config:recommended"],
+  "automerge": false,
+  "rangeStrategy": "pin",
   "packageRules": [
     {
-      "packagePatterns": ["*"],
-      "rangeStrategy": "bump"
+      "matchPackageNames": ["typescript"],
+      "allowedVersions": "<6.1"
     },
     {
-      "depTypeList": ["devDependencies"],
-      "rangeStrategy": "pin"
+      "matchPackageNames": ["ssim-legacy"],
+      "enabled": false
     },
     {
-      "depTypeList": ["peerDependencies"],
-      "rangeStrategy": "widen"
+      "matchPackageNames": ["@types/node"],
+      "allowedVersions": "<23"
     }
   ]
 }

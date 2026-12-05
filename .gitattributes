@@ -1,0 +1,6 @@
+# Preserve checksum-verified historical wiki bodies on every checkout platform.
+docs/history/wiki-baseline/*.md text eol=lf
+docs/history/Results-validation-original.md text eol=lf
+
+# Keep the signed agreement byte-identical to the recorded gist on Windows.
+CLA.md text eol=lf

@@ -1,0 +1,316 @@
+{
+  "source": "docs/benchmarks/author-reference-node24.json",
+  "sourceSha256": "0c1fea1613bd1a6486c2f4a432049dc4ba578016535ad5790938e54f20a4432a",
+  "bundleSha256": "89e08cd7153cbffc036cd528a4a8535b927d320202352c978764859513fb148f",
+  "analysisScriptSha256": "b6053e5cacef8ebacd05ab59746b0e496c0c0cb0922ff28b0585c1637a3c08c4",
+  "requirementsSha256": "ac06a2e07b1a9a48ca78e3bec2b4559403612c438dd5d098e0bee6ba840fcb3c",
+  "environment": {
+    "python": "3.12.14",
+    "scipy": "1.17.0"
+  },
+  "protocol": {
+    "LIVE": "779 distorted images, 203 published-original records excluded; negate DMOS so higher is better",
+    "IVC": "185 distorted images; MOS higher is better",
+    "rankTies": "scipy average ranks; Kendall tau-b tie correction",
+    "claims": "Descriptive correlations on these data; no significance/superiority claim, no logistic fit, no new subjective experiment."
+  },
+  "referenceFidelity": {
+    "all": {
+      "gaussian": {
+        "pairs": 1167,
+        "meanAbsoluteError": 6.082978070601791e-15,
+        "maxAbsoluteError": 8.171241461241152e-14
+      },
+      "fast-legacy": {
+        "pairs": 1167,
+        "meanAbsoluteError": 0.0034232737407093703,
+        "maxAbsoluteError": 0.12162380048071353
+      },
+      "original-legacy": {
+        "pairs": 1167,
+        "meanAbsoluteError": 0.003423273740707443,
+        "maxAbsoluteError": 0.12162380048072874
+      },
+      "weber-legacy": {
+        "pairs": 1167,
+        "meanAbsoluteError": 0.024013770637835,
+        "maxAbsoluteError": 0.15401580821851524
+      },
+      "bezkrovny-legacy": {
+        "pairs": 1167,
+        "meanAbsoluteError": 0.02301153104547846,
+        "maxAbsoluteError": 0.14838692893819583
+      },
+      "blaze-gaussian": {
+        "pairs": 1167,
+        "meanAbsoluteError": 0.0034804384782650215,
+        "maxAbsoluteError": 0.12131407735753341
+      },
+      "native-gaussian": {
+        "pairs": 1167,
+        "meanAbsoluteError": 0.003480444922442989,
+        "maxAbsoluteError": 0.12131405306866028
+      },
+      "ssim-grey": {
+        "pairs": 1167,
+        "meanAbsoluteError": 0.05689634147823068,
+        "maxAbsoluteError": 0.2707917338236064
+      },
+      "fourbit": {
+        "pairs": 1167,
+        "meanAbsoluteError": 0.061434491644675,
+        "maxAbsoluteError": 0.3063162077782959
+      },
+      "image-ssim": {
+        "pairs": 1167,
+        "meanAbsoluteError": 0.061434491646011724,
+        "maxAbsoluteError": 0.3063162077783448
+      },
+      "blaze-sparse": {
+        "pairs": 1167,
+        "meanAbsoluteError": 0.06911678245952282,
+        "maxAbsoluteError": 0.9327500369296359
+      }
+    },
+    "LIVE": {
+      "gaussian": {
+        "pairs": 982,
+        "meanAbsoluteError": 6.065483598523973e-15,
+        "maxAbsoluteError": 8.171241461241152e-14
+      },
+      "fast-legacy": {
+        "pairs": 982,
+        "meanAbsoluteError": 0.002350034771683343,
+        "maxAbsoluteError": 0.046964755918193046
+      },
+      "original-legacy": {
+        "pairs": 982,
+        "meanAbsoluteError": 0.0023500347716816656,
+        "maxAbsoluteError": 0.046964755918173506
+      },
+      "weber-legacy": {
+        "pairs": 982,
+        "meanAbsoluteError": 0.02368481372181794,
+        "maxAbsoluteError": 0.15401580821851524
+      },
+      "bezkrovny-legacy": {
+        "pairs": 982,
+        "meanAbsoluteError": 0.023382890417181446,
+        "maxAbsoluteError": 0.14838692893819583
+      },
+      "blaze-gaussian": {
+        "pairs": 982,
+        "meanAbsoluteError": 0.0024256993658551998,
+        "maxAbsoluteError": 0.046619329443186364
+      },
+      "native-gaussian": {
+        "pairs": 982,
+        "meanAbsoluteError": 0.0024256947526010543,
+        "maxAbsoluteError": 0.04661845603025394
+      },
+      "ssim-grey": {
+        "pairs": 982,
+        "meanAbsoluteError": 0.056048620872796245,
+        "maxAbsoluteError": 0.2707917338236064
+      },
+      "fourbit": {
+        "pairs": 982,
+        "meanAbsoluteError": 0.06044597631184664,
+        "maxAbsoluteError": 0.3063162077782959
+      },
+      "image-ssim": {
+        "pairs": 982,
+        "meanAbsoluteError": 0.060445976312979564,
+        "maxAbsoluteError": 0.3063162077783448
+      },
+      "blaze-sparse": {
+        "pairs": 982,
+        "meanAbsoluteError": 0.07285021589232694,
+        "maxAbsoluteError": 0.9327500369296359
+      }
+    },
+    "IVC": {
+      "gaussian": {
+        "pairs": 185,
+        "meanAbsoluteError": 6.1758406196851274e-15,
+        "maxAbsoluteError": 4.318767565791859e-14
+      },
+      "fast-legacy": {
+        "pairs": 185,
+        "meanAbsoluteError": 0.00912014221413402,
+        "maxAbsoluteError": 0.12162380048071353
+      },
+      "original-legacy": {
+        "pairs": 185,
+        "meanAbsoluteError": 0.00912014221413075,
+        "maxAbsoluteError": 0.12162380048072874
+      },
+      "weber-legacy": {
+        "pairs": 185,
+        "meanAbsoluteError": 0.02575990951096341,
+        "maxAbsoluteError": 0.08442604652981311
+      },
+      "bezkrovny-legacy": {
+        "pairs": 185,
+        "meanAbsoluteError": 0.021040315353519808,
+        "maxAbsoluteError": 0.090929231842105
+      },
+      "blaze-gaussian": {
+        "pairs": 185,
+        "meanAbsoluteError": 0.00907910771278634,
+        "maxAbsoluteError": 0.12131407735753341
+      },
+      "native-gaussian": {
+        "pairs": 185,
+        "meanAbsoluteError": 0.009079172851009348,
+        "maxAbsoluteError": 0.12131405306866028
+      },
+      "ssim-grey": {
+        "pairs": 185,
+        "meanAbsoluteError": 0.06139613409734772,
+        "maxAbsoluteError": 0.19129217210687233
+      },
+      "fourbit": {
+        "pairs": 185,
+        "meanAbsoluteError": 0.06668163789785052,
+        "maxAbsoluteError": 0.20000823427057612
+      },
+      "image-ssim": {
+        "pairs": 185,
+        "meanAbsoluteError": 0.06668163790026904,
+        "maxAbsoluteError": 0.20000823427210368
+      },
+      "blaze-sparse": {
+        "pairs": 185,
+        "meanAbsoluteError": 0.04929931418377323,
+        "maxAbsoluteError": 0.26796788471050714
+      }
+    }
+  },
+  "opinionCorrelations": {
+    "LIVE": {
+      "author": {
+        "pairs": 779,
+        "spearman": 0.9479038007933525,
+        "kendallTauB": 0.7962907047989185
+      },
+      "gaussian": {
+        "pairs": 779,
+        "spearman": 0.9479038007933525,
+        "kendallTauB": 0.7962907047989185
+      },
+      "fast-legacy": {
+        "pairs": 779,
+        "spearman": 0.9446893793577973,
+        "kendallTauB": 0.7896773345020315
+      },
+      "original-legacy": {
+        "pairs": 779,
+        "spearman": 0.9446893793577973,
+        "kendallTauB": 0.7896773345020315
+      },
+      "weber-legacy": {
+        "pairs": 779,
+        "spearman": 0.9467365679600386,
+        "kendallTauB": 0.7947198643491589
+      },
+      "bezkrovny-legacy": {
+        "pairs": 779,
+        "spearman": 0.9473480058543456,
+        "kendallTauB": 0.7958616937517152
+      },
+      "blaze-gaussian": {
+        "pairs": 779,
+        "spearman": 0.9446059403094066,
+        "kendallTauB": 0.7895057300831503
+      },
+      "native-gaussian": {
+        "pairs": 779,
+        "spearman": 0.9446059403094066,
+        "kendallTauB": 0.7895057300831503
+      },
+      "ssim-grey": {
+        "pairs": 779,
+        "spearman": 0.9276309043359947,
+        "kendallTauB": 0.7588545408029678
+      },
+      "fourbit": {
+        "pairs": 779,
+        "spearman": 0.92377275584594,
+        "kendallTauB": 0.753904413335238
+      },
+      "image-ssim": {
+        "pairs": 779,
+        "spearman": 0.92377275584594,
+        "kendallTauB": 0.753904413335238
+      },
+      "blaze-sparse": {
+        "pairs": 779,
+        "spearman": 0.9312214487955854,
+        "kendallTauB": 0.7669331488303027
+      }
+    },
+    "IVC": {
+      "author": {
+        "pairs": 185,
+        "spearman": 0.9018199822084184,
+        "kendallTauB": 0.7223054643327863
+      },
+      "gaussian": {
+        "pairs": 185,
+        "spearman": 0.9018199822084184,
+        "kendallTauB": 0.7223054643327863
+      },
+      "fast-legacy": {
+        "pairs": 185,
+        "spearman": 0.8442395211097121,
+        "kendallTauB": 0.6533288653351005
+      },
+      "original-legacy": {
+        "pairs": 185,
+        "spearman": 0.8442395211097121,
+        "kendallTauB": 0.6533288653351005
+      },
+      "weber-legacy": {
+        "pairs": 185,
+        "spearman": 0.8489424040615297,
+        "kendallTauB": 0.6607698340625906
+      },
+      "bezkrovny-legacy": {
+        "pairs": 185,
+        "spearman": 0.8432064412190468,
+        "kendallTauB": 0.6546280820970433
+      },
+      "blaze-gaussian": {
+        "pairs": 185,
+        "spearman": 0.8447721733102201,
+        "kendallTauB": 0.654273750252877
+      },
+      "native-gaussian": {
+        "pairs": 185,
+        "spearman": 0.8447721733102201,
+        "kendallTauB": 0.654273750252877
+      },
+      "ssim-grey": {
+        "pairs": 185,
+        "spearman": 0.808082672716142,
+        "kendallTauB": 0.6194311189098679
+      },
+      "fourbit": {
+        "pairs": 185,
+        "spearman": 0.8104767642792802,
+        "kendallTauB": 0.6189586764509798
+      },
+      "image-ssim": {
+        "pairs": 185,
+        "spearman": 0.8104767642792802,
+        "kendallTauB": 0.6189586764509798
+      },
+      "blaze-sparse": {
+        "pairs": 185,
+        "spearman": 0.8437571012341627,
+        "kendallTauB": 0.6471871133695533
+      }
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "ssim-application-study",
+  "private": true,
+  "type": "module",
+  "description": "Isolated application measurements; no consumer dependencies.",
+  "dependencies": {
+    "odiff-bin": "4.5.0",
+    "resemblejs": "5.0.0",
+    "looks-same": "10.0.1"
+  },
+  "overrides": {
+    "resemblejs": {
+      "canvas": "3.2.3"
+    }
+  }
+}

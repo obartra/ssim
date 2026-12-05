@@ -1,0 +1,54 @@
+{
+  "node": "v24.22.3",
+  "algorithm": "weber",
+  "windowSize": 11,
+  "warmup": 3,
+  "iterations": 10,
+  "results": [
+    {
+      "width": 256,
+      "height": 256,
+      "downsample": false,
+      "effectiveWidth": 256,
+      "effectiveHeight": 256,
+      "medianMs": {
+        "legacy": 16.604777499999983,
+        "javascript": 3.8725479999999948
+      },
+      "typedBufferEstimates": {
+        "unfusedWideJsAllocationBytes": 5586888,
+        "fusedJsAllocationBytes": 2641960
+      }
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "downsample": false,
+      "effectiveWidth": 1024,
+      "effectiveHeight": 768,
+      "medianMs": {
+        "legacy": 175.34104350000007,
+        "javascript": 29.72374650000006
+      },
+      "typedBufferEstimates": {
+        "unfusedWideJsAllocationBytes": 68564936,
+        "fusedJsAllocationBytes": 31529000
+      }
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "downsample": "original",
+      "effectiveWidth": 342,
+      "effectiveHeight": 256,
+      "medianMs": {
+        "legacy": 80.60353299999952,
+        "javascript": 15.458341999999902
+      },
+      "typedBufferEstimates": {
+        "unfusedWideJsAllocationBytes": 7493336,
+        "fusedJsAllocationBytes": 3526040
+      }
+    }
+  ]
+}

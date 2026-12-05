@@ -10,79 +10,146 @@
  *
  * @namespace bezkrovnySsim
  */
-import { average, variance, covariance } from './math'
-import { sub } from './matlab'
-import { Options, Matrix } from './types'
+import type { Options, ImageMatrix } from './types'
 
-/**
- * Generates a SSIM map based on two input image matrices.
- *
- * Images must be a 2-Dimensional grayscale image
- *
- * This method produces a simliar output to `assets/ssim.m` (~1%) when running on Matlab. It's based
- * of Igor Bezkrovny's TypeScript implementation
- *
- * @method bezkrovnySsim
- * @param {Matrix} pixels1 - The reference matrix
- * @param {Matrix} pixels2 - The second matrix to compare against
- * @param {Options} options - The input options parameter
- * @returns {Matrix} ssim_map - A matrix containing the map of computed SSIMs
- * @public
- * @memberOf bezkrovnySsim
- */
+/** Non-overlapping SSIM windows, including partial windows at the image edges. */
 export function bezkrovnySsim(
-  pixels1: Matrix,
-  pixels2: Matrix,
-  options: Options
+  pixels1: ImageMatrix,
+  pixels2: ImageMatrix,
+  options: Options,
+  map = true
 ) {
-  const { windowSize } = options
+  const { windowSize, bitDepth, k1, k2 } = options
+  if (
+    pixels1.data instanceof Uint8Array &&
+    pixels2.data instanceof Uint8Array &&
+    windowSize <= 64 &&
+    k1 === 0.01 &&
+    k2 === 0.03 &&
+    bitDepth === 8
+  ) {
+    return byteBlocks(pixels1, pixels2, options, map)
+  }
   const width = Math.ceil(pixels1.width / windowSize)
   const height = Math.ceil(pixels1.height / windowSize)
-  const data = new Array(width * height)
-  let counter = 0
-
-  for (let y = 0; y < pixels1.height; y += windowSize) {
-    for (let x = 0; x < pixels1.width; x += windowSize) {
-      const windowWidth = Math.min(windowSize, pixels1.width - x)
-      const windowHeight = Math.min(windowSize, pixels1.height - y)
-
-      const values1 = sub(pixels1, x, windowHeight, y, windowWidth)
-      const values2 = sub(pixels2, x, windowHeight, y, windowWidth)
-
-      data[counter++] = windowSsim(values1, values2, options)
-    }
-  }
-  return { data, width, height }
-}
-
-/**
- * Generates the per-window ssim value
- *
- * @method windowSsim
- * @param {Matrix} values1 - The matrix of the ssim window to compute for image 1
- * @param {Matrix} values2 - The matrix of the ssim window to compute for image 2
- * @param {Options} options - The input options parameter
- * @returns {Number} ssim - The ssim value at the current window
- * @private
- * @memberOf bezkrovnySsim
- */
-function windowSsim(
-  { data: values1 }: Matrix,
-  { data: values2 }: Matrix,
-  { bitDepth, k1, k2 }: Options
-): number {
+  const data = map ? new Array<number>(width * height) : []
+  let sum = 0
   const L = 2 ** bitDepth - 1
   const c1 = (k1 * L) ** 2
   const c2 = (k2 * L) ** 2
-  const average1 = average(values1)
-  const average2 = average(values2)
-  const σSqx = variance(values1, average1)
-  const σSqy = variance(values2, average2)
-  const σxy = covariance(values1, values2, average1, average2)
+  let counter = 0
+  for (let y = 0; y < pixels1.height; y += windowSize) {
+    for (let x = 0; x < pixels1.width; x += windowSize) {
+      const endX = Math.min(pixels1.width, x + windowSize)
+      const endY = Math.min(pixels1.height, y + windowSize)
+      const count = (endX - x) * (endY - y)
+      let sumX = 0,
+        sumY = 0
+      // Match the previous cropped-array mean's row-major accumulation order.
+      for (let row = y; row < endY; row++) {
+        for (let column = x; column < endX; column++) {
+          const offset = row * pixels1.width + column
+          sumX += pixels1.data[offset]
+          sumY += pixels2.data[offset]
+        }
+      }
+      const meanX = sumX / count,
+        meanY = sumY / count
+      let varianceX = 0,
+        varianceY = 0,
+        covariance = 0
+      // All three moments use the previous reverse accumulation order. Fuse
+      // their passes without allocating/copying two arrays for each window.
+      for (let row = endY - 1; row >= y; row--) {
+        for (let column = endX - 1; column >= x; column--) {
+          const offset = row * pixels1.width + column
+          const dx = pixels1.data[offset] - meanX
+          const dy = pixels2.data[offset] - meanY
+          varianceX += dx ** 2
+          varianceY += dy ** 2
+          covariance += dx * dy
+        }
+      }
+      varianceX /= count
+      varianceY /= count
+      covariance /= count
+      const numerator = (2 * meanX * meanY + c1) * (2 * covariance + c2)
+      const denom1 = meanX ** 2 + meanY ** 2 + c1
+      const denom2 = varianceX + varianceY + c2
+      const value = numerator / (denom1 * denom2)
+      if (map) data[counter] = value
+      else sum += value
+      counter++
+    }
+  }
+  return {
+    data,
+    width,
+    height,
+    ...(map ? {} : { mssim: sum / (width * height) }),
+  }
+}
 
-  const numerator = (2 * average1 * average2 + c1) * (2 * σxy + c2)
-  const denom1 = average1 ** 2 + average2 ** 2 + c1
-  const denom2 = σSqx + σSqy + c2
-
-  return numerator / (denom1 * denom2)
+/** Small byte-block sums/products are exact, including N*sumSquares-sum^2.
+ * Scale C1/C2 by N^2 to evaluate SSIM without per-block moment divisions.
+ * Fractional inputs, large blocks, and custom constants retain centered moments. */
+function byteBlocks(
+  pixels1: ImageMatrix,
+  pixels2: ImageMatrix,
+  options: Options,
+  map = true
+) {
+  const { windowSize, bitDepth, k1, k2 } = options
+  const { width: sourceWidth, height: sourceHeight, data: a } = pixels1
+  const b = pixels2.data
+  const width = Math.ceil(sourceWidth / windowSize),
+    height = Math.ceil(sourceHeight / windowSize)
+  const data = map ? new Array<number>(width * height) : []
+  let sum = 0
+  const L = 2 ** bitDepth - 1,
+    c1 = (k1 * L) ** 2,
+    c2 = (k2 * L) ** 2
+  let index = 0
+  for (let y = 0; y < sourceHeight; y += windowSize) {
+    for (let x = 0; x < sourceWidth; x += windowSize) {
+      const endY = Math.min(sourceHeight, y + windowSize),
+        endX = Math.min(sourceWidth, x + windowSize)
+      const count = (endX - x) * (endY - y)
+      let sx = 0,
+        sy = 0,
+        xx = 0,
+        yy = 0,
+        xy = 0
+      for (let row = y; row < endY; row++)
+        for (let column = x; column < endX; column++) {
+          const offset = row * sourceWidth + column,
+            av = a[offset],
+            bv = b[offset]
+          sx += av
+          sy += bv
+          xx += av * av
+          yy += bv * bv
+          xy += av * bv
+        }
+      const countSquared = count * count
+      const c1n = c1 * countSquared,
+        c2n = c2 * countSquared
+      const meanProduct = sx * sy
+      const meanSquares = sx * sx + sy * sy
+      const covariance = count * xy - meanProduct
+      const variances = count * (xx + yy) - meanSquares
+      const value =
+        ((2 * meanProduct + c1n) * (2 * covariance + c2n)) /
+        ((meanSquares + c1n) * (variances + c2n))
+      if (map) data[index] = value
+      else sum += value
+      index++
+    }
+  }
+  return {
+    width,
+    height,
+    data,
+    ...(map ? {} : { mssim: sum / (width * height) }),
+  }
 }

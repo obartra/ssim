@@ -1,0 +1,112 @@
+{
+  "compiler": "Debian clang version 19.1.7 (3+b1)\nTarget: x86_64-pc-linux-gnu\nThread model: posix\nInstalledDir: /tmp/ssim-llvm19/usr/lib/llvm-19/bin\n",
+  "sourceSha256": "658ac745105831e83dfcaddb3017732dccfaac39564a8f005c5cd15e20fa05a9",
+  "builds": [
+    {
+      "id": "scalar64",
+      "precision": 64,
+      "lanes": 1,
+      "args": [
+        "--target=wasm32",
+        "-O3",
+        "-nostdlib",
+        "-ffp-contract=off",
+        "-DPRECISION=64",
+        "-DLANES=1",
+        "-fuse-ld=/tmp/ssim-llvm19/usr/bin/wasm-ld-19",
+        "-Wl,--no-entry",
+        "-Wl,--export=compare",
+        "-Wl,--export=__heap_base",
+        "-Wl,--export-memory",
+        "-Wl,--initial-memory=131072",
+        "-Wl,--max-memory=536870912",
+        "-fno-vectorize",
+        "-fno-slp-vectorize",
+        "/workspace/ssim/benchmarks/precision/gaussian.c",
+        "-o",
+        "/workspace/ssim/benchmarks/precision/generated/scalar64.wasm"
+      ],
+      "bytes": 5113,
+      "sha256": "f1db7a4ec3d594838fa440e7f9a189d6d15e305af1d24a43c50e0ab295ad2c93"
+    },
+    {
+      "id": "simd64",
+      "precision": 64,
+      "lanes": 2,
+      "args": [
+        "--target=wasm32",
+        "-O3",
+        "-nostdlib",
+        "-ffp-contract=off",
+        "-DPRECISION=64",
+        "-DLANES=2",
+        "-fuse-ld=/tmp/ssim-llvm19/usr/bin/wasm-ld-19",
+        "-Wl,--no-entry",
+        "-Wl,--export=compare",
+        "-Wl,--export=__heap_base",
+        "-Wl,--export-memory",
+        "-Wl,--initial-memory=131072",
+        "-Wl,--max-memory=536870912",
+        "-msimd128",
+        "/workspace/ssim/benchmarks/precision/gaussian.c",
+        "-o",
+        "/workspace/ssim/benchmarks/precision/generated/simd64.wasm"
+      ],
+      "bytes": 5683,
+      "sha256": "ab9fbe1b8c07814c4355692a465276815182ef0ad0e30d092c023810eacff495"
+    },
+    {
+      "id": "simd32",
+      "precision": 32,
+      "lanes": 4,
+      "args": [
+        "--target=wasm32",
+        "-O3",
+        "-nostdlib",
+        "-ffp-contract=off",
+        "-DPRECISION=32",
+        "-DLANES=4",
+        "-fuse-ld=/tmp/ssim-llvm19/usr/bin/wasm-ld-19",
+        "-Wl,--no-entry",
+        "-Wl,--export=compare",
+        "-Wl,--export=__heap_base",
+        "-Wl,--export-memory",
+        "-Wl,--initial-memory=131072",
+        "-Wl,--max-memory=536870912",
+        "-msimd128",
+        "/workspace/ssim/benchmarks/precision/gaussian.c",
+        "-o",
+        "/workspace/ssim/benchmarks/precision/generated/simd32.wasm"
+      ],
+      "bytes": 9448,
+      "sha256": "b6ca9da512c2cf0d2e42b691109799a9a8a030bd00b96511978617a59b42a136"
+    },
+    {
+      "id": "cached64",
+      "precision": 64,
+      "lanes": 2,
+      "args": [
+        "--target=wasm32",
+        "-O3",
+        "-nostdlib",
+        "-ffp-contract=off",
+        "-DPRECISION=64",
+        "-DLANES=2",
+        "-fuse-ld=/tmp/ssim-llvm19/usr/bin/wasm-ld-19",
+        "-Wl,--no-entry",
+        "-Wl,--export=compare",
+        "-Wl,--export=__heap_base",
+        "-Wl,--export-memory",
+        "-Wl,--initial-memory=131072",
+        "-Wl,--max-memory=536870912",
+        "-msimd128",
+        "-Wl,--export=initReference",
+        "/workspace/ssim/benchmarks/precision/cache.c",
+        "-o",
+        "/workspace/ssim/benchmarks/precision/generated/cached64.wasm"
+      ],
+      "bytes": 11788,
+      "sha256": "09cbf980f4bbfc4a6f835dde5a518309dec7e723dd701099a2d00e440295855b"
+    }
+  ]
+}

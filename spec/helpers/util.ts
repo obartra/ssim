@@ -1,34 +1,9 @@
-import { Matrix, ImageData } from '../../src/types'
+import type { Matrix } from '../../dist/types.js'
 
-type AnyMatrix =
-  | Matrix
-  | (ImageData & {
-      data?: Uint8ClampedArray
-    })
-
-export function flatDataToMx({
-  data: d,
-  width,
-  height,
-}: AnyMatrix): number[][] {
-  const matrix: number[][] = []
-
-  for (let i = 0; i < height; i++) {
-    matrix[i] = []
-    for (let j = 0; j < width; j++) {
-      const index = j * height + i
-
-      matrix[i][j] = d[index]
-    }
-  }
-
-  return matrix
-}
-
-export function flatMxToData(mx: number[][] = []): Matrix {
+export function flatMxToData(matrix: number[][]): Matrix {
   return {
-    data: ([] as number[]).concat(...mx),
-    width: mx[0].length,
-    height: mx.length,
+    data: matrix.flat(),
+    width: matrix[0].length,
+    height: matrix.length,
   }
 }

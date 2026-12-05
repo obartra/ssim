@@ -1,0 +1,34 @@
+{
+  "node": "v24.22.3",
+  "go": "go1.27.4",
+  "platform": "linux",
+  "arch": "x64",
+  "binaryBytes": 1540256,
+  "protocol": "32-byte header + two rounded grayscale byte arrays; binary float64 score/map output",
+  "includes": "common preparation, process startup, stdin/stdout transfer, result copy",
+  "warmup": 3,
+  "iterations": 10,
+  "results": [
+    {
+      "width": 256,
+      "height": 256,
+      "downsample": false,
+      "javascriptMedianMs": 6.089570000000009,
+      "goExecutableMedianMs": 10.820172999999997
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "downsample": false,
+      "javascriptMedianMs": 41.889797000000044,
+      "goExecutableMedianMs": 74.36080649999997
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "downsample": "original",
+      "javascriptMedianMs": 64.97724049999988,
+      "goExecutableMedianMs": 90.26102450000053
+    }
+  ]
+}

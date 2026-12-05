@@ -1,18 +1,41 @@
 {
   "name": "ssim.js",
-  "description": "JavaScript implementation of the SSIM algorithm",
-  "main": "dist/index",
-  "typings": "dist/index",
-  "browser": "dist/ssim.web",
-  "version": "0.0.0-semantically-released",
+  "description": "Fast structural image similarity and local SSIM maps for Node.js and browsers",
+  "main": "dist/index.js",
+  "version": "5.0.0",
   "scripts": {
-    "format-all": "git ls-files {src,spec}*.{ts,js,json} | xargs yarn format",
-    "format": "prettier --write --single-quote --no-semi --trailing-comma es5",
-    "commit": "git-cz",
-    "test": "jest --testTimeout=500000",
+    "build": "node scripts/build.mjs",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.test.json",
+    "test": "node --experimental-strip-types --test --experimental-test-isolation=none --test-concurrency=1 \"spec/unit/**/*.spec.ts\" \"spec/e2e/**/*.spec.ts\"",
+    "test:package": "node scripts/test-package.cjs",
+    "test:browser": "playwright test",
     "lint": "eslint .",
-    "build": "rm -rf dist && tsc && webpack --mode=production",
-    "semantic-release": "semantic-release"
+    "format": "prettier --write src spec scripts docs benchmarks \"*.md\" \"*.json\" \"*.mjs\" \"*.cjs\" \".github/workflows/*.yml\"",
+    "prepack": "npm run build",
+    "benchmark": "node scripts/benchmark.mjs",
+    "test:coverage": "node --experimental-strip-types --test --experimental-test-isolation=none --test-concurrency=1 --experimental-test-coverage --test-coverage-include=\"dist/**/*.js\" --test-coverage-exclude=\"dist/ssim.web.js\" --test-coverage-lines=100 --test-coverage-branches=100 --test-coverage-functions=100 \"spec/unit/**/*.spec.ts\"",
+    "research": "node scripts/research.mjs",
+    "release:check": "node scripts/release-check.mjs",
+    "contributors": "node scripts/setup-contributors.mjs",
+    "test:safari": "node scripts/test-webdriver.mjs --browser safari",
+    "test:webdriver": "node scripts/test-webdriver.mjs",
+    "benchmark:compare": "node benchmarks/competitors/compare.mjs",
+    "benchmark:report": "node benchmarks/competitors/report.mjs",
+    "validate:corpus": "node scripts/validate-corpus.mjs",
+    "benchmark:browser": "node scripts/benchmark-browsers.mjs",
+    "benchmark:scientific": "node benchmarks/competitors/scientific.mjs",
+    "benchmark:canvas": "node benchmarks/competitors/browser-wasm.mjs",
+    "benchmark:report-all": "node benchmarks/competitors/all-mode-report.mjs",
+    "validate:reference": "node scripts/validate-reference.mjs",
+    "benchmark:report-reference": "node benchmarks/competitors/reference-report.mjs",
+    "validate:conformance": "node scripts/validate-conformance.mjs",
+    "docs:check": "node scripts/wiki.mjs --sources-only && node --test --experimental-test-isolation=none scripts/wiki.test.mjs",
+    "wiki:sync": "node scripts/wiki.mjs --write",
+    "wiki:check": "node scripts/wiki.mjs --check",
+    "demo:build": "npm run build && node scripts/build-demo.mjs",
+    "dev": "node scripts/serve-demo.mjs",
+    "bundle:size": "node scripts/bundle-size.mjs",
+    "test:demo": "node scripts/test-demo.mjs"
   },
   "repository": {
     "url": "https://github.com/obartra/ssim.git",
@@ -26,7 +49,11 @@
     "compare",
     "structural",
     "similarity",
-    "processing"
+    "processing",
+    "perceptual",
+    "visual-regression",
+    "typescript",
+    "browser"
   ],
   "author": "Oscar Bartra",
   "license": "MIT",
@@ -38,42 +65,52 @@
     "README.md",
     "LICENSE",
     "src",
-    "dist"
+    "dist",
+    "LICENSES",
+    "CLA.md",
+    "CONTRIBUTING.md"
   ],
   "homepage": "https://github.com/obartra/ssim#readme",
   "devDependencies": {
-    "@semantic-release/commit-analyzer": "8.0.1",
-    "@semantic-release/github": "7.1.1",
-    "@semantic-release/npm": "7.0.6",
-    "@types/jest": "26.0.14",
-    "@types/node": "13.11.1",
-    "benchmark": "2.1.4",
-    "canvas": "2.6.1",
-    "commitizen": "4.2.1",
-    "core-js": "3.6.5",
-    "cz-conventional-changelog": "3.3.0",
-    "eslint": "7.11.0",
-    "eslint-config-airbnb": "18.2.0",
-    "eslint-config-prettier": "6.13.0",
-    "eslint-plugin-import": "2.22.1",
-    "eslint-plugin-jsx-a11y": "6.3.1",
-    "eslint-plugin-react": "7.21.4",
-    "image-type": "4.1.0",
-    "jest": "26.6.0",
-    "nodemon": "2.0.5",
-    "prettier": "2.1.2",
-    "request": "2.88.2",
-    "semantic-release": "19.0.3",
-    "semantic-release-cli": "5.4.0",
-    "ts-jest": "26.4.1",
-    "ts-loader": "8.0.5",
-    "typescript": "4.0.3",
-    "webpack": "5.76.0",
-    "webpack-cli": "4.0.0"
+    "@eslint/js": "10.0.1",
+    "@playwright/test": "1.65.1",
+    "@types/node": "22.20.7",
+    "canvas": "3.2.3",
+    "esbuild": "0.28.2",
+    "eslint": "10.16.0",
+    "globals": "17.14.0",
+    "prettier": "3.10.1",
+    "ssim-legacy": "npm:ssim.js@3.5.0",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.74.0"
   },
-  "config": {
-    "commitizen": {
-      "path": "node_modules/cz-conventional-changelog"
-    }
+  "module": "dist/index.mjs",
+  "engines": {
+    "node": ">=22.14"
+  },
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.mts",
+        "default": "./dist/index.mjs"
+      },
+      "require": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      }
+    },
+    "./browser": {
+      "import": {
+        "types": "./dist/browser.d.mts",
+        "default": "./dist/browser.mjs"
+      },
+      "require": {
+        "types": "./dist/browser.d.ts",
+        "default": "./dist/browser.js"
+      }
+    },
+    "./dist/*": "./dist/*",
+    "./package.json": "./package.json"
   }
 }

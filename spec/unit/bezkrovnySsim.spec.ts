@@ -1,9 +1,11 @@
-import { Options } from '../../src/types'
-import { mean2d } from '../../src/math'
-import { defaults } from '../../src/defaults'
-import { bezkrovnySsim as ssim } from '../../src/bezkrovnySsim'
-import { roundTo } from '../helpers/round'
-import { samples, sampleCsv } from '../helpers/matrices'
+import { describe, test, beforeEach } from 'node:test'
+import assert from 'node:assert/strict'
+import type { Options } from '../../dist/types.js'
+import { mean2d } from '../helpers/statistics.ts'
+import { legacyDefaults as defaults } from '../../dist/defaults.js'
+import { bezkrovnySsim as ssim } from '../../dist/bezkrovnySsim.js'
+import { roundTo } from '../helpers/round.ts'
+import { samples, sampleCsv } from '../helpers/matrices.ts'
 
 describe('bezkrovnySsim', () => {
   let options: Options
@@ -18,7 +20,7 @@ describe('bezkrovnySsim', () => {
     const B = samples['24x18-degraded'].gray
     const ssimMap = ssim(A, B, options)
 
-    expect(roundTo(mean2d(ssimMap), 5)).toBe(0.86598)
+    assert.strictEqual(roundTo(mean2d(ssimMap), 5), 0.86598)
   })
 
   test("should return same results than than Bezkrovny's implementation when k1 / k2 are 0", () => {
@@ -26,24 +28,24 @@ describe('bezkrovnySsim', () => {
     const B = samples['24x18-degraded'].gray
     const ssimMap = ssim(A, B, k0Options)
 
-    expect(roundTo(mean2d(ssimMap), 5)).toBe(0.86284)
+    assert.strictEqual(roundTo(mean2d(ssimMap), 5), 0.86284)
   })
 
   test("UQI should match Bezkrovny's implementation results", () => {
     const uqiMap = ssim(sampleCsv.lena, sampleCsv.lena02876, k0Options)
-    expect(roundTo(mean2d(uqiMap), 5)).toBe(0.35528)
+    assert.strictEqual(roundTo(mean2d(uqiMap), 5), 0.35528)
   })
 
   test('should calculate width and height properly according to window size', () => {
     const primeWindowSize = 13
-    expect(sampleCsv.lena.width % primeWindowSize).toBeGreaterThan(0)
-    expect(sampleCsv.lena.height % primeWindowSize).toBeGreaterThan(0)
+    assert(sampleCsv.lena.width % primeWindowSize > 0)
+    assert(sampleCsv.lena.height % primeWindowSize > 0)
     const properWidth = Math.ceil(sampleCsv.lena.width / primeWindowSize)
     const properHeight = Math.ceil(sampleCsv.lena.height / primeWindowSize)
     const uqiMap = ssim(sampleCsv.lena, sampleCsv.lena02876, {
       ...k0Options,
       windowSize: primeWindowSize,
     })
-    expect(uqiMap.data).toHaveLength(properWidth * properHeight)
+    assert.strictEqual(uqiMap.data.length, properWidth * properHeight)
   })
 })
