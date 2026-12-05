@@ -121,7 +121,7 @@ const failures = Object.entries(raw.profiles)
   .join('; ')
 const text = `# Can a different structural metric rank quality better?
 
-We ran four fixed metric configurations ourselves on all 964 distorted LIVE/IVC image records already supplied with this repository. This explores whether multi-scale evaluation, explicit chroma and different pooling merit a separate optional quality metric. It does not modify SSIM.js's author-reference score or establish a new metric's mathematical conformance.
+This study ran four fixed metric configurations locally on all 964 distorted LIVE/IVC image records already supplied with this repository. This explores whether multi-scale evaluation, explicit chroma and different pooling merit a separate optional quality metric. It does not modify SSIM.js's author-reference score or establish a new metric's mathematical conformance.
 
 ## Measured quality ranking
 

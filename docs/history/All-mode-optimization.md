@@ -3,16 +3,16 @@
 > Version note: the multi-algorithm measurements below are recorded historical
 > evidence from the modernization study. Since 5.0.1, the public API supports only
 > Gaussian and Weber; removed algorithms are available only as pinned private
-> research fixtures. See [Algorithms](Algorithms.md) and [Migration](Migration.md).
+> research fixtures. See [Algorithms](../Algorithms.md) and [Migration](../Migration.md).
 
 Historical measurement: commit `9882415`, bundle `1d6190df`. The later
-[author-reference study](Reference-fidelity.md) corrects preprocessing and adds
+[author-reference study](../Reference-fidelity.md) corrects preprocessing and adds
 the canonical `gaussian` profile; these paired measurements predate it.
 
 This follow-up uses the preceding local candidate `a2ea375` as its before snapshot.
 It investigates all four SSIM modes and both grayscale conversions, keeping their
 weights, windows, sampling, and documented numerical limits. The results complement
-[the current comparison](Comparison.md). Performance claims are bounded to the
+[the current comparison](../Comparison.md). Performance claims are bounded to the
 recorded workloads and numerical/output contracts.
 
 ## Implementations investigated
@@ -21,7 +21,7 @@ recorded workloads and numerical/output contracts.
 | ---------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `ssim-grey@0.1.0`                  | Dense uniform score from grayscale buffers; the benchmark includes an explicit scalar RGBA-to-gray adapter in each timed call | Five raw moments, reciprocal normalization, score-only output; its unquantized arithmetic cannot replace Weber's fixed-point quantization unchanged                    |
 | scikit-image 0.26.0 / SciPy 1.18.1 | Independent compiled Gaussian/uniform filters, float64, population moments; matched RGBA grayscale/downsampling               | Input representation, separate filtering passes, and temporary arrays matter as much as language; valid-crop Gaussian means provide an independent numerical reference |
-| FFmpeg 7.1.5                       | Overlapping 8×8 boxes at stride 4, reusing 4×4 sums, with different normalization                                             | Integer moments and scaling stability constants can remove moment divisions; our derivation retains population moments, configured blocks, and partial edges           |
+| FFmpeg 7.1.5                       | Overlapping 8×8 boxes at stride 4, reusing 4×4 sums, with different normalization                                             | Integer moments and scaling stability constants can remove moment divisions; the SSIM.js derivation retains population moments, configured blocks, and partial edges   |
 | `@dannadori/image-score-js@1.0.13` | Public Canvas APIs, scalar/SIMD WASM, float32 per-channel/full-border scores                                                  | Modern dedicated SIMD builds work in all three engines; initialization needs a base64 Buffer shim, which stays confined to the comparator                              |
 | `fast-ssim-wasm@0.1.0`             | Batch clustering/deduplication decisions                                                                                      | Inspected and removed from the isolated dependencies: no pairwise SSIM score/map API to compare honestly                                                               |
 | `@rgba-image/ssim`                 | Registry lookup returns 404                                                                                                   | No invented benchmark adapter                                                                                                                                          |
@@ -41,7 +41,7 @@ Sources: [ssim-grey](https://github.com/paultendo/ssim-grey),
 
 ## Controlled before/after results
 
-![Paired timings for all four algorithms and both grayscale modes](assets/all-modes.svg)
+![Paired timings for all four algorithms and both grayscale modes](../assets/all-modes.svg)
 
 Integer grayscale, the default. Larger automatic comparisons improve in all four
 Node modes; small full-resolution cases can be unchanged or slower.
@@ -147,7 +147,7 @@ numbers are host-specific evidence; no timing threshold is a correctness test.
 Compare Gaussian rows with Gaussian rows and uniform with uniform; their
 sampling/downsampling work differs. The scientific library also computes reflected
 border values that SSIM.js omits. Raw samples and versions:
-[scientific-node24.json](benchmarks/scientific-node24.json).
+[scientific-node24.json](../benchmarks/scientific-node24.json).
 
 <!-- ALL_MODE_SCIENTIFIC:START -->
 
@@ -165,7 +165,7 @@ Maximum Gaussian mean difference from scikit-image: 9.44e-15.
 
 ## Browser results across all modes
 
-[Before/after browser data](benchmarks/browser-all-algorithms.json) includes small
+[Before/after browser data](../benchmarks/browser-all-algorithms.json) includes small
 full-resolution cases as well as the larger automatic comparisons below. Changes
 are engine-dependent: in particular, the Chromium `fast` samples can regress
 slightly even when the Node/Firefox/WebKit automatic cases improve. Small integer
@@ -195,7 +195,7 @@ browser timer readings are coarse; do not infer a ratio from a zero-duration sam
 The external package returns three float32 channel means plus alpha, with full
 reflected boundaries; SSIM.js returns a float64 local map and a valid-window mean.
 Drawing/import/init are outside timing; pixel reads and transfer into WASM are
-included. [Complete Canvas samples and initialization times](benchmarks/canvas-wasm.json).
+included. [Complete Canvas samples and initialization times](../benchmarks/canvas-wasm.json).
 
 <!-- ALL_MODE_CANVAS:START -->
 
@@ -245,9 +245,9 @@ All 144 packed configurations across five entry points and all available standar
 and current/previous vendor browser checks pass. Actual Safari and hosted platform
 CI remain external checks.
 
-The full [corpus](benchmarks/corpus-node24.json) checks 1,201 pairs, both grayscale
+The full [corpus](../benchmarks/corpus-node24.json) checks 1,201 pairs, both grayscale
 conversions, all four algorithms, and 573,596,420 map values. Gaussian legacy
 compatibility is exact. Bezkrovny maximum map/mean differences are 3.89e-15/3.33e-16;
 Weber differences remain 2.22e-16/1.84e-14. These are below the 1e-12 compatibility
 limit. Weighting/sampling differences between algorithms remain explicit in
-[Algorithms](Algorithms.md). No reference image or scientific expected score changed.
+[Algorithms](../Algorithms.md). No reference image or scientific expected score changed.

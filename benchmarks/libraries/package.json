@@ -1,0 +1,12 @@
+{
+  "name": "ssim-library-speed",
+  "private": true,
+  "type": "module",
+  "description": "The JavaScript SSIM libraries in wide use, and two earlier SSIM.js releases, timed beside SSIM.js for the speed comparison; none are dependencies of the published library.",
+  "dependencies": {
+    "@blazediff/ssim": "2.0.0",
+    "image-ssim": "0.2.0",
+    "ssim-v3": "npm:ssim.js@3.5.0",
+    "ssim-v4": "npm:ssim.js@4.0.1"
+  }
+}

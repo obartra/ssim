@@ -23,7 +23,7 @@ is stored in the repository. All nine hosted CI jobs pass; obsolete CircleCI and
 Code Climate webhooks are disabled. The existing CLA requirement remains enabled,
 but its legacy service did not post a status for PR #332; the owner explicitly
 authorized the merge override for that release. Future contributor signing still
-needs the integration repair described in [Contributors](Contributors.md).
+needs the integration repair described in [Contributors](../Contributors.md).
 The older observations below describe the handoff session only.
 
 ## Observed configuration, 2026-11-29
@@ -40,7 +40,7 @@ The older observations below describe the handoff session only.
 - Local npm authentication is absent (`ENEEDAUTH`). Trusted publisher configuration
   requires the npm package owner's account; it cannot be inferred from GitHub access.
 - Existing CLA terms, revision/hash, and historical signing evidence are preserved;
-  actual hosted signing/enforcement remains unverified. See [Contributors](Contributors.md).
+  actual hosted signing/enforcement remains unverified. See [Contributors](../Contributors.md).
 
 ## Release policy awaiting approval
 
@@ -50,5 +50,5 @@ review rejected applying those persistent controls without approval of that exac
 policy. The templates remain unapplied. This optimization pass does not bypass
 that rejection or require new release credentials.
 
-See [Release](Release.md) for the concrete OIDC workflow and
+See [Release](../Release.md) for the concrete OIDC workflow and
 [Release status](Release-status.md) for the remaining external steps.

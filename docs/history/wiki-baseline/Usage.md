@@ -1,7 +1,7 @@
 # Archived wiki: Usage
 
 Verbatim body from wiki commit `7bba898b4661a5c2788413fe7e8a12d1d38404d9` (2020-09-02).
-This is historical provenance, not supported usage. See [the current wiki sources](../../Wiki-review.md).
+This is historical provenance, not supported usage.
 
 ---
 

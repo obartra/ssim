@@ -1,9 +1,10 @@
-# Results validation
+# Results validation, December 2026 update
+
+Archived. Current results are on the [research page](https://obartra.github.io/ssim/research.html) and in [Reference fidelity](../Reference-fidelity.md).
 
 ## Current reference results
 
 The 5.x `gaussian` profile reproduces the SSIM authors' published numerical results.
-<!-- RESULTS_REFERENCE:START -->
 
 A full run checks **982 LIVE records and 185 IVC distorted images**, with maximum
 absolute mean-score error **8.17e-14**. Published MAT scores are exported unchanged;
@@ -22,16 +23,15 @@ Select `{ ssim: 'weber' }` for the previous default pipeline.
 | LIVE Release 2 | 779 | 0.947904 | 0.796291 |
 | IVC | 185 | 0.901820 | 0.722305 |
 
-<!-- RESULTS_REFERENCE:END -->
 
 LIVE's 203 original-image records are included in numerical reproduction but
 excluded from subjective correlation. LIVE uses negated DMOS so higher means
 better quality; IVC MOS already has that direction. These are rank correlations,
 not a new subjective experiment or proof of universal perceptual superiority.
 
-See [Reference fidelity](Reference-fidelity.md) for mathematical equivalence,
+See [Reference fidelity](../Reference-fidelity.md) for mathematical equivalence,
 preprocessing corrections, competitor settings, raw reports and limitations;
-[Validation](Validation.md) covers the independent equations, maps and browser gates.
+[Validation](../Validation.md) covers the independent equations, maps and browser gates.
 
 ## What changed from the historical wiki explanation?
 
@@ -53,21 +53,21 @@ regenerated as current 5.x accuracy measurements:
 
 | Historical published-score plot                                                          | Historical recreation plot                                                                  |
 | ---------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
-| ![Historical published SSIM versus normalized opinion](../generate/reported_results.png) | ![Historical Octave recreation versus normalized opinion](../generate/computed_results.png) |
+| ![Historical published SSIM versus normalized opinion](../../generate/reported_results.png) | ![Historical Octave recreation versus normalized opinion](../../generate/computed_results.png) |
 
 The old quoted correlation/RMSE figures have incomplete calculation/normalization
 provenance and are not used as current accuracy claims. They must not be compared
 directly with the fresh Spearman/Kendall results above. The exact old page is
-preserved in [the historical archive](history/Results-validation-original.md),
+preserved in [the historical archive](Results-validation-original.md),
 with its superseded assertions explicitly identified.
 
 Earlier Bezkrovny plots also describe a historical configuration:
 
 | JPEG                                                                    | Gaussian blur                                                                   |
 | ----------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
-| ![Historical Bezkrovny JPEG comparison](../generate/bezkrovny/jpeg.png) | ![Historical Bezkrovny blur comparison](../generate/bezkrovny/gblur.png)        |
+| ![Historical Bezkrovny JPEG comparison](../../generate/bezkrovny/jpeg.png) | ![Historical Bezkrovny blur comparison](../../generate/bezkrovny/gblur.png)        |
 | White noise                                                             | Fast fading                                                                     |
-| ![Historical Bezkrovny noise comparison](../generate/bezkrovny/wn.png)  | ![Historical Bezkrovny fading comparison](../generate/bezkrovny/fastfading.png) |
+| ![Historical Bezkrovny noise comparison](../../generate/bezkrovny/wn.png)  | ![Historical Bezkrovny fading comparison](../../generate/bezkrovny/fastfading.png) |
 
 Bezkrovny uses different sampling from the Gaussian reference. A high correlation
 with MOS does not make their numerical scores interchangeable.
@@ -83,6 +83,6 @@ npm run validate:corpus -- --output /tmp/legacy-compatibility.json
 
 The first command tests the independent published reference; the second tests
 legacy compatibility in both historical grayscale modes. Optional competitor and
-subjective-analysis commands are in [Reference fidelity](Reference-fidelity.md).
+subjective-analysis commands are in [Reference fidelity](../Reference-fidelity.md).
 Historical MATLAB/Octave workflows remain documented under
-[research artifacts](../generate/README.md); they do not replace the new gate.
+[research artifacts](../../generate/README.md); they do not replace the new gate.

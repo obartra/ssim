@@ -65,17 +65,17 @@ try {
   assert(Number(await page.locator('#score').textContent()) < 1)
   assert.deepEqual(
     await page
-      .locator('#profile option')
-      .evaluateAll((options) => options.map((option) => option.value)),
+      .locator('input[name="profile"]')
+      .evaluateAll((inputs) => inputs.map((input) => input.value)),
     ['gaussian', 'weber']
   )
-  await page.selectOption('#preset', 'Q1.gif')
+  await page.check('input[name="preset"][value="Q1.gif"]')
   await page.waitForFunction(
     () =>
       document.getElementById('score').textContent === '1.000000' &&
       !document.getElementById('results').hidden
   )
-  await page.selectOption('#preset', 'Q0662.gif')
+  await page.check('input[name="preset"][value="Q0662.gif"]')
   await page.waitForFunction(() =>
     document
       .getElementById('status')
@@ -91,7 +91,8 @@ try {
     null,
     { timeout: 120000 }
   )
-  assert.equal(await page.locator('#timings tr').count(), 4)
+  // Two SSIM.js algorithms and three rows from other SSIM libraries.
+  assert.equal(await page.locator('#timings tr').count(), 5)
   const download = page.waitForEvent('download')
   await page.click('#download')
   assert.equal(
@@ -105,6 +106,83 @@ try {
       .textContent.includes('Comparison complete')
   )
   assert.equal(await page.locator('#score').textContent(), '1.000000')
+  // Explorer: every altered version reaches the chosen pixel error, and the scores fan out.
+  const explorerLevel = (level) =>
+    page.waitForFunction(
+      (expected) =>
+        document.getElementById('explorer').dataset.level === expected,
+      String(level),
+      { timeout: 60000 }
+    )
+  const explorerTiles = async () =>
+    Object.fromEntries(
+      await page.locator('#explorer .tile').evaluateAll((tiles) =>
+        tiles.map((tile) => [
+          tile.dataset.kind,
+          {
+            score: Number(tile.querySelector('.tile-score').textContent),
+            error: Number(tile.querySelector('.tile-error').textContent),
+            amount: tile.querySelector('.tile-amount').textContent,
+          },
+        ])
+      )
+    )
+  await page.locator('#explorer').scrollIntoViewIfNeeded()
+  await explorerLevel(144)
+  let explorer = await explorerTiles()
+  for (const kind of ['brightness', 'contrast', 'noise', 'blur', 'jpeg'])
+    assert(
+      Math.abs(explorer[kind].error - 144) <= 2,
+      `${kind} reached ${explorer[kind].error}, not 144`
+    )
+  assert.equal(explorer.identical.score, 1)
+  assert(
+    explorer.brightness.score > explorer.contrast.score &&
+      explorer.contrast.score > explorer.blur.score
+  )
+  // Each tile names its distortion's own amount: a 12-level shift has a squared error of 144.
+  assert.equal(explorer.brightness.amount, '+12.0 levels')
+  assert.match(explorer.blur.amount, /^sigma \d\.\d\d px$/)
+  assert.match(explorer.jpeg.amount, /^quality \d+(\.\d)?$/)
+  await page.locator('#explorer-level').fill('0')
+  await explorerLevel(0)
+  explorer = await explorerTiles()
+  assert(Object.values(explorer).every((tile) => tile.score === 1))
+  assert(Object.values(explorer).every((tile) => tile.amount === 'no change'))
+  // Speed: recorded figures draw for every library, then one image pair is timed here.
+  await page.locator('#speed').scrollIntoViewIfNeeded()
+  await page.waitForSelector('#speed.racing .lane')
+  const lanes = () =>
+    page
+      .locator('#speed .lane')
+      .evaluateAll((items) =>
+        items.map((item) => item.querySelector('b').textContent)
+      )
+  const recordedLanes = await lanes()
+  assert.equal(recordedLanes.length, 7)
+  assert.equal(recordedLanes.filter((name) => name === 'SSIM.js').length, 2)
+  for (const figure of await page.locator('.speed-figure').allTextContents())
+    assert(Number(figure) > 1, `Speed figure ${figure} is not above 1`)
+  assert.match(
+    await page.locator('#speed-status').textContent(),
+    /^\s*Recorded \d{4}-\d\d-\d\d in Node/
+  )
+  await page.check('input[name="speed-workload"][value="thumbnail-256"]', {
+    force: true,
+  })
+  await page.click('#speed-run')
+  await page.waitForFunction(
+    () =>
+      document
+        .getElementById('speed-status')
+        .textContent.includes('Measured in this browser'),
+    null,
+    { timeout: 120000 }
+  )
+  assert.equal((await lanes()).length, 7)
+  assert.equal(await page.locator('#speed-recorded').isHidden(), false)
+  await page.click('#speed-recorded')
+  assert.equal(await page.locator('#speed-recorded').isHidden(), true)
   for (const path of [
     '/',
     '/guide.html',
@@ -152,7 +230,7 @@ try {
   assert(page.url().includes('/changelog.html#'))
   assert.deepEqual(errors, [])
   console.log(
-    `Site passed: ${pages.length} pages and local anchors; comparison, presets, upload, benchmark/export, mobile layouts`
+    `Site passed: ${pages.length} pages and local anchors; comparison, presets, upload, benchmark/export, explorer, speed comparison, mobile layouts`
   )
 } finally {
   await browser?.close()

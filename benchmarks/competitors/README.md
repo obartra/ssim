@@ -27,7 +27,7 @@ Inputs and source files are hashed; adapters must not modify them. It checks the
 legacy/current default scores, equivalent pixel-count adapters, and the related
 block-based implementations before producing a report.
 
-Algorithms and outputs differ. Read `adapters.mjs` and docs/Comparison.md before
+Algorithms and outputs differ. Read `adapters.mjs` and docs/history/Comparison-seven-fixtures.md before
 ranking timings. The native Gaussian path is not the same workload as full-resolution
 dense boxes; sparse windows, CoV pooling, and pixel counts are distinct too.
 
@@ -60,7 +60,7 @@ The scientific worker includes conversion/retained downsampling and returns a
 reflected full map (valid-crop mean), unlike the candidate's valid map. Canvas
 comparisons include getImageData and WASM copying; its initialization-only Buffer
 shim and dedicated scalar/SIMD builds are recorded. Outputs/precision differ.
-See docs/All-mode-optimization.md for results and the discarded candidates.
+See docs/history/All-mode-optimization.md for results and the discarded candidates.
 
 The author-reference profile is now included in the main isolated throughput run.
 `npm run validate:reference -- --competitors --output /tmp/reference.json` separately

@@ -40,11 +40,12 @@ too-small and over-8-million-pixel inputs are rejected by the demo.
 
 ## Site structure
 
-- `index.html`, `app.mjs`, `style.css`: playground and gentle introduction.
+- `index.html`, `app.mjs`, `style.css`: playground, usage example and introduction to SSIM.
+- `fonts/`, `mark.svg`: self-hosted IBM Plex (OFL 1.1, see `fonts/LICENSE.txt`) and the site mark.
+  The similarity colors are the `--ramp` stops in `style.css`; `app.mjs` reads them to paint the map.
 - `guide.md`: getting started with browser and Node examples.
 - `research.md`: evidence overview; figures derive from committed per-image data.
 - `../docs/*.md`: detailed API, methods and research, rendered by `build-site.mjs`.
 
 `npm run test:site` checks generated links and browser interactions. GitHub Actions
-builds, checks and publishes this directory on changes to `master`; the wiki now
-contains signposts instead of a separately maintained documentation copy.
+builds, checks and publishes this directory on changes to `master`.

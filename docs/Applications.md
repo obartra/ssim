@@ -1,13 +1,8 @@
 # Measured applications beyond a single quality score
 
-> Version note: the multi-algorithm measurements below are recorded historical
-> evidence from the modernization study. Since 5.0.1, the public API supports only
-> Gaussian and Weber; removed algorithms are available only as pinned private
-> research fixtures. See [Algorithms](Algorithms.md) and [Migration](Migration.md).
+This is a local exploratory study run by the SSIM.js project: 704 image pairs, 16 measurements and a two-gate application rule, with three repeated calls per tool. It tests operational policies and planted changes, not new human labels. The canonical author-reference SSIM equation, score, defaults and consumer dependencies are unchanged.
 
-This is our own local exploratory study: 704 image pairs, 16 measurements and a two-gate application rule, with three repeated calls per tool. It tests operational policies and planted changes, not new human labels. The canonical author-reference SSIM equation, score, defaults and consumer dependencies are unchanged.
-
-Measured 2026-11-29T22:42:53.324Z; Node v24.22.3, AMD EPYC 9V74 80-Core Processor, Canvas 3.2.3. New private comparators are ODiff 4.5.0, Resemble.js 5.0.0 and looks-same 10.0.1. Resemble's obsolete optional Canvas is overridden to our supported 3.2.3; the override is part of the recorded lock.
+Measured 2026-11-29T22:42:53.324Z; Node v24.22.3, AMD EPYC 9V74 80-Core Processor, Canvas 3.2.3. New private comparators are ODiff 4.5.0, Resemble.js 5.0.0 and looks-same 10.0.1. Resemble's obsolete optional Canvas is overridden to the supported 3.2.3; the override is part of the recorded lock.
 
 ## What the measurements support
 
@@ -38,10 +33,8 @@ Accept exact copies and deterministic per-channel ±1 rounding noise. Reject all
 | Regional SSIM, 32×32                |            0.893 |             96/112 (85.7%) |                   0/32 (0.0%) |
 | Worst single SSIM window            |            0.893 |             96/112 (85.7%) |                   1/32 (3.1%) |
 | SSIM.js Weber                       |            0.732 |             56/112 (50.0%) |                   0/32 (0.0%) |
-| SSIM.js Bezkrovny                   |            0.804 |             56/112 (50.0%) |                   1/32 (3.1%) |
 | BlazeDiff JS Gaussian               |            0.786 |             56/112 (50.0%) |                   0/32 (0.0%) |
 | BlazeDiff Rust Gaussian             |            0.786 |             56/112 (50.0%) |                   0/32 (0.0%) |
-| 4bitlabs block SSIM                 |            0.734 |             48/112 (42.9%) |                   0/32 (0.0%) |
 | pixelmatch                          |            1.000 |           112/112 (100.0%) |                   0/32 (0.0%) |
 | Global RGB RMSE                     |            0.964 |            104/112 (92.9%) |                   0/32 (0.0%) |
 | Regional RGB RMSE                   |            1.000 |           112/112 (100.0%) |                   0/32 (0.0%) |
@@ -76,10 +69,8 @@ Also accept JPEG quality .99 as a nuisance in both calibration and evaluation. T
 | Regional SSIM, 32×32                |            0.881 |             96/112 (85.7%) |                   0/48 (0.0%) |
 | Worst single SSIM window            |            0.881 |             96/112 (85.7%) |                   1/48 (2.1%) |
 | SSIM.js Weber                       |            0.774 |             56/112 (50.0%) |                   0/48 (0.0%) |
-| SSIM.js Bezkrovny                   |            0.822 |             56/112 (50.0%) |                   1/48 (2.1%) |
 | BlazeDiff JS Gaussian               |            0.833 |             56/112 (50.0%) |                   0/48 (0.0%) |
 | BlazeDiff Rust Gaussian             |            0.833 |             56/112 (50.0%) |                   0/48 (0.0%) |
-| 4bitlabs block SSIM                 |            0.793 |             48/112 (42.9%) |                   0/48 (0.0%) |
 | pixelmatch                          |            0.988 |            104/112 (92.9%) |                   0/48 (0.0%) |
 | Global RGB RMSE                     |            0.952 |            104/112 (92.9%) |                   0/48 (0.0%) |
 | Regional RGB RMSE                   |            1.000 |           112/112 (100.0%) |                   0/48 (0.0%) |
@@ -100,10 +91,8 @@ Use the first 24 sorted existing LIVE reference photographs, resized to 320×240
 | Regional SSIM, 32×32                |            0.985 |              22/24 (91.7%) |                   1/72 (1.4%) |
 | Worst single SSIM window            |            0.979 |                0/24 (0.0%) |                   1/72 (1.4%) |
 | SSIM.js Weber                       |            1.000 |             24/24 (100.0%) |                   0/72 (0.0%) |
-| SSIM.js Bezkrovny                   |            1.000 |             24/24 (100.0%) |                   0/72 (0.0%) |
 | BlazeDiff JS Gaussian               |            1.000 |             24/24 (100.0%) |                   0/72 (0.0%) |
 | BlazeDiff Rust Gaussian             |            1.000 |             24/24 (100.0%) |                   0/72 (0.0%) |
-| 4bitlabs block SSIM                 |            1.000 |             24/24 (100.0%) |                   0/72 (0.0%) |
 | pixelmatch                          |            1.000 |             24/24 (100.0%) |                   0/72 (0.0%) |
 | Global RGB RMSE                     |            1.000 |             24/24 (100.0%) |                   0/72 (0.0%) |
 | Regional RGB RMSE                   |            1.000 |             24/24 (100.0%) |                   0/72 (0.0%) |
@@ -141,7 +130,7 @@ The separate [fixed multi-scale and color-aware quality study](Quality-direction
 
 All tools receive identical opaque RGBA pixels; encoded APIs receive PNG encodings of those pixels. Inputs and encoded buffers have hashes. Every result must be finite and identical across three repeated calls; inputs are hashed before and after. Source scripts, protocol, locks, current bundle and native binaries are fingerprinted before/after the study and rechecked by this report generator. The report independently reconstructs thresholds/confusion counts and AUROCs from raw pair scores and verifies stored aggregates. Seven research tests check rank ties, sliding windows against exhaustive rectangles, negative scores, color blindness, tie handling and calibration separation.
 
-Timers have separate domains. Our core, pixelmatch and other RGBA APIs receive decoded pixels. Resemble/looks-same decode PNGs; ODiff also performs local IPC and writes a temporary diff PNG because its server API requires output. PNG encoding is outside all comparison timers. Three interleaved repeats are diagnostic timings, not independent-process warm throughput runs or a fair performance ranking between these domains. Use [the controlled library benchmark](Comparison.md) and [changing-pair Rust measurements](Rust-changing-images.md) for those claims.
+Timers have separate domains. The SSIM.js core, pixelmatch and other RGBA APIs receive decoded pixels. Resemble/looks-same decode PNGs; ODiff also performs local IPC and writes a temporary diff PNG because its server API requires output. PNG encoding is outside all comparison timers. Three interleaved repeats are diagnostic timings, not independent-process warm throughput runs or a fair performance ranking between these domains. Use [the controlled library benchmark](Comparison.md) and [changing-pair Rust measurements](Rust-changing-images.md) for those claims.
 
 The study is exploratory and small. Synthetic defect labels do not measure human noticeability, severity, accessibility or functional importance. Thresholds are not universal defaults. These templates are not an untouched real-application benchmark. Existing LIVE/IVC human-rating results remain separate [evidence](Reference-fidelity.md), as does the [learned-quality exploration](../benchmarks/applications/README.md#next-evidence).
 

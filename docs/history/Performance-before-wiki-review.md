@@ -12,7 +12,7 @@ Relative links in the archived body are adjusted to its archive location.
 study; it adds the canonical Gaussian profile and independently published goldens.
 
 For the latest follow-up across all four modes and both grayscale conversions, see
-[All-mode optimization](../All-mode-optimization.md). The direct/rolling experiments
+[All-mode optimization](All-mode-optimization.md). The direct/rolling experiments
 below retain their original bundle hashes and paired reports; they precede that
 follow-up. Current multi-library results live in [Comparison](../Comparison.md).
 

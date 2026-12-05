@@ -5,10 +5,8 @@ const { createCanvas } = require('canvas')
 const guide = readFileSync(resolve('docs/Node-and-Browsers.md'), 'utf8')
 function snippet(name) {
   const blocks = [...guide.matchAll(/```js\n([\s\S]*?)```/g)].map((m) => m[1])
-  const block = blocks.find((text) =>
-    text.startsWith(`// wiki-example: ${name}\n`)
-  )
-  if (!block) throw new Error(`Missing runnable wiki example: ${name}`)
+  const block = blocks.find((text) => text.startsWith(`// example: ${name}\n`))
+  if (!block) throw new Error(`Missing runnable guide example: ${name}`)
   return block
 }
 function png(value) {
@@ -33,7 +31,7 @@ test('prepared guide native-module and worker examples execute without detaching
   const resources = {
     '/': {
       contentType: 'text/html',
-      body: '<!doctype html><title>SSIM wiki examples</title>',
+      body: '<!doctype html><title>SSIM guide examples</title>',
     },
     '/first.png': { contentType: 'image/png', body: png(255) },
     '/second.png': { contentType: 'image/png', body: png(128) },

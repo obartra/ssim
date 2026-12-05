@@ -12,7 +12,7 @@ SSIM.js compares the structure of aligned images. Use it to measure compression 
 npm install ssim.js
 ```
 
-Node 22.14+ or a modern browser. No runtime dependencies. ESM, CommonJS and TypeScript declarations are included.
+Node 22.14+ or an evergreen browser: the current and previous stable versions of Chrome, Edge, Firefox and Safari. The build is ES2022, and older browsers are not tested. No runtime dependencies. ESM, CommonJS and TypeScript declarations are included.
 
 ## In a browser
 
@@ -102,9 +102,9 @@ CommonJS: `const { ssim } = require('ssim.js')`.
 | ------------- | ----------------------------------------------------------------------------------------------------------- |
 | `mssim`       | Mean structural similarity. Higher is more similar; identical inputs score 1. Negative values are possible. |
 | `performance` | Comparison time in milliseconds, including preparation but excluding image decoding.                        |
-| `ssim_map`    | Local scores, only when you request `{ map: true }`.                                                        |
+| `ssim_map`    | The similarity map: local scores, only when you request `{ map: true }`.                                    |
 
-A score is **not a percentage** or a universal pass/fail threshold. Calibrate thresholds using examples from your own application. A high average can hide a small edit; use local maps or pixel differences when those edits matter.
+A score is **not a percentage** or a universal pass/fail threshold. Calibrate thresholds using examples from your own application. A high average can hide a small edit; use the similarity map or pixel differences when those edits matter.
 
 ## Find local differences
 
@@ -118,16 +118,16 @@ By default, the authors’ automatic scale selection runs before comparison. Use
 <details>
 <summary>Which algorithm should I choose?</summary>
 
-Start with `gaussian`, the default. It reproduces the authors’ published reference scores. Weber is the faster dense-box alternative. The two are not numerically interchangeable.
+Gaussian, the default, gives the authors’ numbers: it reproduces their 1,167 published scores to within 8.17 × 10<sup>−14</sup>. Choose it when a score has to match published results, other tools or thresholds from papers.
 
-| Profile    | Purpose                                           |
-| ---------- | ------------------------------------------------- |
-| `gaussian` | Author-reference Gaussian SSIM.                   |
-| `weber`    | Dense box windows; the previous default pipeline. |
+Weber gives up that match for time. On the same image pairs it takes 35% of Gaussian’s time. Its scores differ from the published ones by 0.024 on average and by up to 0.154, so thresholds do not transfer. It ranks image quality about as well as Gaussian on the LIVE dataset (Spearman 0.947 against 0.948) and less well on IVC (0.849 against 0.902).
 
-The accidentally exposed `fast`, `original` and `bezkrovny` choices were removed in 5.0.1. See [migration](docs/Migration.md) if you used them.
+| Algorithm  | Choose it when                                  | Select it with                  |
+| ---------- | ----------------------------------------------- | ------------------------------- |
+| `gaussian` | The score has to match published results        | `ssim(a, b)`                    |
+| `weber`    | Time per comparison matters more than the match | `ssim(a, b, { ssim: 'weber' })` |
 
-See [algorithms](docs/Algorithms.md) for precise differences. `mssim` means mean SSIM; it is not the separate MS-SSIM algorithm.
+See [algorithms](docs/Algorithms.md) for the full figures and how they were measured. `mssim` means mean SSIM; it is not the separate MS-SSIM algorithm.
 
 </details>
 
@@ -135,9 +135,9 @@ See [algorithms](docs/Algorithms.md) for precise differences. `mssim` means mean
 
 - [API and all options](docs/Usage.md)
 - [Browser workers, loading and TypeScript](docs/Node-and-Browsers.md)
-- [Upgrade to version 5](docs/Migration.md)
+- [Upgrade guide](docs/Migration.md)
 - [Practical applications and failure cases](docs/Applications.md)
 - [Frequently asked questions](docs/FAQ.md)
-- [How the results are validated](research.md)
+- [Research: how the results are validated](research.md)
 
 See the [changelog](CHANGELOG.md) for what changed in each v5 release.

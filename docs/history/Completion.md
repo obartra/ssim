@@ -281,7 +281,7 @@ remains outside the library. Remote scope is unchanged.
 The earlier completed flags covered implementation and a partial documentation
 refresh. They did not establish a deep review of every historical wiki claim.
 That completion statement was too broad. The user identified this remaining local
-work; [Wiki review](Wiki-review.md) records the page-by-page scope and corrections.
+work; The wiki review recorded the page-by-page scope and corrections.
 
 - [x] Read all five original upstream pages and audit all 20 prepared wiki pages.
 - [x] Correct superseded reference-discrepancy explanations and preserve old text/plots as history.
@@ -420,7 +420,7 @@ pool scores are bit-identical to the current author-reference JavaScript.
 The pinned native Gaussian pipeline's separately measured published-score error
 remains distinct from its speed result. The 11×11 research specialization preserves
 the authors' default weights; production JavaScript supports custom window sizes.
-See [the report](Rust-changing-images.md) and its raw/source links. No runtime,
+See [the report](../Rust-changing-images.md) and its raw/source links. No runtime,
 consumer dependency or remote state changed in this follow-up.
 
 Verification: report generation checks all 5,040 sample values and recomputes every
@@ -462,7 +462,7 @@ pass. Report generators recompute raw aggregates; source/binary hashes, 21 wiki
 sources/links and exact local synchronization pass. Core bundle remains 89e08cd7
 and consumer dependencies remain zero. Full runtime/browser validation retains
 the preceding unchanged-code evidence; packaging is refreshed for README changes.
-See [applications](Applications.md) and [quality directions](Quality-directions.md).
+See [applications](../Applications.md) and [quality directions](../Quality-directions.md).
 
 Final follow-up checks: lint, 18 research cases, all three wiki workflow cases,
 21 managed wiki sources/synchronization and repository Markdown targets pass.

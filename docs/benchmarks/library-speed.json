@@ -1,0 +1,274 @@
+{
+  "date": "2026-12-05",
+  "environment": {
+    "node": "v22.23.5",
+    "platform": "linux",
+    "arch": "x64",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz"
+  },
+  "protocol": {
+    "input": "decoded RGBA pixels already in memory; identical buffers for every library",
+    "output": "one number per call, each library at its defaults",
+    "timing": "9 rounds, library order rotated each round, a fresh process for every library in every round; warm calls first, then batches of calls sized to about 8 ms; the figure is the median of all samples",
+    "excluded": "imports, image decoding and process start",
+    "included": "JavaScript SSIM packages with at least 1,000 npm downloads in the week of 2026-11-28 to 2026-12-04, and two earlier SSIM.js releases"
+  },
+  "versions": {
+    "ssim.js": "5.0.1",
+    "@blazediff/ssim": "2.0.0",
+    "image-ssim": "0.2.0",
+    "ssim.js, earlier releases": "3.5.0 and 4.0.1"
+  },
+  "families": {
+    "gaussian": "Gaussian SSIM",
+    "box": "Box SSIM",
+    "block": "Block SSIM",
+    "earlier": "Earlier SSIM.js"
+  },
+  "libraries": [
+    {
+      "id": "ssimjs-gaussian",
+      "library": "SSIM.js",
+      "mode": "Gaussian",
+      "family": "gaussian",
+      "ours": true
+    },
+    {
+      "id": "ssimjs-weber",
+      "library": "SSIM.js",
+      "mode": "Weber",
+      "family": "box",
+      "ours": true
+    },
+    {
+      "id": "blazediff-gaussian",
+      "library": "@blazediff/ssim",
+      "mode": "Gaussian",
+      "family": "gaussian"
+    },
+    {
+      "id": "blazediff-hitchhiker",
+      "library": "@blazediff/ssim",
+      "mode": "Hitchhiker\u2019s",
+      "family": "block"
+    },
+    {
+      "id": "image-ssim",
+      "library": "image-ssim",
+      "mode": "blocks",
+      "family": "block"
+    },
+    {
+      "id": "ssimjs-3",
+      "library": "ssim.js 3.5.0",
+      "mode": "default, Weber",
+      "family": "earlier"
+    },
+    {
+      "id": "ssimjs-4",
+      "library": "ssim.js 4.0.1",
+      "mode": "default, Gaussian",
+      "family": "earlier"
+    }
+  ],
+  "workloads": [
+    {
+      "id": "screenshot-1080p",
+      "label": "1920\u00d71080 screenshot",
+      "change": "one control changed",
+      "width": 1920,
+      "height": 1080,
+      "inputSha256": "8b46c770c9ccbfaadeaacf35dc0365b7620026a998ca82dd3258656093f87ff5",
+      "rows": [
+        {
+          "id": "ssimjs-weber",
+          "medianMs": 20.764096999999992,
+          "minMs": 17.066416000000032,
+          "maxMs": 31.221941000000015,
+          "samples": 63,
+          "result": 0.9946786501022924
+        },
+        {
+          "id": "ssimjs-gaussian",
+          "medianMs": 30.067601999999965,
+          "minMs": 26.322247000000004,
+          "maxMs": 59.11545000000001,
+          "samples": 61,
+          "result": 0.9931177207334914
+        },
+        {
+          "id": "blazediff-hitchhiker",
+          "medianMs": 68.16864299999997,
+          "minMs": 62.54046900000003,
+          "maxMs": 91.91479200000003,
+          "samples": 32,
+          "result": 0.9363032694914707
+        },
+        {
+          "id": "image-ssim",
+          "medianMs": 108.8845575,
+          "minMs": 73.43338300000005,
+          "maxMs": 187.86665800000003,
+          "samples": 34,
+          "result": 0.9957974039281042
+        },
+        {
+          "id": "blazediff-gaussian",
+          "medianMs": 140.33283200000005,
+          "minMs": 134.70113800000007,
+          "maxMs": 227.88041099999998,
+          "samples": 18,
+          "result": 0.9928965443705472
+        },
+        {
+          "id": "ssimjs-4",
+          "medianMs": 570.3642134999999,
+          "minMs": 422.18460300000004,
+          "maxMs": 831.480106,
+          "samples": 18,
+          "result": 0.9928956932062597
+        },
+        {
+          "id": "ssimjs-3",
+          "medianMs": 584.6270165000001,
+          "minMs": 449.9004980000001,
+          "maxMs": 741.517809,
+          "samples": 18,
+          "result": 0.9946786501022912
+        }
+      ]
+    },
+    {
+      "id": "photo-1024",
+      "label": "1024\u00d7768 photo",
+      "change": "every pixel changed",
+      "width": 1024,
+      "height": 768,
+      "inputSha256": "a792c364e87d8c47249f4e308055bc236083da9f60ac751a829fbff5e54ed939",
+      "rows": [
+        {
+          "id": "ssimjs-weber",
+          "medianMs": 6.602856000000088,
+          "minMs": 5.6518330000000105,
+          "maxMs": 10.698370999999952,
+          "samples": 63,
+          "result": 0.9822934295947527
+        },
+        {
+          "id": "image-ssim",
+          "medianMs": 18.836393999999927,
+          "minMs": 10.373059000000012,
+          "maxMs": 54.15847099999996,
+          "samples": 63,
+          "result": 0.8457813958865673
+        },
+        {
+          "id": "ssimjs-gaussian",
+          "medianMs": 19.02189099999987,
+          "minMs": 17.553485000000023,
+          "maxMs": 27.42265499999985,
+          "samples": 63,
+          "result": 0.9690757077129537
+        },
+        {
+          "id": "blazediff-hitchhiker",
+          "medianMs": 24.45095900000001,
+          "minMs": 21.36316399999987,
+          "maxMs": 39.164964000000055,
+          "samples": 63,
+          "result": 0.9649344656759714
+        },
+        {
+          "id": "blazediff-gaussian",
+          "medianMs": 49.57071350000001,
+          "minMs": 47.065160000000105,
+          "maxMs": 70.8447799999999,
+          "samples": 62,
+          "result": 0.9695201540659122
+        },
+        {
+          "id": "ssimjs-3",
+          "medianMs": 105.72016999999983,
+          "minMs": 91.32441699999981,
+          "maxMs": 155.19672900000023,
+          "samples": 28,
+          "result": 0.9822934295947637
+        },
+        {
+          "id": "ssimjs-4",
+          "medianMs": 128.45099100000016,
+          "minMs": 97.10801399999991,
+          "maxMs": 180.1003370000003,
+          "samples": 25,
+          "result": 0.9690758542599778
+        }
+      ]
+    },
+    {
+      "id": "thumbnail-256",
+      "label": "256\u00d7256 thumbnail",
+      "change": "every pixel changed",
+      "width": 256,
+      "height": 256,
+      "inputSha256": "90fe98e6b1dde0e8f54639c7fe4db26765aa14dc99f90ca22602e44056e3cebc",
+      "rows": [
+        {
+          "id": "ssimjs-weber",
+          "medianMs": 1.0540444999999892,
+          "minMs": 0.9910455714285717,
+          "maxMs": 2.0217199999999593,
+          "samples": 63,
+          "result": 0.875965843609933
+        },
+        {
+          "id": "image-ssim",
+          "medianMs": 1.4305303999999979,
+          "minMs": 0.8823576250000258,
+          "maxMs": 4.804767200000015,
+          "samples": 63,
+          "result": 0.8589321105883353
+        },
+        {
+          "id": "blazediff-hitchhiker",
+          "medianMs": 1.8917652499999917,
+          "minMs": 1.6797660000000292,
+          "maxMs": 2.7800966666666227,
+          "samples": 63,
+          "result": 0.940066988206063
+        },
+        {
+          "id": "ssimjs-gaussian",
+          "medianMs": 4.693107999999938,
+          "minMs": 4.434128000000101,
+          "maxMs": 7.4126739999999245,
+          "samples": 63,
+          "result": 0.8752729460773336
+        },
+        {
+          "id": "blazediff-gaussian",
+          "medianMs": 10.83392300000014,
+          "minMs": 10.413966999999957,
+          "maxMs": 21.704257999999754,
+          "samples": 63,
+          "result": 0.8759941334668561
+        },
+        {
+          "id": "ssimjs-3",
+          "medianMs": 14.667183999999907,
+          "minMs": 12.62129300000015,
+          "maxMs": 29.544544000000315,
+          "samples": 63,
+          "result": 0.875965843609938
+        },
+        {
+          "id": "ssimjs-4",
+          "medianMs": 23.820368000000144,
+          "minMs": 19.97563900000023,
+          "maxMs": 36.76644099999976,
+          "samples": 63,
+          "result": 0.8752758102980204
+        }
+      ]
+    }
+  ]
+}
