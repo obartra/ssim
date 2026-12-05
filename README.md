@@ -48,7 +48,7 @@ For files and URLs, follow the [guide](https://obartra.github.io/ssim/guide.html
 
 - **1 means identical structure.** Higher is more similar. Scores can be negative and are not percentages.
 - **Pass `{ map: true }`** for a similarity map of where the images differ.
-- **Node 22.14+ and modern browsers.** ESM, CommonJS and TypeScript declarations are included.
+- **Node 22.14+ and evergreen browsers.** That is the current and previous stable versions of Chrome, Edge, Firefox and Safari. ESM, CommonJS and TypeScript declarations are included.
 
 ## What you get
 

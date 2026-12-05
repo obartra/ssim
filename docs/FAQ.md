@@ -98,9 +98,10 @@ itself is synchronous. The [worker example](Node-and-Browsers.md#browser-worker)
 keeps the comparison off the main thread. The `performance` result is coarse
 elapsed milliseconds, not a portable performance guarantee.
 
-## Which browsers have actually been tested?
+## Which browsers are supported?
 
-Local evidence covers Chromium, Firefox, WebKit and current/previous vendor
-Chrome, Edge and Firefox builds. WebKit is an engine proxy, not an actual Safari
-release test. Actual Safari and hosted Windows/macOS checks remain external
-release gates. See [Validation](Validation.md) for the recorded versions and limits.
+Evergreen browsers: the current and previous stable versions of Chrome, Edge, Firefox
+and Safari. The build is ES2022, and older browsers are not tested.
+
+CI runs the ESM and script builds in the current Chromium, Firefox and WebKit through
+Playwright, and in Safari on macOS. See [How SSIM.js is checked](Validation.md#browsers).

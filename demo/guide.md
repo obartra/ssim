@@ -12,7 +12,7 @@ SSIM.js compares the structure of aligned images. Use it to measure compression 
 npm install ssim.js
 ```
 
-Node 22.14+ or a modern browser. No runtime dependencies. ESM, CommonJS and TypeScript declarations are included.
+Node 22.14+ or an evergreen browser: the current and previous stable versions of Chrome, Edge, Firefox and Safari. The build is ES2022, and older browsers are not tested. No runtime dependencies. ESM, CommonJS and TypeScript declarations are included.
 
 ## In a browser
 
