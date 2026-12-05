@@ -1,5 +1,34 @@
 # Release status — 2026-12-05
 
+## 5.0.1: two supported algorithms, published
+
+**ssim.js@5.0.1 is published with the `latest` tag and npm provenance.**
+[PR #334](https://github.com/obartra/ssim/pull/334) keeps Gaussian and Weber,
+removes the three accidentally exposed historical algorithm selections, and adds
+[a consolidated v5 changelog](../CHANGELOG.md). The playground and documentation
+are live on [GitHub Pages](https://obartra.github.io/ssim/).
+
+The release is built from `cd8c8b5c1f6f8ea81d2d214aab217609eb62f0ba`.
+All nine [PR checks](https://github.com/obartra/ssim/actions/runs/47548876995)
+and the [release workflow](https://github.com/obartra/ssim/actions/runs/47549129487)
+passed, including the full 1,201-pair Weber corpus (190,615,194 map values),
+all 1,167 author-reference scores, browser checks and package checks. Local tests
+also check exact 5.0.0 parity across 108 Gaussian/Weber configurations;
+92 tests pass with 100% core line, branch and function coverage.
+
+Registry readback confirms `latest: 5.0.1`. A fresh registry install passed ESM,
+CommonJS, both retained algorithms, removed-name errors, score-only and map calls,
+and changelog inclusion. Its core SHA-256 matches the validated build:
+`2be4efa12d8ed1965c47944b666b897b8933cbb59b4a2c91e37fee2c30309523`.
+The core is 3.92 KiB gzip, with zero runtime dependencies. The deployed playground
+was checked in a browser and offers only Gaussian and Weber; the changelog is live.
+
+The legacy CLA service still supplies no status. The previously authorized owner
+override was used after all CI and the security scan passed; the requirement
+remains enabled.
+
+## 5.0.0: initial modernization release
+
 The repository is unarchived and the modernization patches are merged in
 [PR #332](https://github.com/obartra/ssim/pull/332). The breaking release is
 **ssim.js@5.0.0**: npm already contains historical 4.0.0 and 4.0.1 releases from
