@@ -15,7 +15,6 @@ try {
     entry,
     `import {parentPort} from 'node:worker_threads'; globalThis.self={postMessage:value=>parentPort.postMessage(value)}; await import(${JSON.stringify(pathToFileURL(resolve('demo/dist/benchmark-worker.mjs')).href)}); parentPort.on('message',data=>self.onmessage({data})); parentPort.postMessage({ready:true});`
   )
-  worker = new Worker(entry)
   const images = await Promise.all(
     ['Q1.gif', 'Q0662.gif'].map(async (name) => {
       const image = await loadImage('spec/samples/einstein/' + name),
@@ -31,6 +30,7 @@ try {
   )
   const build = JSON.parse(await readFile('demo/dist/build.json', 'utf8'))
   const answer = await new Promise((resolve, reject) => {
+    worker = new Worker(entry)
     worker.on('error', reject)
     worker.on('message', (message) => {
       if (message.ready)
