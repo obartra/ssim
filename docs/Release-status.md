@@ -1,16 +1,31 @@
 # Release status — 2026-12-05
 
-The release target is **ssim.js@5.0.0**. npm already contains historical 4.0.0
-and 4.0.1 releases from 2019, so the v4 name used in the original handoff cannot
-be reused. The repository is unarchived, patches are imported, and hosted CI is
-running in [PR #332](https://github.com/obartra/ssim/pull/332).
+The repository is unarchived and the modernization patches are merged in
+[PR #332](https://github.com/obartra/ssim/pull/332). The breaking release is
+**ssim.js@5.0.0**: npm already contains historical 4.0.0 and 4.0.1 releases from
+2019, so the v4 name used in the original handoff could not be reused.
+
+The [5.0.0 release](https://github.com/obartra/ssim/releases/tag/v5.0.0) is built
+from commit `62c9ba53e73a9fd95af8e9b57851817523c31654`.
+All nine [hosted CI jobs](https://github.com/obartra/ssim/actions/runs/47543637492)
+passed, including Node 22/24/26, Windows/macOS, Chromium/Firefox/WebKit, actual
+Safari, the demo and compatibility corpus. The separate
+[release workflow](https://github.com/obartra/ssim/actions/runs/47543656257)
+also passed its full 1,201-pair corpus and all 1,167 author-reference scores,
+then published 5.0.0 to npm with provenance and the `latest` tag. Registry
+readback confirms `latest: 5.0.0`. A fresh registry install passed ESM, CommonJS,
+browser-entry, score-only and optional-map checks; the installed core SHA-256
+matches the validated build (`89e08cd7153cbffc036cd528a4a8535b927d320202352c978764859513fb148f`).
 
 Local Node 24 verification passes lint, build, typecheck, documentation, 121 tests,
 100% core coverage, installed package checks, and 12 Chromium/Firefox/WebKit checks.
-The demo worker passes after fixing its test startup race. All 1,167 author scores
-pass with maximum absolute error 8.18e-14. The root dependency audit is clean.
-The `npm` GitHub environment is restricted to `master`; npm trusted publishing
-configuration and publication are being completed.
+The demo worker passes after fixing its test startup race. The root dependency
+audit is clean. npm trusted publishing is configured for `obartra/ssim`,
+`release.yml`, and the `npm` environment, restricted to `master`.
+
+The legacy CLA service still does not post its required status. The owner approved
+an override for this release; the CLA requirement remains enabled for future
+contributions and its signing integration still needs repair.
 
 The dated notes below preserve the original handoff evidence and access limitations;
 they are not a statement of current repository settings.

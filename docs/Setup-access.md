@@ -17,8 +17,14 @@ do not paste credentials into issues, Markdown, chat, or the repository.
 ## Current setup, 2026-12-05
 
 The repository is unarchived. The GitHub `npm` environment exists and only permits
-`master`. npm publisher configuration is being completed for the manual release
-workflow. The older observations below describe the handoff session only.
+`master`. npm trusted publishing is configured for `obartra/ssim`, workflow
+`release.yml`, environment `npm`, with direct publication enabled. No npm token
+is stored in the repository. All nine hosted CI jobs pass; obsolete CircleCI and
+Code Climate webhooks are disabled. The existing CLA requirement remains enabled,
+but its legacy service did not post a status for PR #332; the owner explicitly
+authorized the merge override for that release. Future contributor signing still
+needs the integration repair described in [Contributors](Contributors.md).
+The older observations below describe the handoff session only.
 
 ## Observed configuration, 2026-11-29
 

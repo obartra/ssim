@@ -23,8 +23,8 @@ preserving each algorithm's pooling order, including Weber's compensated rows.
 
 - Maintained Node LTS releases starting with Node 22.14; CI covers Node 22, 24, and 26.
 - Intended browser baseline: current and previous stable Chrome, Edge, Firefox,
-  and Safari releases. Chrome/Edge/Firefox and engine checks have local evidence;
-  actual Safari and hosted platform jobs remain unrun release gates.
+  and Safari releases. Hosted CI passes Chromium/Firefox/WebKit, actual Safari,
+  and Windows/macOS package checks; see [Release status](Release-status.md).
 - ES2022 output. Older engines, Internet Explorer, and AMD loaders are unsupported.
 
 Use a supported Node version or remain on 3.x. The ES2022 target is a syntax baseline,
