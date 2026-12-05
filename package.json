@@ -2,7 +2,7 @@
   "name": "ssim.js",
   "description": "Fast structural image similarity and local SSIM maps for Node.js and browsers",
   "main": "dist/index.js",
-  "version": "5.0.0",
+  "version": "5.0.1",
   "scripts": {
     "build": "node scripts/build.mjs",
     "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.test.json",
@@ -65,6 +65,7 @@
   "files": [
     "package.json",
     "README.md",
+    "CHANGELOG.md",
     "LICENSE",
     "src",
     "dist",
@@ -84,6 +85,7 @@
     "marked": "18.4.0",
     "prettier": "3.10.1",
     "ssim-legacy": "npm:ssim.js@3.5.0",
+    "ssim-v5-initial": "npm:ssim.js@5.0.0",
     "typescript": "6.0.3",
     "typescript-eslint": "8.74.0"
   },

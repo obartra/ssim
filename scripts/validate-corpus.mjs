@@ -55,19 +55,12 @@ for (const type of [...new Set(live.map((row) => row.type))].sort()) {
     })
 }
 const summaries = Object.fromEntries(
-  ['weber', 'fast', 'original', 'bezkrovny'].map((name) => [
+  ['weber'].map((name) => [
     name,
     { comparisons: 0, mapValues: 0, maxMapError: 0, maxMeanError: 0 },
   ])
 )
-const differences = Object.fromEntries(
-  ['Gaussian fast/original', 'Weber/Gaussian', 'Bezkrovny/Gaussian'].map(
-    (name) => [
-      name,
-      { count: 0, maxMeanDifference: 0, totalAbsoluteMeanDifference: 0 },
-    ]
-  )
-)
+const differences = {}
 const references = new Map(),
   inputHashes = new Map(),
   decodedHashes = new Map(),
@@ -96,7 +89,6 @@ for (let index = 0; index < pairs.length; index++) {
   assert.equal(a.height, b.height)
   const row = { ...pair, scores: {} }
   for (const rgb2grayVersion of ['integer', 'original']) {
-    const outputs = {}
     for (const algorithm of Object.keys(summaries)) {
       const options = { ssim: algorithm, rgb2grayVersion }
       const current = ssim(a, b, { ...options, map: true }),
@@ -124,38 +116,7 @@ for (let index = 0; index < pairs.length; index++) {
         summary.maxMapError = Math.max(summary.maxMapError, error)
       }
       summary.mapValues += current.ssim_map.data.length
-      outputs[algorithm] = current
       row.scores[`${algorithm}/${rgb2grayVersion}`] = current.mssim
-    }
-    for (const [name, other] of [
-      ['Gaussian fast/original', 'original'],
-      ['Weber/Gaussian', 'weber'],
-      ['Bezkrovny/Gaussian', 'bezkrovny'],
-    ]) {
-      const delta = Math.abs(outputs.fast.mssim - outputs[other].mssim)
-      const summary = differences[name]
-      summary.count++
-      summary.maxMeanDifference = Math.max(summary.maxMeanDifference, delta)
-      summary.totalAbsoluteMeanDifference += delta
-      if (other === 'original') {
-        assert(
-          delta < 1e-12,
-          `Gaussian variants disagree: ${pair.file} ${delta}`
-        )
-        let maxMapDifference = 0
-        for (let i = 0; i < outputs.fast.ssim_map.data.length; i++) {
-          const error = Math.abs(
-            outputs.fast.ssim_map.data[i] - outputs.original.ssim_map.data[i]
-          )
-          if (!(Number.isFinite(error) && error < 1e-10))
-            assert.fail(`Gaussian map disagreement: ${pair.file} ${error}`)
-          maxMapDifference = Math.max(maxMapDifference, error)
-        }
-        summary.maxMapDifference = Math.max(
-          summary.maxMapDifference ?? 0,
-          maxMapDifference
-        )
-      }
     }
   }
   results.push(row)
@@ -181,8 +142,6 @@ const report = {
       ? 'all'
       : '10 evenly spaced records per distortion type, in checked-in index order',
     compatibilityTolerance: 1e-12,
-    gaussianSiblingMapTolerance: 1e-10,
-    gaussianSiblingMeanTolerance: 1e-12,
     pixels: 'canvas@3.2.3 decoding, no decoder resize',
   },
   pairs: pairs.length,

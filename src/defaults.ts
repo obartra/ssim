@@ -12,7 +12,7 @@ export const legacyDefaults: Options = {
   rgb2grayVersion: 'integer',
 }
 
-/** Version 4 uses the authors' reference configuration by default. */
+/** Version 5 uses the authors' reference configuration by default. */
 export const defaults: Options = {
   ...legacyDefaults,
   ssim: 'gaussian',

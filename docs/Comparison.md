@@ -1,5 +1,10 @@
 # Image-comparison benchmarks
 
+> Version note: the multi-algorithm measurements below are recorded historical
+> evidence from the modernization study. Since 5.0.1, the public API supports only
+> Gaussian and Weber; removed algorithms are available only as pinned private
+> research fixtures. See [Algorithms](Algorithms.md) and [Migration](Migration.md).
+
 This report compares the SSIM.js 4 with pinned npm releases.
 [Author-reference fidelity](Reference-fidelity.md) checks published LIVE/IVC scores
 and separates numerical accuracy from subjective quality correlations.
@@ -16,13 +21,13 @@ an npm API belongs to a different deployment category from a pure JavaScript imp
 
 ## What a useful comparison should include
 
-| Question | Evidence to report | Current coverage |
-| --- | --- | --- |
-| How fast is the task? | Complete decoded-input latency, output type, distributions and runtime/device | Three-round Node repeated-pair results below; browser results have separate snapshots |
-| What happens with new images? | Changing both inputs, stable reference with changing comparisons, repeated-pair control; count required reference setup | Separate [changing-image study](Rust-changing-images.md); not a full changing-image run of every JS peer |
-| What does deployment cost? | Minified/gzip size, runtime dependencies, initialization, copying and peak memory | [Our core size](bundle-size.json) and zero dependencies measured; comparative startup/peak-memory/bundle costs remain unmeasured |
-| Is it faithful SSIM? | Local weights, stride, scale, preprocessing, pooling, precision, published and analytical references | [Reference fidelity](Reference-fidelity.md); speed alone does not establish equivalence |
-| Does it detect the intended problem? | Held-out misses/false alarms, localization, human-rating agreement or duplicate acceptance errors | [Controlled applications](Applications.md) and LIVE/IVC ratings; real-site defects and hard duplicate negatives remain future work |
+| Question                             | Evidence to report                                                                                                      | Current coverage                                                                                                                   |
+| ------------------------------------ | ----------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| How fast is the task?                | Complete decoded-input latency, output type, distributions and runtime/device                                           | Three-round Node repeated-pair results below; browser results have separate snapshots                                              |
+| What happens with new images?        | Changing both inputs, stable reference with changing comparisons, repeated-pair control; count required reference setup | Separate [changing-image study](Rust-changing-images.md); not a full changing-image run of every JS peer                           |
+| What does deployment cost?           | Minified/gzip size, runtime dependencies, initialization, copying and peak memory                                       | [Our core size](bundle-size.json) and zero dependencies measured; comparative startup/peak-memory/bundle costs remain unmeasured   |
+| Is it faithful SSIM?                 | Local weights, stride, scale, preprocessing, pooling, precision, published and analytical references                    | [Reference fidelity](Reference-fidelity.md); speed alone does not establish equivalence                                            |
+| Does it detect the intended problem? | Held-out misses/false alarms, localization, human-rating agreement or duplicate acceptance errors                       | [Controlled applications](Applications.md) and LIVE/IVC ratings; real-site defects and hard duplicate negatives remain future work |
 
 Keep Gaussian SSIM, dense uniform windows, sparse blocks and thresholded pixel
 counts in distinct comparison families. A no-map fast path answers a different
@@ -67,28 +72,28 @@ pixel-counter adapters agree, and checks the related block-score implementations
 
 <!-- COMPARISON_ENV:START -->
 
-| Property | Value |
-| --- | --- |
-| node | v24.22.3 |
-| platform | linux |
-| arch | x64 |
-| cpu | AMD EPYC 9V74 80-Core Processor |
-| logicalCpus | 5 |
+| Property    | Value                           |
+| ----------- | ------------------------------- |
+| node        | v24.22.3                        |
+| platform    | linux                           |
+| arch        | x64                             |
+| cpu         | AMD EPYC 9V74 80-Core Processor |
+| logicalCpus | 5                               |
 
 <!-- COMPARISON_ENV:END -->
 
 <!-- COMPARISON_VERSIONS:START -->
 
-| Package | Pinned version |
-| --- | --- |
-| `@blazediff/ssim` | 2.0.0 |
-| `@blazediff/ssim-native` | 6.2.1 |
-| `@4bitlabs/ssim` | 1.0.1 |
-| `image-ssim` | 0.2.0 |
-| `pixelmatch` | 8.0.0 |
-| `@blazediff/core` | 2.0.3 |
-| `ssim-grey` | 0.1.0 |
-| `@dannadori/image-score-js` | 1.0.13 |
+| Package                     | Pinned version |
+| --------------------------- | -------------- |
+| `@blazediff/ssim`           | 2.0.0          |
+| `@blazediff/ssim-native`    | 6.2.1          |
+| `@4bitlabs/ssim`            | 1.0.1          |
+| `image-ssim`                | 0.2.0          |
+| `pixelmatch`                | 8.0.0          |
+| `@blazediff/core`           | 2.0.3          |
+| `ssim-grey`                 | 0.1.0          |
+| `@dannadori/image-score-js` | 1.0.13         |
 
 <!-- COMPARISON_VERSIONS:END -->
 
@@ -102,26 +107,26 @@ Median milliseconds per call. **Columns are different workloads; rows are differ
 
 <!-- COMPARISON_TABLE:START -->
 
-| API / mode | tiny-ui | noise-256 | photo-jpeg | ui-1024 | noise-1024 | identical-1024 | ui-1080p |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| SSIM.js · default author Gaussian score | 0.238 | 4.336 | 13.792 | 11.895 | 15.189 | 13.870 | 24.757 |
-| SSIM.js · author Gaussian | 0.232 | 4.495 | 13.432 | 11.756 | 15.101 | 14.161 | 24.560 |
-| SSIM.js · Weber (3.x-compatible) | 0.070 | 1.309 | 4.627 | 6.565 | 6.551 | 6.547 | 14.823 |
-| SSIM.js · full resolution | 0.071 | 1.414 | 8.048 | 16.437 | 15.628 | 15.688 | 43.316 |
-| SSIM.js · Bezkrovny | 0.029 | 0.396 | 2.370 | 4.776 | 4.793 | 4.807 | 13.401 |
-| SSIM.js · Gaussian fast | 0.366 | 6.891 | 12.822 | 14.161 | 13.664 | 13.502 | 24.841 |
-| SSIM.js · Gaussian original | 0.727 | 14.526 | 25.366 | 24.991 | 24.609 | 24.259 | 41.493 |
-| ssim-grey · RGBA adapter | 0.119 | 1.510 | 9.132 | 20.528 | 18.914 | 18.721 | 47.913 |
-| ssim.js 3.5.0 · default | 0.829 | 13.317 | 62.323 | 77.803 | 78.132 | 80.587 | 298.275 |
-| @blazediff/ssim · Gaussian | 0.604 | 10.011 | 29.519 | 44.407 | 46.012 | 46.959 | 122.676 |
-| @blazediff/ssim · dense boxes | 0.205 | 2.587 | 16.070 | 34.574 | 34.693 | 33.998 | 94.416 |
-| @blazediff/ssim · Hitchhiker default | 0.176 | 1.948 | 12.061 | 25.375 | 25.831 | 24.963 | 82.187 |
-| @blazediff/ssim-native · Gaussian | 0.051 | 0.774 | 3.219 | 5.996 | 6.085 | 6.568 | 18.872 |
-| @blazediff/ssim-native · dense boxes | 0.056 | 0.948 | 6.081 | 13.755 | 14.069 | 19.376 | 55.562 |
-| @4bitlabs/ssim | 0.034 | 0.543 | 3.303 | 6.598 | 6.541 | 6.522 | 17.643 |
-| image-ssim | 0.102 | 1.411 | 6.916 | 12.007 | 25.403 | 13.990 | 55.154 |
-| pixelmatch · OKLab | 0.022 | 3.976 | 13.938 | 2.146 | 47.551 | 0.664 | 5.693 |
-| @blazediff/core · pixelmatch adapter | 0.020 | 2.600 | 10.887 | 0.872 | 30.412 | 0.065 | 2.376 |
+| API / mode                              | tiny-ui | noise-256 | photo-jpeg | ui-1024 | noise-1024 | identical-1024 | ui-1080p |
+| --------------------------------------- | ------: | --------: | ---------: | ------: | ---------: | -------------: | -------: |
+| SSIM.js · default author Gaussian score |   0.238 |     4.336 |     13.792 |  11.895 |     15.189 |         13.870 |   24.757 |
+| SSIM.js · author Gaussian               |   0.232 |     4.495 |     13.432 |  11.756 |     15.101 |         14.161 |   24.560 |
+| SSIM.js · Weber (3.x-compatible)        |   0.070 |     1.309 |      4.627 |   6.565 |      6.551 |          6.547 |   14.823 |
+| SSIM.js · full resolution               |   0.071 |     1.414 |      8.048 |  16.437 |     15.628 |         15.688 |   43.316 |
+| SSIM.js · Bezkrovny                     |   0.029 |     0.396 |      2.370 |   4.776 |      4.793 |          4.807 |   13.401 |
+| SSIM.js · Gaussian fast                 |   0.366 |     6.891 |     12.822 |  14.161 |     13.664 |         13.502 |   24.841 |
+| SSIM.js · Gaussian original             |   0.727 |    14.526 |     25.366 |  24.991 |     24.609 |         24.259 |   41.493 |
+| ssim-grey · RGBA adapter                |   0.119 |     1.510 |      9.132 |  20.528 |     18.914 |         18.721 |   47.913 |
+| ssim.js 3.5.0 · default                 |   0.829 |    13.317 |     62.323 |  77.803 |     78.132 |         80.587 |  298.275 |
+| @blazediff/ssim · Gaussian              |   0.604 |    10.011 |     29.519 |  44.407 |     46.012 |         46.959 |  122.676 |
+| @blazediff/ssim · dense boxes           |   0.205 |     2.587 |     16.070 |  34.574 |     34.693 |         33.998 |   94.416 |
+| @blazediff/ssim · Hitchhiker default    |   0.176 |     1.948 |     12.061 |  25.375 |     25.831 |         24.963 |   82.187 |
+| @blazediff/ssim-native · Gaussian       |   0.051 |     0.774 |      3.219 |   5.996 |      6.085 |          6.568 |   18.872 |
+| @blazediff/ssim-native · dense boxes    |   0.056 |     0.948 |      6.081 |  13.755 |     14.069 |         19.376 |   55.562 |
+| @4bitlabs/ssim                          |   0.034 |     0.543 |      3.303 |   6.598 |      6.541 |          6.522 |   17.643 |
+| image-ssim                              |   0.102 |     1.411 |      6.916 |  12.007 |     25.403 |         13.990 |   55.154 |
+| pixelmatch · OKLab                      |   0.022 |     3.976 |     13.938 |   2.146 |     47.551 |          0.664 |    5.693 |
+| @blazediff/core · pixelmatch adapter    |   0.020 |     2.600 |     10.887 |   0.872 |     30.412 |          0.065 |    2.376 |
 
 <!-- COMPARISON_TABLE:END -->
 
@@ -210,10 +215,10 @@ no silent native-to-JS fallback or missing-result speed claim.
 
 JavaScript Gaussian SSIM, including normal preparation and score calculation:
 
-| Implementation | 256×256 noise | 1024×768 local edit | 1920×1080 local edit |
-| --- | ---: | ---: | ---: |
-| SSIM.js default · score only | 4.34 ms | 11.89 ms | 24.76 ms |
-| BlazeDiff JS · score only | 10.01 ms | 44.41 ms | 122.68 ms |
+| Implementation               | 256×256 noise | 1024×768 local edit | 1920×1080 local edit |
+| ---------------------------- | ------------: | ------------------: | -------------------: |
+| SSIM.js default · score only |       4.34 ms |            11.89 ms |             24.76 ms |
+| BlazeDiff JS · score only    |      10.01 ms |            44.41 ms |            122.68 ms |
 
 The current default is **2.14–4.96× faster** than the measured BlazeDiff JS Gaussian path across all seven fixtures.
 See the recorded configurations and workload limits below.
@@ -226,11 +231,11 @@ See the recorded configurations and workload limits below.
 
 The broader JavaScript comparison separates three metric families:
 
-| Family | JavaScript implementations measured | Output / work |
-| --- | --- | --- |
-| Gaussian SSIM | SSIM.js, BlazeDiff JS | Dense weighted windows; default score-only calls above |
-| Uniform / block SSIM | SSIM.js Weber/Bezkrovny, ssim-grey, 4bitlabs, image-ssim, BlazeDiff JS box variants | Dense or non-overlapping windows; maps and pooling differ |
-| Pixel differences | pixelmatch, BlazeDiff core | Thresholded color-difference counts and anti-alias handling |
+| Family               | JavaScript implementations measured                                                 | Output / work                                               |
+| -------------------- | ----------------------------------------------------------------------------------- | ----------------------------------------------------------- |
+| Gaussian SSIM        | SSIM.js, BlazeDiff JS                                                               | Dense weighted windows; default score-only calls above      |
+| Uniform / block SSIM | SSIM.js Weber/Bezkrovny, ssim-grey, 4bitlabs, image-ssim, BlazeDiff JS box variants | Dense or non-overlapping windows; maps and pooling differ   |
+| Pixel differences    | pixelmatch, BlazeDiff core                                                          | Thresholded color-difference counts and anti-alias handling |
 
 Fewer windows or a pixel count changes the comparison contract. Compare timings within the required task, and evaluate detection quality separately.
 

@@ -2,12 +2,7 @@ import { ssim } from './ssim/index.mjs'
 import { gaussian, box } from './comparators.mjs'
 const settings = (id) => ({
   ssim: id,
-  downsample:
-    id === 'gaussian'
-      ? 'wang'
-      : ['fast', 'original'].includes(id)
-        ? 'original'
-        : false,
+  downsample: id === 'gaussian' ? 'wang' : false,
 })
 const median = (values) => {
   const a = [...values].sort((a, b) => a - b)
@@ -28,21 +23,13 @@ self.onmessage = async ({ data: { a, b, profile, build, mode } }) => {
       return
     }
     const hashes = await Promise.all([fingerprint(a), fingerprint(b)])
-    const implementations = [
-      'gaussian',
-      'weber',
-      'original',
-      'fast',
-      'bezkrovny',
-    ].map((id) => ({
+    const implementations = ['gaussian', 'weber'].map((id) => ({
       id,
       label: `SSIM.js · ${id}`,
       contract:
         id === 'weber'
           ? 'Full-resolution boxes + map'
-          : id === 'bezkrovny'
-            ? 'Full-resolution coarse blocks + map'
-            : 'Automatic-scale Gaussian + map',
+          : 'Automatic-scale Gaussian + map',
       run: () => {
         const r = ssim(a, b, { ...settings(id), map: true })
         return { score: r.mssim, map: r.ssim_map }

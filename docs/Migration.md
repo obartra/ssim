@@ -1,10 +1,27 @@
 # Migrating from 3.5.0 to 5.x
 
+## 5.0.1: two supported algorithms
+
+5.0.1 corrects the accidental exposure of historical implementations in 5.0.0.
+The supported algorithms are **`gaussian`** (default, author-reference fidelity)
+and **`weber`** (the dense-box speed alternative). Their scores and map values
+are unchanged from 5.0.0.
+
+`fast`, `original` and `bezkrovny` are removed from runtime options, TypeScript
+unions, the playground and shipped implementation files. Passing one now throws
+`TypeError`. Replace those selections with Gaussian or Weber and recalibrate
+thresholds; they are not aliases and scores can differ. This is a deliberate
+5.x correction, including removal of those accidentally published options.
+
+The `downsample: 'fast'` / `'original'` and `rgb2grayVersion: 'original'` values
+are separate preprocessing controls and remain available. Historical benchmarks
+are retained with their recorded version and settings.
+
 The earlier handoff called this modernization v4, but npm already contains
 4.0.0 and 4.0.1 from 2019. The modernization therefore ships as 5.0.0.
 
 Version 5 makes the author-reference Gaussian profile the default and raises the
-platform baseline. The core call, four legacy mode names and result fields remain.
+platform baseline. The core call and mean-score result field remain.
 Default scores can change: calibrate application thresholds for the author profile,
 or use `{ ssim: 'weber' }` to retain the previous default pipeline. The previous
 release line is preserved locally on `legacy/v3`; the earlier rewrite history is
@@ -85,17 +102,17 @@ limited to 1–32. `k1`/`k2` remain nonnegative but may not overflow their stabi
 constants. Most explicit `undefined` numeric overrides are invalid; omit the option
 to use its default. `maxSize: undefined` retains its existing fallback behavior.
 
-For `gaussian`, `weber`, `fast`, and `original`, ensure both dimensions **after downsampling**
+For both `gaussian` and `weber`, ensure both dimensions **after downsampling**
 are at least `windowSize`. For example, a 10x10 image with the default 11-pixel window
 now produces a clear `RangeError`. Supply a smaller window or choose a suitable
-algorithm. Bezkrovny continues to accept partial windows and 1x1 images.
+window size.
 
 These are deliberate validation changes, not silent resizing, padding, or option
 coercion. See [Usage](Usage.md) for error types and numerical caveats.
 
 ## Numerical behavior and WASM
 
-Option defaults are preserved. Tests compare full maps and means against 3.5.0
+Gaussian and Weber option defaults are preserved from 5.0.0. Tests compare full maps and means against 3.5.0
 and historical reference fixtures for unaffected configurations. The large-window
 Weber overflow correction below intentionally changes affected scores. Alpha remains
 ignored, and loading paths/URLs is still the application's responsibility.
@@ -105,10 +122,7 @@ complete-call performance did not justify shipping them. The package remains
 synchronous JavaScript with no runtime dependencies, automatic asset download,
 server, or native process. See [Performance](Performance.md).
 
-For the legacy `fast` implementation, an even `windowSize` uses the next odd kernel
-size. For example, `windowSize: 2` requires an effective image of at least 3x3.
-Other implementations use the configured size directly. Validation follows the
-actual kernel without changing its arithmetic or silently choosing another window.
+Both algorithms use the requested window size, including even sizes.
 
 ## Large-window Weber correction
 
@@ -121,7 +135,7 @@ deliberate score change for affected large-window comparisons, not blanket numer
 parity with 3.5.0 for every configuration. Default-window compatibility is checked
 separately with full-map comparisons and historical image fixtures.
 
-Public `ssim_map.data` remains a number array. The default kernel uses wide
+Public `ssim_map.data` remains a number array. The Weber kernel uses wide
 rolling moments rather than prefix tables. The unused MATLAB emulation modules,
 standalone `downsample`/`math` modules, and low-level prefix/window helpers have
 been retired; importing those internal deep paths is unsupported in 5.x. Use the
@@ -129,17 +143,15 @@ public `ssim` entry point and its map instead.
 
 ## Floating-point pooling and direct kernels
 
-The Gaussian variants now compute five weighted moments directly, preserving their
-legacy results. Weber uses one denominator product and compensated row pooling;
+Gaussian computes five weighted moments with optimized filtering. Weber uses one denominator product and compensated row pooling;
 last-bit rounding can differ from the old sequential divisions/Welford mean.
 Maps and means are validated within **1e-12 absolute error**, with unchanged
 weights, sampling, grayscale rounding, fixed-point moment quantization, and
 scientific reference scores. See [Algorithms](Algorithms.md) for measured error
-bounds and the distinction between Gaussian/uniform/coarse variants.
+bounds and the distinction between Gaussian and dense-box windows.
 
-The additive `gaussian` author-reference profile corrects the historical even-box
-sampling origin and grayscale coefficient precision. Opt in with `{ ssim: 'gaussian' }`.
-Its scores can differ from the old `fast`/`original` profile by about 0.047 on LIVE
-and 0.122 on IVC;
-review application thresholds when adopting it. Existing defaults and four legacy
-mode names retain their behavior. See [Reference fidelity](Reference-fidelity.md).
+The default `gaussian` author-reference profile corrects the historical even-box
+sampling origin and grayscale coefficient precision. Its scores can differ from
+the old `fast`/`original` profile by about 0.047 on LIVE and 0.122 on IVC; review
+application thresholds when adopting it. Those historical algorithm selections
+were removed in 5.0.1. See [Reference fidelity](Reference-fidelity.md).

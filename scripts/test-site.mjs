@@ -63,6 +63,12 @@ try {
       .textContent.includes('Comparison complete')
   )
   assert(Number(await page.locator('#score').textContent()) < 1)
+  assert.deepEqual(
+    await page
+      .locator('#profile option')
+      .evaluateAll((options) => options.map((option) => option.value)),
+    ['gaussian', 'weber']
+  )
   await page.selectOption('#preset', 'Q1.gif')
   await page.waitForFunction(
     () =>
@@ -85,7 +91,7 @@ try {
     null,
     { timeout: 120000 }
   )
-  assert.equal(await page.locator('#timings tr').count(), 7)
+  assert.equal(await page.locator('#timings tr').count(), 4)
   const download = page.waitForEvent('download')
   await page.click('#download')
   assert.equal(

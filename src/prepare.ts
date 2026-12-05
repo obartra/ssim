@@ -56,15 +56,8 @@ export function prepareComparison(
   validateDimensions(image1, image2)
   const pixels1 = preparePixels(image1, options)
   const pixels2 = preparePixels(image2, options)
-  // The legacy fast kernel rounds even window sizes up to the next odd size.
-  const effectiveWindow =
-    options.ssim === 'fast'
-      ? 2 * Math.floor(options.windowSize / 2) + 1
-      : options.windowSize
-  if (
-    options.ssim !== 'bezkrovny' &&
-    (pixels1.width < effectiveWindow || pixels1.height < effectiveWindow)
-  ) {
+  const effectiveWindow = options.windowSize
+  if (pixels1.width < effectiveWindow || pixels1.height < effectiveWindow) {
     throw new RangeError(
       'windowSize exceeds image dimensions after downsampling'
     )

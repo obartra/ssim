@@ -6,6 +6,10 @@ import { readFile, writeFile } from 'node:fs/promises'
 import { parseArgs } from 'node:util'
 import { createRequire } from 'node:module'
 import { ssim, getOptions } from '../dist/index.mjs'
+import {
+  ssim as initialSsim,
+  getOptions as initialOptions,
+} from 'ssim-v5-initial'
 const require = createRequire(import.meta.url)
 const { loadImage, createCanvas } = require('canvas')
 const { values } = parseArgs({
@@ -51,9 +55,17 @@ const profiles = [
   },
   ...['fast', 'original', 'weber', 'bezkrovny'].map((id) => ({
     id: id + '-legacy',
-    options: getOptions({ ssim: id, rgb2grayVersion: 'original' }),
+    implementation:
+      id === 'weber' ? 'current' : 'ssim.js@5.0.0 historical fixture',
+    options: (id === 'weber' ? getOptions : initialOptions)({
+      ssim: id,
+      rgb2grayVersion: 'original',
+    }),
     score: (a, b) =>
-      ssim(a, b, { ssim: id, rgb2grayVersion: 'original' }).mssim,
+      (id === 'weber' ? ssim : initialSsim)(a, b, {
+        ssim: id,
+        rgb2grayVersion: 'original',
+      }).mssim,
   })),
 ]
 if (values.competitors) {
@@ -162,6 +174,9 @@ const report = {
   fixtureSha256: hash(bytes),
   harnessSha256: sourceHashes['scripts/validate-reference.mjs'],
   sourceHashes,
+  profileImplementations: Object.fromEntries(
+    profiles.map((p) => [p.id, p.implementation || 'current'])
+  ),
   profileSettings: Object.fromEntries(profiles.map((p) => [p.id, p.options])),
   competitorLockSha256: values.competitors
     ? hash(

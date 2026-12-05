@@ -17,7 +17,12 @@ const { values } = parseArgs({
 if (!values.baseline)
   throw Error('Supply --baseline /path/to/previous/index.mjs')
 const before = await readFile(values.baseline),
-  after = await readFile(new URL('../../dist/index.mjs', import.meta.url))
+  after = await readFile(
+    new URL(
+      '../../node_modules/ssim-v5-initial/dist/index.mjs',
+      import.meta.url
+    )
+  )
 const library = await build({
   stdin: {
     contents:
@@ -226,6 +231,7 @@ const report = {
   },
   source: {
     beforeSha256: createHash('sha256').update(before).digest('hex'),
+    packageVersion: '5.0.0 (historical fixture)',
     bundleSha256: createHash('sha256').update(after).digest('hex'),
     benchmarkLockSha256: createHash('sha256').update(lock).digest('hex'),
     harnessSha256: createHash('sha256')

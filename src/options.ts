@@ -38,13 +38,9 @@ function validateOptions(options: Options) {
       )
     }
   }
-  if (
-    !['gaussian', 'fast', 'original', 'bezkrovny', 'weber'].includes(
-      options.ssim
-    )
-  ) {
+  if (!['gaussian', 'weber'].includes(options.ssim)) {
     throw new TypeError(
-      'ssim must be gaussian, weber, original, fast, or bezkrovny'
+      'ssim must be gaussian or weber; historical algorithms are no longer supported'
     )
   }
   if (![false, 'wang', 'original', 'fast'].includes(options.downsample)) {

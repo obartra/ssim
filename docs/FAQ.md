@@ -2,8 +2,7 @@
 
 ## Which version does this guide describe?
 
-SSIM.js 4. The authors' Gaussian reference profile is the default; explicit legacy
-profiles remain available. See [Migration](Migration.md) for score changes and
+SSIM.js 5.0.1. Gaussian is the default; Weber is the only alternative. See [Migration](Migration.md) for score changes and
 `legacy/v3` for the previous release line.
 
 ## What input does SSIM.js accept?
@@ -19,13 +18,10 @@ handling and dimensions to both images. The library does not align or resize the
 
 ## Which algorithm should I choose?
 
-| Goal                                          | Selection               |
-| --------------------------------------------- | ----------------------- |
-| Reproduce the authors' Gaussian reference     | Default `ssim(a, b)`    |
-| Keep the existing 3.5.0 default configuration | `{ ssim: 'weber' }`     |
-| Use a coarse map with partial edge blocks     | `{ ssim: 'bezkrovny' }` |
-| Reproduce the old optimized Gaussian path     | `{ ssim: 'fast' }`      |
-| Reproduce the old direct MATLAB-port path     | `{ ssim: 'original' }`  |
+| Goal                                          | Selection            |
+| --------------------------------------------- | -------------------- |
+| Reproduce the authors' Gaussian reference     | Default `ssim(a, b)` |
+| Keep the existing 3.5.0 default configuration | `{ ssim: 'weber' }`  |
 
 The names `original` and `fast` describe implementation history. They do not give
 stronger author-reference fidelity than `gaussian`. See [Algorithms](Algorithms.md)
@@ -39,7 +35,7 @@ corrects both. It matches all 1,167 published LIVE/IVC records within 8.18e-14 i
 the recorded run, and reproduces their reported rank correlations. This does not
 show that the authors' published data were inconsistent.
 
-The old `fast` and `original` profiles remain compatible. Opting into `gaussian`
+The old `fast` and `original` profiles were removed in 5.0.1. Switching to `gaussian`
 can change scores by up to about 0.047 on LIVE and 0.122 on IVC; review application
 thresholds when switching. A matching decoded image/configuration is necessary
 for meaningful comparisons across implementations.
@@ -90,10 +86,8 @@ Use `downsample: false` to keep every input sample, accepting the extra work.
 
 ## Why does a small image throw RangeError?
 
-Dense Gaussian/Weber windows must fit after downsampling. The legacy `fast` mode
-rounds an even window to the next odd size: a requested window of 2 needs at least
-3×3 effective pixels. `gaussian` retains the requested even size. Bezkrovny supports
-partial blocks, including 1×1 inputs. See [Usage](Usage.md) for validation rules.
+Gaussian and Weber windows must fit after downsampling. Both retain requested
+even sizes. See [Usage](Usage.md) for validation rules.
 
 ## Why do browsers or decoders produce different scores?
 

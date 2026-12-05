@@ -28,7 +28,7 @@ it('fused RGBA preparation preserves grayscale rounding, reflection, and retaine
           }
           const options = {
             ...defaults,
-            ssim: 'fast' as const,
+            ssim: 'gaussian' as const,
             maxSize,
             rgb2grayVersion,
             downsample: mode,
@@ -37,7 +37,10 @@ it('fused RGBA preparation preserves grayscale rounding, reflection, and retaine
             rgb2grayVersion === 'integer'
               ? rgb2grayInteger(image)
               : rgb2gray(image)
-          const [expected] = downsample([gray, gray], legacyOptions(options))
+          const [expected] = downsample(
+            [gray, gray],
+            legacyOptions({ ...options, ssim: 'weber' })
+          )
           const actual = preparePixels(image, options)
           assert.deepStrictEqual(
             { ...actual, data: Array.from(actual.data) },
@@ -83,14 +86,17 @@ it('accepts unaligned byte views and chooses the correct representation for ever
     )
     for (let i = 0; i < data.length; i++) data[i] = (i * 31 + 13) % 256
     for (const maxSize of [2, 256]) {
-      for (const ssim of ['weber', 'bezkrovny', 'fast', 'original'] as const) {
+      for (const ssim of ['weber', 'gaussian'] as const) {
         const options = { ...defaults, maxSize, ssim }
         const gray = rgb2grayInteger({
           width: 3,
           height: 3,
           data: new Uint8ClampedArray(data),
         })
-        const [expected] = downsample([gray, gray], legacyOptions(options))
+        const [expected] = downsample(
+          [gray, gray],
+          legacyOptions({ ...options, ssim: 'weber' })
+        )
         const actual = preparePixels({ width: 3, height: 3, data }, options)
         assert.deepEqual(
           Array.from(actual.data),
@@ -108,7 +114,7 @@ it('matches independent symmetric box edges on a 3x3 grayscale ramp', () => {
   )
   const result = preparePixels(
     { width: 3, height: 3, data },
-    { ...defaults, ssim: 'fast', maxSize: 2 }
+    { ...defaults, ssim: 'gaussian', maxSize: 2 }
   )
   assert.deepEqual(Array.from(result.data), [1, 2.5, 5.5, 7])
 })

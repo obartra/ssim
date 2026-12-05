@@ -34,7 +34,7 @@ for (const [name, engine] of Object.entries({ chromium, firefox, webkit })) {
         let seed = 123456789,
           sink = 0
         const rows = []
-        for (const algorithm of ['weber', 'fast', 'original', 'bezkrovny']) {
+        for (const algorithm of ['gaussian', 'weber']) {
           const cases =
             algorithm === 'weber'
               ? [
@@ -61,7 +61,7 @@ for (const [name, engine] of Object.entries({ chromium, firefox, webkit })) {
                 i % 4 === 3 ? 255 : (v + 11) % 256
               ),
             }
-            const options = { downsample, ssim: algorithm },
+            const options = { downsample, ssim: algorithm, map: true },
               output = Object.fromEntries(
                 Object.entries(implementations).map(([key, fn]) => [
                   key,

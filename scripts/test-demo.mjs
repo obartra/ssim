@@ -44,7 +44,7 @@ try {
       else if (message.report) resolve(message)
     })
   })
-  assert.equal(answer.report.rows.length, 7)
+  assert.equal(answer.report.rows.length, 4)
   assert(
     answer.report.rows.every(
       (row) =>
@@ -63,7 +63,7 @@ try {
     JSON.parse(await readFile('docs/bundle-size.json', 'utf8')).bundleSha256
   )
   console.log(
-    `Built demo worker passed: Einstein ${images[0].width}x${images[0].height}, seven profiles, 27 samples each; mean ${answer.result.mssim}`
+    `Built demo worker passed: Einstein ${images[0].width}x${images[0].height}, two supported profiles and two comparators, 27 samples each; mean ${answer.result.mssim}`
   )
 } finally {
   await worker?.terminate()

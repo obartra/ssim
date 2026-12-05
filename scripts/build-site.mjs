@@ -5,6 +5,7 @@ import { dirname, resolve, relative } from 'node:path'
 const out = 'demo/dist'
 const docs = (await readdir('docs')).filter((name) => name.endsWith('.md'))
 const pages = new Map([
+  ['CHANGELOG.md', 'changelog.html'],
   ['demo/guide.md', 'guide.html'],
   ['demo/research.md', 'research.html'],
   ...docs.map((name) => [
@@ -80,7 +81,7 @@ for (const [source, target] of pages) {
 <a class="skip-link" href="#content">Skip to content</a>
 <header><a class="wordmark" href="${prefix}">SSIM<span>.js</span></a><nav aria-label="Main navigation"><a href="${prefix}">Playground</a><a ${section === 'guide' ? 'aria-current="page"' : ''} href="${prefix}guide.html">Guide</a><a ${section === 'research' ? 'aria-current="page"' : ''} href="${prefix}research.html">Research</a><a href="https://github.com/obartra/ssim">GitHub</a></nav></header>
 <main class="reading-layout" id="content"><aside class="contents"><p class="eyebrow">${section === 'library' ? 'DEEP DIVE' : section.toUpperCase()}</p><nav aria-label="On this page">${toc.map(({ title, slug }) => `<a href="#${slug}">${title}</a>`).join('')}</nav><a class="source-link" href="https://github.com/obartra/ssim/blob/master/${source}">View source</a></aside><article class="prose">${body}</article></main>
-<footer><span>SSIM.js · Open source image comparison</span><a href="${prefix}guide.html">Developer guide</a><a href="${prefix}research.html">Research &amp; results</a></footer></body></html>`
+<footer><a href="${prefix}changelog.html">Changelog</a><span>SSIM.js · Open source image comparison</span><a href="${prefix}guide.html">Developer guide</a><a href="${prefix}research.html">Research &amp; results</a></footer></body></html>`
   await mkdir(dirname(out + '/' + target), { recursive: true })
   await writeFile(out + '/' + target, html)
 }

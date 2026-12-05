@@ -17,13 +17,17 @@ const { values } = parseArgs({
     grayscale: { type: 'string', default: 'integer' },
   },
 })
-if (!['weber', 'fast', 'original', 'bezkrovny'].includes(values.algorithm))
+if (!['gaussian', 'weber'].includes(values.algorithm))
   throw new Error('Unknown algorithm')
 
 if (!['integer', 'original'].includes(values.grayscale))
   throw new Error('Unknown grayscale conversion')
 
-const implementations = { legacy, javascript: ssim }
+const implementations = {
+  legacy:
+    values.algorithm === 'gaussian' ? require('ssim-v5-initial').ssim : legacy,
+  javascript: ssim,
+}
 let baselineSha256
 if (values.baseline) {
   const baselinePath = resolve(values.baseline)
@@ -69,6 +73,7 @@ for (const [width, height, downsample] of cases) {
     options = {
       downsample,
       ssim: values.algorithm,
+      map: true,
       rgb2grayVersion: values.grayscale,
     }
   const samples = Object.fromEntries(
@@ -140,6 +145,7 @@ console.log(
       warmup,
       iterations,
       baselineSha256,
+      legacyVersion: values.algorithm === 'gaussian' ? '5.0.0' : '3.5.0',
       bundleSha256: createHash('sha256')
         .update(await readFile(new URL('../dist/index.mjs', import.meta.url)))
         .digest('hex'),

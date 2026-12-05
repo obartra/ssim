@@ -1,5 +1,10 @@
 # Measured applications beyond a single quality score
 
+> Version note: the multi-algorithm measurements below are recorded historical
+> evidence from the modernization study. Since 5.0.1, the public API supports only
+> Gaussian and Weber; removed algorithms are available only as pinned private
+> research fixtures. See [Algorithms](Algorithms.md) and [Migration](Migration.md).
+
 This is our own local exploratory study: 704 image pairs, 16 measurements and a two-gate application rule, with three repeated calls per tool. It tests operational policies and planted changes, not new human labels. The canonical author-reference SSIM equation, score, defaults and consumer dependencies are unchanged.
 
 Measured 2026-11-29T22:42:53.324Z; Node v24.22.3, AMD EPYC 9V74 80-Core Processor, Canvas 3.2.3. New private comparators are ODiff 4.5.0, Resemble.js 5.0.0 and looks-same 10.0.1. Resemble's obsolete optional Canvas is overridden to our supported 3.2.3; the override is part of the recorded lock.

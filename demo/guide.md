@@ -116,14 +116,14 @@ By default, the authors’ automatic scale selection runs before comparison. Use
 <details>
 <summary>Which algorithm should I choose?</summary>
 
-Start with `gaussian`, the default. It reproduces the authors’ published reference scores. Other profiles are useful for compatibility or different performance/quality tradeoffs, but they are not interchangeable.
+Start with `gaussian`, the default. It reproduces the authors’ published reference scores. Weber is the faster dense-box alternative. The two are not numerically interchangeable.
 
-| Profile            | Purpose                                                |
-| ------------------ | ------------------------------------------------------ |
-| `gaussian`         | Author-reference Gaussian SSIM.                        |
-| `weber`            | Dense box windows; the previous default pipeline.      |
-| `bezkrovny`        | Coarse, non-overlapping blocks.                        |
-| `fast`, `original` | Historical Gaussian implementations and preprocessing. |
+| Profile    | Purpose                                           |
+| ---------- | ------------------------------------------------- |
+| `gaussian` | Author-reference Gaussian SSIM.                   |
+| `weber`    | Dense box windows; the previous default pipeline. |
+
+The accidentally exposed `fast`, `original` and `bezkrovny` choices were removed in 5.0.1. See [migration](docs/Migration.md) if you used them.
 
 See [algorithms](docs/Algorithms.md) for precise differences. `mssim` means mean SSIM; it is not the separate MS-SSIM algorithm.
 
@@ -137,3 +137,5 @@ See [algorithms](docs/Algorithms.md) for precise differences. `mssim` means mean
 - [Practical applications and failure cases](docs/Applications.md)
 - [Frequently asked questions](docs/FAQ.md)
 - [How the results are validated](research.md)
+
+See the [changelog](CHANGELOG.md) for what changed in each v5 release.

@@ -1,5 +1,10 @@
 # Performance and numerical precision
 
+> Version note: the multi-algorithm measurements below are recorded historical
+> evidence from the modernization study. Since 5.0.1, the public API supports only
+> Gaussian and Weber; removed algorithms are available only as pinned private
+> research fixtures. See [Algorithms](Algorithms.md) and [Migration](Migration.md).
+
 Choose the comparison contract before comparing timings. Gaussian reference SSIM,
 uniform dense windows, sparse blocks and changed-pixel counts are different work.
 The current [multi-library report](Comparison.md) records the exact settings,
