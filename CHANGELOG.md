@@ -37,12 +37,45 @@ preprocessing options `downsample: 'fast'`, `downsample: 'original'` and
 - Migrated the wiki’s useful material to the website; old wiki pages point to their
   replacements. Added this changelog to keep release changes in one place.
 
+### Migration
+
+**From 5.0.0:** if you use the default Gaussian or explicitly select Weber,
+no code or threshold change is needed for this correction. Their scores and maps
+are unchanged.
+
+If you selected `fast`, `original` or `bezkrovny`, choose one of the supported
+algorithms explicitly:
+
+```js
+// Before: a removed algorithm
+ssim(before, after, { ssim: 'fast' })
+
+// After: author-reference fidelity
+ssim(before, after, { ssim: 'gaussian' })
+
+// Or: the faster dense-box alternative
+ssim(before, after, { ssim: 'weber' })
+```
+
+Removed names now throw `TypeError`; they are not aliases. Re-run representative
+comparisons and recalibrate thresholds after switching algorithms. Keep
+`map: true` if you consume a local map.
+
+The preprocessing options `downsample: 'fast'`, `downsample: 'original'` and
+`rgb2grayVersion: 'original'` are still supported. Do not rename those options.
+
+### More information
+
 See the [migration guide](docs/Migration.md) and [algorithm guide](docs/Algorithms.md).
 
 ## 5.0.0 — 2026-12-05
 
 The modernization release. Earlier planning called it v4, but npm already held
-4.0.0 and 4.0.1 from 2019, so this work shipped as v5.
+4.0.0 and 4.0.1, both published on December 27, 2019, so this work shipped as v5.
+The 3.5.0 package was published later, on October 12, 2020; version numbers alone
+do not describe that historical release order. The old 4.x packages defaulted to
+`fast` and offered no Weber algorithm. They are separate from the modernization
+originally labeled “v4” in the handoff.
 
 ### Reference fidelity and numerical improvements
 
@@ -83,3 +116,82 @@ The initial 5.0.0 package still exposed five algorithm names. Their removal belo
 to **5.0.1**, above; it was not part of the published 5.0.0 API.
 
 [Published 5.0.0 release](https://github.com/obartra/ssim/releases/tag/v5.0.0)
+
+### Migration
+
+**From 3.5.0 / 3.x:** review these changes before installing v5.
+**From historical 4.0.0 / 4.0.1:** the platform, map and input changes also apply,
+but follow the dedicated algorithm instructions below; those packages had a
+different default.
+
+| If your application…                      | Change to make                                                                                                                          |
+| ----------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| Uses the 3.x default algorithm            | Choose Gaussian for author-reference fidelity and recalibrate thresholds, or explicitly select Weber for the previous default pipeline. |
+| Reads `result.ssim_map`                   | Pass `{ map: true }`; the default now returns only the score and timing.                                                                |
+| Selects `fast`, `original` or `bezkrovny` | Follow the 5.0.1 instructions above when installing the current v5 release.                                                             |
+| Runs on an older platform                 | Upgrade to Node 22.14+ or a modern browser. ES2022 output does not support IE or AMD loaders.                                           |
+| Imports private helpers                   | Import from `ssim.js` or `ssim.js/browser`; private `src/*` and extensionless deep imports are unsupported.                             |
+
+#### From historical 4.0.0 or 4.0.1
+
+Both 2019 packages defaulted to `fast` and supported only `fast`, `original` and
+`bezkrovny`. All three selections are removed in the current v5 release. Choose
+Gaussian (reference fidelity) or Weber (dense-box speed), and recalibrate your
+thresholds. Weber is not a compatibility setting for the old 4.x default.
+
+```js
+// After upgrading an old 4.x consumer that needs a local map:
+const result = ssim(before, after, { ssim: 'gaussian', map: true })
+```
+
+This keeps the score/map result fields, not the old algorithm's numerical values.
+The published 4.0.0 and 4.0.1 entry points and defaults were inspected for this
+guidance; no broad numerical-parity guarantee is made for those releases.
+
+#### Keep the 3.x default pipeline and map
+
+```js
+import { ssim } from 'ssim.js'
+
+// Before: 3.x selected Weber and returned a map by default.
+const previous = ssim(before, after)
+
+// After: choose both explicitly in v5.
+const result = ssim(before, after, { ssim: 'weber', map: true })
+console.log(result.mssim, result.ssim_map.data)
+```
+
+If you only need the mean, omit `map: true`. To adopt the research-matching
+Gaussian profile, use `ssim(before, after)` and recalibrate thresholds on your
+own images. Gaussian and Weber scores are not interchangeable.
+
+#### Check inputs and imports
+
+Pass decoded RGBA data in a `Uint8Array`, `Uint8ClampedArray` or Node `Buffer`,
+with positive integer dimensions and exactly `width * height * 4` bytes.
+Plain arrays, encoded files used as pixel buffers, unknown options and invalid
+numeric values are rejected. Both images must have matching dimensions, and
+both dimensions after downsampling must be at least `windowSize` (11 by default).
+
+ESM and CommonJS imports remain supported:
+
+```js
+import { ssim } from 'ssim.js' // ESM
+// const { ssim } = require('ssim.js') // CommonJS
+```
+
+For plain script tags, `dist/ssim.web.js` exposes `ssim.ssim(...)` as a global;
+replace AMD loading with that script or an ESM import. Browser image-loading
+helpers are available separately from `ssim.js/browser`.
+
+#### Recheck numerical assumptions
+
+Explicit Weber preserves the previous default pipeline, but does not promise
+bit-for-bit parity with every 3.x result. Wide sums fix large-window overflow
+(for example, a 182×182 constant-image comparison changes from approximately
+−0.000362 to 0.801893), and optimized pooling can change last-bit rounding.
+The new Gaussian default also corrects reference preprocessing and can change
+scores materially. Validate thresholds rather than assuming old values transfer.
+
+For repository development, use `npm ci` instead of Yarn Classic and the current
+build/test scripts. Published consumers still have zero runtime dependencies.
