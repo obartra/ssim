@@ -25,7 +25,7 @@ jobs:
       - run: npm run site:build
       - run: npx playwright install --with-deps chromium
       - run: npm run test:site
-      - uses: actions/configure-pages@v5
+      - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v4
         with:
           path: demo/dist
