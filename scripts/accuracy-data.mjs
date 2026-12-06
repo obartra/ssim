@@ -1,73 +1,40 @@
-/** Gather the accuracy figures the home page draws: how far each library's scores sit
- * from the scores the SSIM authors published, and how well each tracks human ratings.
- * SSIM.js rows come from the report recorded on the current build; other libraries come
- * from the recorded reference and ratings reports. */
+/** Shape the recorded accuracy report for the home page's table: how far each library's
+ * scores sit from the scores the SSIM authors published, and how well each tracks the
+ * human ratings. `npm run benchmark:accuracy` records the report. */
 import { readFile } from 'node:fs/promises'
 
-const read = async (path) =>
-  JSON.parse(await readFile(new URL('../' + path, import.meta.url), 'utf8'))
-
 export async function accuracyData() {
-  const choice = await read('docs/benchmarks/algorithm-choice.json'),
-    reference = await read('docs/benchmarks/author-reference-node24.json'),
-    ratings = (await read('docs/benchmarks/author-opinion.json'))
-      .opinionCorrelations
-  const ours = (id) => {
-    const summary = choice.summary[id]
-    return {
-      mean: summary.meanAbsoluteDifferenceFromPublished,
-      max: summary.maxAbsoluteDifferenceFromPublished,
-      LIVE: summary.humanRatings.LIVE.spearman,
-      IVC: summary.humanRatings.IVC.spearman,
-    }
-  }
-  const theirs = (id) => ({
-    mean: reference.groups.all[id].meanAbsoluteError,
-    max: reference.groups.all[id].maxAbsoluteError,
-    LIVE: ratings.LIVE[id].spearman,
-    IVC: ratings.IVC[id].spearman,
-  })
+  const report = JSON.parse(
+    await readFile(
+      new URL('../docs/benchmarks/library-accuracy.json', import.meta.url),
+      'utf8'
+    )
+  )
   return {
-    recorded: reference.date.slice(0, 10),
-    pairs: choice.summary.gaussian.pairs,
-    images: { LIVE: ratings.LIVE.author.pairs, IVC: ratings.IVC.author.pairs },
-    authors: {
-      LIVE: ratings.LIVE.author.spearman,
-      IVC: ratings.IVC.author.spearman,
+    recorded: report.date,
+    node: report.environment.node.replace(/^v/, ''),
+    pairs: report.pairs,
+    families: report.families,
+    images: {
+      LIVE: report.authors.LIVE.images,
+      IVC: report.authors.IVC.images,
     },
-    rows: [
-      {
-        library: 'SSIM.js',
-        mode: 'Gaussian',
-        family: 'gaussian',
-        ours: true,
-        ...ours('gaussian'),
-      },
-      {
-        library: '@blazediff/ssim',
-        mode: 'Gaussian',
-        family: 'gaussian',
-        ...theirs('blaze-gaussian'),
-      },
-      {
-        library: 'SSIM.js',
-        mode: 'Weber',
-        family: 'box',
-        ours: true,
-        ...ours('weber'),
-      },
-      {
-        library: '@blazediff/ssim',
-        mode: 'Hitchhiker’s',
-        family: 'block',
-        ...theirs('blaze-sparse'),
-      },
-      {
-        library: 'image-ssim',
-        mode: 'blocks',
-        family: 'block',
-        ...theirs('image-ssim'),
-      },
-    ],
+    authors: {
+      LIVE: report.authors.LIVE.spearman,
+      IVC: report.authors.IVC.spearman,
+    },
+    // The report also scores two earlier SSIM.js releases; the table shows current libraries.
+    rows: report.libraries
+      .filter((item) => item.family !== 'earlier')
+      .map((item) => ({
+        library: item.library,
+        mode: item.mode,
+        family: item.family,
+        ...(item.ours && { ours: true }),
+        mean: item.meanAbsoluteDifferenceFromPublished,
+        max: item.maxAbsoluteDifferenceFromPublished,
+        LIVE: item.humanRatings.LIVE.spearman,
+        IVC: item.humanRatings.IVC.spearman,
+      })),
   }
 }

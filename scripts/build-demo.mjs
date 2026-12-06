@@ -22,6 +22,7 @@ for (const name of [
   'speed-worker.mjs',
   'speed-fixtures.mjs',
   'speed-adapters.mjs',
+  'speed-summary.mjs',
 ])
   await copyFile('demo/' + name, 'demo/dist/' + name)
 const { version } = JSON.parse(await readFile('package.json', 'utf8'))

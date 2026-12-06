@@ -1,5 +1,11 @@
 /** Speed section: recorded timings for SSIM.js beside other libraries, and the same
  * comparison run in the visitor's browser. */
+import {
+  lead as leadOf,
+  sameScores as same,
+  summary,
+} from './speed-summary.mjs'
+
 const root = document.getElementById('speed')
 if (root) {
   const data = JSON.parse(document.getElementById('speed-data').textContent),
@@ -34,37 +40,14 @@ if (root) {
     data.workloads.find((workload) => workload.id === id).rows
   const current = () => (showLive && live[selected()]) || recorded(selected())
 
-  /** How much faster one SSIM.js algorithm is than a named row, or than the next-fastest
-   * JavaScript library of the same kind. */
-  function lead(rows, { ours, against, scope }) {
-    const mine = rows.find((row) => row.id === ours),
-      family = libraries.get(ours).family,
-      other = against
-        ? rows.find((row) => row.id === against)
-        : rows
-            .filter((row) => {
-              const entry = libraries.get(row.id)
-              return (
-                !entry.ours &&
-                entry.family !== 'earlier' &&
-                (scope === 'any' || entry.family === family)
-              )
-            })
-            .sort((a, b) => a.medianMs - b.medianMs)[0]
-    return {
-      ratio: other.medianMs / mine.medianMs,
-      other: libraries.get(other.id),
-    }
-  }
+  /** One SSIM.js row against a named row, or against the fastest row from another
+   * library. A ratio below 1 means the other row is ahead. */
+  const lead = (rows, card) => leadOf(libraries, rows, card)
   /** A library with more than one row is named with its mode. */
   const repeated = (entry) =>
     data.libraries.filter((other) => other.library === entry.library).length > 1
   /** True when two recorded rows returned the same score on every image pair. */
-  const sameScores = (first, second) =>
-    data.workloads.every((workload) => {
-      const result = (id) => workload.rows.find((row) => row.id === id).result
-      return Math.abs(result(first) - result(second)) < 1e-9
-    })
+  const sameScores = (first, second) => same(data, first, second)
   function count(element, to) {
     cancelAnimationFrame(element.frame)
     if (still || !visible) {
@@ -222,15 +205,9 @@ if (root) {
       : 'Run it in your browser'
     render()
   })
-  // The range across all recorded image pairs, for the summary line.
-  const range = (card) => {
-    const ratios = data.workloads.map(
-      (workload) => lead(workload.rows, card).ratio
-    )
-    return `${times(Math.min(...ratios))} to ${times(Math.max(...ratios))} times`
-  }
+  // The recorded figures across all image pairs, in the words the README uses.
   document.getElementById('speed-summary').textContent =
-    `Across these image pairs, Gaussian runs ${range({ ours: 'ssimjs-gaussian' })} as fast as the next-fastest JavaScript Gaussian SSIM in wide use, and Weber ${range({ ours: 'ssimjs-weber', scope: 'any' })} as fast as the next-fastest of any kind. Against ssim.js 3.5.0, Weber runs ${range({ ours: 'ssimjs-weber', against: 'ssimjs-3' })} as fast${sameScores('ssimjs-weber', 'ssimjs-3') ? ' and returns the same scores' : ''}.`
+    `Across these image pairs, ${summary(data)}`
   // Without motion there is nothing to hold back for.
   if (still) {
     visible = true

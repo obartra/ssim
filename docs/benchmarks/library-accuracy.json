@@ -1,0 +1,205 @@
+{
+  "date": "2026-12-05",
+  "environment": {
+    "node": "v22.23.5",
+    "platform": "linux",
+    "arch": "x64",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz"
+  },
+  "protocol": {
+    "data": "1167 LIVE and IVC image pairs with the authors’ published scores; ratings use the distorted images of each set",
+    "settings": "every library returns its mean SSIM over 11×11 windows; other options stay at each library’s defaults",
+    "ratings": "LIVE difference scores negated so higher is better; Spearman with average ranks, Kendall tau-b"
+  },
+  "versions": {
+    "ssim.js": "5.0.1",
+    "@blazediff/ssim": "2.0.0",
+    "image-ssim": "0.2.0",
+    "ssim.js, earlier releases": "3.5.0 and 4.0.1"
+  },
+  "pairs": 1167,
+  "families": {
+    "gaussian": "Gaussian SSIM",
+    "box": "Box SSIM",
+    "block": "Block SSIM",
+    "earlier": "Earlier SSIM.js"
+  },
+  "authors": {
+    "LIVE": {
+      "images": 779,
+      "spearman": 0.9479038007933522,
+      "kendallTauB": 0.7962907047989184
+    },
+    "IVC": {
+      "images": 185,
+      "spearman": 0.9018199822084185,
+      "kendallTauB": 0.7223054643327862
+    }
+  },
+  "libraries": [
+    {
+      "id": "ssimjs-gaussian",
+      "library": "SSIM.js",
+      "mode": "Gaussian",
+      "family": "gaussian",
+      "ours": true,
+      "meanAbsoluteDifferenceFromPublished": 6.082978070601791e-15,
+      "maxAbsoluteDifferenceFromPublished": 8.171241461241152e-14,
+      "humanRatings": {
+        "LIVE": {
+          "images": 779,
+          "spearman": 0.9479038007933522,
+          "kendallTauB": 0.7962907047989184
+        },
+        "IVC": {
+          "images": 185,
+          "spearman": 0.9018199822084185,
+          "kendallTauB": 0.7223054643327862
+        }
+      }
+    },
+    {
+      "id": "ssimjs-weber",
+      "library": "SSIM.js",
+      "mode": "Weber",
+      "family": "box",
+      "ours": true,
+      "meanAbsoluteDifferenceFromPublished": 0.024029284530572383,
+      "maxAbsoluteDifferenceFromPublished": 0.15402699975459755,
+      "humanRatings": {
+        "LIVE": {
+          "images": 779,
+          "spearman": 0.9467640340538501,
+          "kendallTauB": 0.7947462650289867
+        },
+        "IVC": {
+          "images": 185,
+          "spearman": 0.8492248424169593,
+          "kendallTauB": 0.6607698340625906
+        }
+      }
+    },
+    {
+      "id": "blazediff-gaussian",
+      "library": "@blazediff/ssim",
+      "mode": "Gaussian",
+      "family": "gaussian",
+      "meanAbsoluteDifferenceFromPublished": 0.0034804384782650215,
+      "maxAbsoluteDifferenceFromPublished": 0.12131407735753341,
+      "humanRatings": {
+        "LIVE": {
+          "images": 779,
+          "spearman": 0.9446059403094066,
+          "kendallTauB": 0.7895057300831502
+        },
+        "IVC": {
+          "images": 185,
+          "spearman": 0.8447721733102201,
+          "kendallTauB": 0.654273750252877
+        }
+      }
+    },
+    {
+      "id": "blazediff-hitchhiker",
+      "library": "@blazediff/ssim",
+      "mode": "Hitchhiker’s, mean",
+      "family": "block",
+      "meanAbsoluteDifferenceFromPublished": 0.05566912800301296,
+      "maxAbsoluteDifferenceFromPublished": 0.2616906569805212,
+      "humanRatings": {
+        "LIVE": {
+          "images": 779,
+          "spearman": 0.9275759975329314,
+          "kendallTauB": 0.7588149397832259
+        },
+        "IVC": {
+          "images": 185,
+          "spearman": 0.808399231141355,
+          "kendallTauB": 0.6191948976804238
+        }
+      }
+    },
+    {
+      "id": "image-ssim",
+      "library": "image-ssim",
+      "mode": "blocks",
+      "family": "block",
+      "meanAbsoluteDifferenceFromPublished": 0.061434491646011724,
+      "maxAbsoluteDifferenceFromPublished": 0.3063162077783448,
+      "humanRatings": {
+        "LIVE": {
+          "images": 779,
+          "spearman": 0.92377275584594,
+          "kendallTauB": 0.7539044133352379
+        },
+        "IVC": {
+          "images": 185,
+          "spearman": 0.8104767642792802,
+          "kendallTauB": 0.6189586764509797
+        }
+      }
+    },
+    {
+      "id": "ssimjs-3",
+      "library": "ssim.js 3.5.0",
+      "mode": "default, Weber",
+      "family": "earlier",
+      "meanAbsoluteDifferenceFromPublished": 0.02402928453057249,
+      "maxAbsoluteDifferenceFromPublished": 0.15402699975460055,
+      "humanRatings": {
+        "LIVE": {
+          "images": 779,
+          "spearman": 0.9467640340538501,
+          "kendallTauB": 0.7947462650289867
+        },
+        "IVC": {
+          "images": 185,
+          "spearman": 0.8492248424169593,
+          "kendallTauB": 0.6607698340625906
+        }
+      }
+    },
+    {
+      "id": "ssimjs-4",
+      "library": "ssim.js 4.0.1",
+      "mode": "default, Gaussian",
+      "family": "earlier",
+      "meanAbsoluteDifferenceFromPublished": 0.0034232737407093703,
+      "maxAbsoluteDifferenceFromPublished": 0.12162380048071353,
+      "humanRatings": {
+        "LIVE": {
+          "images": 779,
+          "spearman": 0.9446893793577973,
+          "kendallTauB": 0.7896773345020315
+        },
+        "IVC": {
+          "images": 185,
+          "spearman": 0.844239521109712,
+          "kendallTauB": 0.6533288653351005
+        }
+      }
+    }
+  ],
+  "otherSettings": [
+    {
+      "id": "blazediff-hitchhiker-default",
+      "library": "@blazediff/ssim",
+      "mode": "Hitchhiker’s, default pooling",
+      "note": "returns 1 - stddev/mean of the local scores, which is not a mean SSIM, so the comparison runs this mode with covPooling: false",
+      "meanAbsoluteDifferenceFromPublished": 0.06911678245952282,
+      "maxAbsoluteDifferenceFromPublished": 0.9327500369296359,
+      "humanRatings": {
+        "LIVE": {
+          "images": 779,
+          "spearman": 0.9312214487955854,
+          "kendallTauB": 0.7669331488303026
+        },
+        "IVC": {
+          "images": 185,
+          "spearman": 0.8437571012341628,
+          "kendallTauB": 0.6471871133695531
+        }
+      }
+    }
+  ]
+}

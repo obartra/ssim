@@ -8,10 +8,11 @@ if (root) {
   // position, not length, carries the value.
   const LOW = 0.8,
     HIGH = 0.96
+  // What each kind of library computes, in the order the groups are drawn.
   const kinds = {
-    gaussian: ['Gaussian SSIM', 'the configuration the SSIM authors published'],
-    box: ['Box SSIM', 'uniform windows'],
-    block: ['Block SSIM', 'non-overlapping windows'],
+    gaussian: 'the configuration the SSIM authors published',
+    box: 'uniform windows',
+    block: 'non-overlapping windows',
   }
   const element = (tag, className, text) => {
     const node = document.createElement(tag)
@@ -67,12 +68,12 @@ if (root) {
     return cell
   }
   const rows = []
-  for (const [family, [name, about]] of Object.entries(kinds)) {
+  for (const [family, about] of Object.entries(kinds)) {
     const group = element('tr', 'acc-group'),
       heading = element('th')
     heading.colSpan = 4
     heading.scope = 'colgroup'
-    heading.append(element('b', '', name), ' ', about)
+    heading.append(element('b', '', data.families[family]), ' ', about)
     group.append(heading)
     rows.push(group)
     for (const row of data.rows.filter((entry) => entry.family === family)) {
@@ -89,7 +90,7 @@ if (root) {
     document.getElementById(`accuracy-${set}`).textContent =
       `${data.images[set]} images. Line: the authors’ ${data.authors[set].toFixed(3)}`
   document.getElementById('accuracy-status').textContent =
-    `Other libraries recorded ${data.recorded}. SSIM.js rows are from the current build.`
+    `Recorded ${data.recorded} in Node ${data.node}.`
   // Bars and dots move into place when the section scrolls into view.
   if (matchMedia('(prefers-reduced-motion: reduce)').matches)
     root.classList.add('shown')

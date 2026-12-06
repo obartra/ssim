@@ -17,6 +17,7 @@ import { parseArgs } from 'node:util'
 import { ssim } from '../dist/index.mjs'
 import { workloads } from '../demo/speed-fixtures.mjs'
 import { adapters, families, measure, median } from '../demo/speed-adapters.mjs'
+import { summary } from '../demo/speed-summary.mjs'
 
 const { values } = parseArgs({
   options: {
@@ -147,7 +148,8 @@ const report = {
   protocol: {
     input:
       'decoded RGBA pixels already in memory; identical buffers for every library',
-    output: 'one number per call, each library at its defaults',
+    output:
+      'the mean SSIM score over 11×11 windows per call; other options stay at each library’s defaults',
     timing: `${rounds} rounds, library order rotated each round, a fresh process for every library in every round; warm calls first, then batches of calls sized to about 8 ms; the figure is the median of all samples`,
     excluded: 'imports, image decoding and process start',
   },
@@ -196,30 +198,7 @@ async function publish(report) {
       .map(([name, version]) => `${name} ${version}`)
       .join(', ')}.`,
   ].join('\n')
-  // Each algorithm against the next-fastest JavaScript library of its kind, and Weber
-  // against 3.5.0.
-  const range = (ours, pick) => {
-    const ratios = results.map(
-        (workload) => pick(workload) / time(workload, ours)
-      ),
-      digits = (value) => value.toFixed(value >= 10 ? 0 : 1)
-    return `${digits(Math.min(...ratios))} to ${digits(Math.max(...ratios))} times`
-  }
-  // The next-fastest row from another library: within one kind of SSIM, or of any kind.
-  const next = (family) => (workload) =>
-    Math.min(
-      ...workload.rows
-        .filter(({ id }) => {
-          const item = names.get(id)
-          return (
-            !item.ours &&
-            item.family !== 'earlier' &&
-            (!family || item.family === family)
-          )
-        })
-        .map((row) => row.medianMs)
-    )
-  const figures = `Gaussian runs ${range('ssimjs-gaussian', next('gaussian'))} as fast as the next-fastest JavaScript Gaussian SSIM in wide use, and Weber ${range('ssimjs-weber', next())} as fast as the next-fastest of any kind. Against ssim.js 3.5.0, Weber runs ${range('ssimjs-weber', (workload) => time(workload, 'ssimjs-3'))} as fast.`
+  const figures = summary(report)
   for (const [file, marker, body] of [
     ['docs/Comparison.md', 'LIBRARY_SPEED', table],
     [

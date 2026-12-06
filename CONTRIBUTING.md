@@ -60,6 +60,7 @@ Timings never gate correctness. To publish one, record it:
 ```sh
 npm ci --prefix benchmarks/libraries
 npm run benchmark:libraries    # SSIM.js beside other SSIM libraries
+npm run benchmark:accuracy     # the same libraries against published scores and ratings
 npm run benchmark:algorithms   # Gaussian beside Weber
 ```
 

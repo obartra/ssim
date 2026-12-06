@@ -36,7 +36,7 @@ self.onmessage = async ({ data: { a, b, profile, build, mode } }) => {
         return { score: r.mssim, map: r.ssim_map }
       },
     }))
-    // The other JavaScript SSIM libraries in wide use, each at its defaults and returning one score.
+    // The other JavaScript SSIM libraries in wide use, each returning its mean score.
     for (const item of adapters({ ssim, ...libraries }))
       if (!item.ours && item.family !== 'earlier')
         implementations.push({

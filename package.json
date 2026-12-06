@@ -38,7 +38,8 @@
     "test:site": "node scripts/test-site.mjs",
     "migration:sync": "node scripts/migration.mjs --write",
     "migration:check": "node scripts/migration.mjs",
-    "benchmark:libraries": "node scripts/compare-libraries.mjs --output docs/benchmarks/library-speed.json && prettier --write README.md docs/Comparison.md demo/research.md"
+    "benchmark:libraries": "node scripts/compare-libraries.mjs --output docs/benchmarks/library-speed.json && prettier --write README.md docs/Comparison.md demo/research.md",
+    "benchmark:accuracy": "node scripts/compare-accuracy.mjs --output docs/benchmarks/library-accuracy.json"
   },
   "repository": {
     "url": "https://github.com/obartra/ssim.git",

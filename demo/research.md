@@ -90,7 +90,7 @@ The core is **3.92 KiB gzip**, with no runtime dependencies. Speed depends on im
 
 <!-- SPEED_SUMMARY:START -->
 
-Gaussian runs 2.3 to 4.7 times as fast as the next-fastest JavaScript Gaussian SSIM in wide use, and Weber 1.4 to 3.3 times as fast as the next-fastest of any kind. Against ssim.js 3.5.0, Weber runs 14 to 28 times as fast.
+Gaussian runs 2.3 to 5.1 times as fast as the next-fastest JavaScript Gaussian SSIM in wide use. Weber runs 2.3 to 3.7 times as fast as the next-fastest of any kind on the 1920×1080 screenshot and the 1024×768 photo; on the 256×256 thumbnail, image-ssim is ahead at 0.94 ms against 1.03 ms. Weber runs 13 to 30 times as fast as ssim.js 3.5.0 and returns the same scores.
 
 <!-- SPEED_SUMMARY:END -->
 

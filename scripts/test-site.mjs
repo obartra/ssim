@@ -182,6 +182,11 @@ try {
     await page.locator('#speed-status').textContent(),
     /^\s*Recorded \d{4}-\d\d-\d\d in Node/
   )
+  // An image pair where another library is ahead is named, never folded into a range.
+  assert.doesNotMatch(
+    await page.locator('#speed-summary').textContent(),
+    /\b0\.\d+ (to|times)/
+  )
   await page.check('input[name="speed-workload"][value="thumbnail-256"]', {
     force: true,
   })

@@ -584,7 +584,7 @@
                 <p>
                   The SSIM authors published a score for 1,167 image pairs, and
                   how well those scores track people’s ratings. Each library
-                  scored the same images at its defaults.
+                  scored the same images and returned its mean score.
                 </p>
               </div>
             </div>
@@ -618,11 +618,12 @@
               <p class="caption">
                 Ratings are Spearman rank correlations, drawn from 0.80 to 0.96.
                 A different score is a different configuration, not an error.
-                IVC is a small set, and these gaps have not been tested for
-                significance.
-                <a href="./docs/Reference-fidelity.html">Method</a>
+                Hitchhiker’s averages its local scores here, as the others do;
+                its default pools by variation instead. IVC is a small set, and
+                these gaps have not been tested for significance.
+                <a href="./docs/Comparison.html#accuracy">Method</a>
                 ·
-                <a href="./docs/benchmarks/author-opinion.json">Raw analysis</a>
+                <a href="./docs/benchmarks/library-accuracy.json">Raw report</a>
               </p>
             </div>
             <script type="application/json" id="accuracy-data">
@@ -637,7 +638,7 @@
             <h2>Timed against the SSIM libraries you might use instead</h2>
             <p class="section-lede">
               SSIM.js and the other JavaScript SSIM libraries in wide use get
-              the same pixels and return one score, each at its defaults. The
+              the same pixels and return one mean score over 11×11 windows. The
               figures are recorded. One click repeats the run in your browser.
             </p>
           </div>
@@ -760,10 +761,9 @@
                   Every row receives the same decoded RGBA bytes. The two
                   SSIM.js rows use 11×11 windows and include luminance
                   preparation, comparison and the returned numeric map. Every
-                  other library runs at its defaults and returns one number.
-                  Gaussian, box and block rows are different SSIM
-                  configurations, so read their times side by side, not their
-                  scores.
+                  other library returns its mean score. Gaussian, box and block
+                  rows are different SSIM configurations, so read their times
+                  side by side, not their scores.
                 </p>
                 <p>
                   Decoding, imports, worker startup and rendering happen outside
