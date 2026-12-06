@@ -51,7 +51,8 @@ Some of them also lean on adjectives such as “blazing” or “versatile”. A
 | score                             | The result. “Mean SSIM” at first mention; `mssim` in code                                | “rating”, “percentage”                              |
 | similarity map                    | The per-window scores; `ssim_map` in code                                                | “heatmap”, “local map”, “numeric map”               |
 | algorithm                         | Gaussian or Weber. “Profile” only in reference pages, for an algorithm plus its defaults | “mode”, “variant”                                   |
-| playground                        | The live comparison on the home page                                                     | “demo”                                              |
+| playground                        | The live comparison on its own page                                                      | “demo”                                              |
+| explorer                          | The tiles on the home page that share one pixel error                                    | “widget”, “visualizer”                              |
 | the authors                       | Wang, Bovik, Sheikh and Simoncelli; “the authors’ reference” for their code and scores   | “upstream”, “the original”                          |
 | reference image, comparison image | The two inputs                                                                           | “first”, “second”                                   |
 | Guide, Research                   | The two site sections                                                                    | “Developer guide”, “Evidence”, “Research & results” |

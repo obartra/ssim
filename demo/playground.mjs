@@ -1,19 +1,43 @@
+/** Playground: a reference image, a comparison made from it by one distortion at a chosen
+ * pixel error (or loaded from a file), and SSIM between them. Settings live in the URL. */
 import { loadImage } from './ssim/browser.mjs'
 import { rampPalette, colorize } from './ramp.mjs'
+import { t, number } from './i18n.mjs'
 const $ = (id) => document.getElementById(id)
 const choice = (name) => document.querySelector(`input[name="${name}"]:checked`)
-const build = await fetch('./build.json').then((r) => r.json())
+// Paths resolve from this module, so translated pages in a subfolder find the same files.
+const asset = (path) => new URL(path, import.meta.url).href
+const build = await fetch(asset('./build.json')).then((r) => r.json())
 // Every comparison here uses 11×11 windows; only complete windows are scored.
 const WINDOW = 11
+const STEP = 12
+const SAMPLES = {
+  portrait: { file: 'Q1.gif', label: 'Portrait' },
+  parrots: { file: 'parrots.png', label: 'Parrots' },
+  lighthouse: { file: 'lighthouse.png', label: 'Lighthouse' },
+  monarch: { file: 'monarch.png', label: 'Butterfly' },
+}
 const probeHint = $('probe').textContent
 let images = [],
   decodeTimes = [],
   worker,
   report,
   view,
-  sample = choice('preset'),
-  generation = 0
+  generation = 0,
+  referenceKey = 0,
+  // Which inputs came from files; a file stays until a sample or "Distort the reference" replaces it.
+  ownReference = false,
+  ownComparison = false
 const palette = rampPalette()
+const distorter = new Worker(asset('./distort-worker.mjs'), { type: 'module' })
+const level = () => Number($('level').value) * STEP
+
+/** Labels from the worker join English parts with a middle dot; each part is translated. */
+const parts = (label) =>
+  label
+    .split(' · ')
+    .map((part) => t(part))
+    .join(' · ')
 function status(message, error = false) {
   $('status').textContent = message
   $('status').classList.toggle('error', error)
@@ -33,7 +57,7 @@ function cancel() {
   $('benchmark').disabled = $('run').disabled
   if (images.length === 2 && images.every(Boolean))
     status(
-      'Ready. Images are decoded; timing starts only when comparison begins.'
+      t('Ready. Images are decoded; timing starts only when comparison begins.')
     )
 }
 function draw(id, image) {
@@ -104,17 +128,23 @@ function probe(event) {
   }
   const x = Math.floor(u * image.width),
     y = Math.floor(v * image.height)
-  let reading = 'no result yet'
+  let reading = t('no result yet')
   if (view) {
     const i = Math.floor(x / scale) - view.padX,
       j = Math.floor(y / scale) - view.padY,
       inside = i >= 0 && j >= 0 && i < view.map.width && j < view.map.height
     reading = inside
-      ? `local SSIM ${view.map.data[j * view.map.width + i].toFixed(4)}`
-      : 'edge, no full window'
+      ? t('local SSIM {score}', {
+          score: number(view.map.data[j * view.map.width + i], 4),
+        })
+      : t('edge, no full window')
   }
   $('probe').textContent = `x ${x}, y ${y}: ${reading}`
   $('playground').classList.add('probing')
+}
+function describe(index, name, image) {
+  $(index === 0 ? 'first-info' : 'second-info').textContent =
+    `${name}, ${image.width}×${image.height}`
 }
 async function read(source, index, name, token) {
   const start = performance.now(),
@@ -122,29 +152,112 @@ async function read(source, index, name, token) {
   if (token !== generation) return
   if (image.width * image.height > 8_000_000)
     throw new Error(
-      'Load an image of 8 million pixels or fewer. The playground does not resize.'
+      t(
+        'Load an image of 8 million pixels or fewer. The playground does not resize.'
+      )
     )
   images[index] = image
   decodeTimes[index] = performance.now() - start
   draw(index === 0 ? 'first' : 'second', image)
-  $(index === 0 ? 'first-info' : 'second-info').textContent =
-    `${name}, ${image.width}×${image.height}`
+  describe(index, name, image)
+  if (index === 0) referenceKey++
 }
-async function samples() {
+
+/** Keep the URL in step with the controls, so the current setup can be shared. */
+function remember() {
+  const url = new URL(location.href),
+    sample = choice('sample'),
+    distortion = choice('distortion')
+  for (const [key, value] of [
+    ['sample', !ownReference && sample?.value],
+    ['distortion', !ownComparison && distortion?.value],
+    ['mse', !ownComparison && String(level())],
+    ['algorithm', choice('profile').value],
+  ])
+    if (value) url.searchParams.set(key, value)
+    else url.searchParams.delete(key)
+  history.replaceState(null, '', url)
+}
+/** Set the controls from the URL; unknown values keep the defaults. */
+function restore() {
+  const params = new URL(location.href).searchParams
+  for (const [param, name] of [
+    ['sample', 'sample'],
+    ['distortion', 'distortion'],
+    ['algorithm', 'profile'],
+  ]) {
+    const input = document.querySelector(
+      `input[name="${name}"][value="${CSS.escape(params.get(param) || '')}"]`
+    )
+    if (input) input.checked = true
+  }
+  const mse = Number(params.get('mse'))
+  if (params.has('mse') && Number.isFinite(mse))
+    $('level').value = String(
+      Math.max(0, Math.min(Number($('level').max), Math.round(mse / STEP)))
+    )
+  $('level-value').textContent = level()
+}
+
+/** Make the comparison from the reference with the chosen distortion and error. */
+function distortion(token) {
+  const name = choice('distortion').value,
+    target = level()
+  status(t('Making the comparison image…'))
+  return new Promise((resolve, reject) => {
+    distorter.onmessage = ({ data }) => {
+      if (data.id !== token) return
+      if (data.failed) return reject(new Error(data.error))
+      resolve(data)
+    }
+    distorter.postMessage({
+      id: token,
+      key: referenceKey,
+      image: images[0],
+      name,
+      target,
+    })
+  }).then((data) => {
+    if (token !== generation) return
+    images[1] = data.image
+    decodeTimes[1] = 0
+    draw('second', data.image)
+    const label = document.querySelector(
+      'input[name="distortion"]:checked + span'
+    ).textContent
+    const amount = t(data.amount.text, {
+      value:
+        data.amount.digits === undefined
+          ? ''
+          : number(data.amount.value, data.amount.digits),
+    })
+    $('second-info').textContent = t('{distortion}, {amount}, MSE {error}', {
+      distortion: label,
+      amount,
+      error: number(data.error, 0),
+    })
+  })
+}
+
+/** Rebuild whatever the controls describe: the sample reference, the generated comparison,
+ * then the score. `what` names the first input that changed. */
+async function refresh(what) {
   cancel()
   clearResults()
-  images = []
-  sample = choice('preset') ?? sample
-  sample.checked = true
   const token = ++generation
   $('run').disabled = true
   $('benchmark').disabled = true
-  status('Decoding Einstein samples…')
+  remember()
   try {
-    await Promise.all([
-      read('./samples/Q1.gif', 0, 'Einstein reference', token),
-      read('./samples/' + sample.value, 1, 'Einstein comparison', token),
-    ])
+    if (what === 'sample') {
+      ownReference = false
+      const sample = SAMPLES[choice('sample').value]
+      status(t('Decoding {name}…', { name: t(sample.label) }))
+      images[0] = undefined
+      await read(asset('./samples/' + sample.file), 0, t(sample.label), token)
+    }
+    if (token !== generation) return
+    if (!ownComparison) await distortion(token)
     if (token === generation) {
       cancel()
       if (!$('run').disabled) compare()
@@ -156,22 +269,37 @@ async function samples() {
 async function loadFile(index, file) {
   cancel()
   clearResults()
-  // The pair is no longer a sample; "Reset samples" brings the last one back.
-  sample.checked = false
   const token = ++generation
+  if (index === 0) {
+    ownReference = true
+    for (const input of document.querySelectorAll('input[name="sample"]'))
+      input.checked = false
+  } else {
+    ownComparison = true
+    for (const input of document.querySelectorAll('input[name="distortion"]'))
+      input.checked = false
+  }
   images[index] = undefined
   $('run').disabled = true
   $('benchmark').disabled = true
-  status('Decoding ' + file.name + '…')
+  $('reset').hidden = !ownComparison
+  remember()
+  status(t('Decoding {name}…', { name: file.name }))
   try {
     await read(file, index, file.name, token)
+    if (token !== generation) return
+    // A new reference with a generated comparison makes that comparison again.
+    if (index === 0 && !ownComparison) await distortion(token)
     if (token === generation) {
       cancel()
       if (!$('run').disabled) compare()
     }
   } catch (error) {
     if (token === generation)
-      status('Could not load image: ' + error.message, true)
+      status(
+        t('Could not load image: {reason}', { reason: error.message }),
+        true
+      )
   }
 }
 for (const [id, index] of [
@@ -201,15 +329,39 @@ for (const well of document.querySelectorAll('.well')) {
   well.addEventListener('pointerdown', probe)
   well.addEventListener('pointerleave', hideProbe)
 }
-$('preset').addEventListener('change', samples)
-$('reset').addEventListener('click', samples)
+$('sample').addEventListener('change', () => refresh('sample'))
+/** Back to a generated comparison, with the last distortion picked. */
+function useDistortion() {
+  ownComparison = false
+  $('reset').hidden = true
+  if (!choice('distortion'))
+    document.querySelector(
+      `input[name="distortion"][value="${lastDistortion}"]`
+    ).checked = true
+  refresh('distortion')
+}
+let lastDistortion = choice('distortion')?.value || 'jpeg'
+$('distortion').addEventListener('change', () => {
+  lastDistortion = choice('distortion').value
+  useDistortion()
+})
+// The slider updates its figure as it moves and makes a new image when it is let go.
+$('level').addEventListener('input', () => {
+  $('level-value').textContent = level()
+})
+$('level').addEventListener('change', () => {
+  if (ownComparison) useDistortion()
+  else refresh('level')
+})
+$('reset').addEventListener('click', useDistortion)
 $('cancel').addEventListener('click', () => {
   cancel()
-  status('Benchmark cancelled. Images remain available.')
+  status(t('Benchmark cancelled. Images remain available.'))
 })
 $('profile').addEventListener('change', () => {
   cancel()
   clearResults()
+  remember()
   if (!$('run').disabled) compare()
 })
 function compare(mode = 'compare') {
@@ -218,14 +370,18 @@ function compare(mode = 'compare') {
   const [a, b] = images
   if (a.width !== b.width || a.height !== b.height) {
     status(
-      'Load two images with the same dimensions. The playground does not resize or crop.',
+      t(
+        'Load two images with the same dimensions. The playground does not resize or crop.'
+      ),
       true
     )
     return
   }
   if (Math.min(a.width, a.height) < WINDOW) {
     status(
-      'Load images of at least 11×11 pixels. Smaller ones cannot hold one window.',
+      t(
+        'Load images of at least 11×11 pixels. Smaller ones cannot hold one window.'
+      ),
       true
     )
     return
@@ -233,32 +389,40 @@ function compare(mode = 'compare') {
   $('run').disabled = true
   $('benchmark').disabled = true
   $('cancel').hidden = false
-  status('Starting worker…')
-  worker = new Worker('./benchmark-worker.mjs', { type: 'module' })
+  status(t('Starting worker…'))
+  worker = new Worker(asset('./benchmark-worker.mjs'), { type: 'module' })
   worker.onerror = (event) => {
     cancel()
-    status('Benchmark failed: ' + event.message, true)
+    status(t('Benchmark failed: {reason}', { reason: event.message }), true)
   }
   worker.onmessage = ({ data }) => {
     if (data.progress) {
-      status(data.progress)
+      status(
+        t('Round {round}/3 · {label}', {
+          round: data.progress.round,
+          label: parts(data.progress.label),
+        })
+      )
       return
     }
     cancel()
     if (data.error) {
-      status(data.error, true)
+      status(t(data.error), true)
       return
     }
     report = data.report ? { ...data.report, decodeMs: decodeTimes } : undefined
     const result = data.result,
       profile = choice('profile')
-    $('score').textContent = result.mssim.toFixed(6)
+    $('score').textContent = number(result.mssim, 6)
     $('scale').style.setProperty(
       '--score',
       Math.max(0, Math.min(1, result.mssim))
     )
-    $('geometry').textContent =
-      `${result.ssim_map.width}×${result.ssim_map.height} local windows, ${profile.dataset.label}`
+    $('geometry').textContent = t('{width}×{height} local windows, {profile}', {
+      width: result.ssim_map.width,
+      height: result.ssim_map.height,
+      profile: t(profile.dataset.label),
+    })
     drawMap(result.ssim_map, a)
     // The usage example below the playground mirrors the call that produced this result.
     $('code-options').textContent =
@@ -266,15 +430,21 @@ function compare(mode = 'compare') {
         ? "{ ssim: 'weber', downsample: false, map: true }"
         : '{ map: true }'
     $('code-score').textContent = String(result.mssim)
-    $('code-map').textContent =
-      `${result.ssim_map.width}×${result.ssim_map.height} local scores`
+    $('code-map').textContent = t('{width}×{height} local scores', {
+      width: result.ssim_map.width,
+      height: result.ssim_map.height,
+    })
     if (report) {
       $('timings').replaceChildren()
       const max = Math.max(...report.rows.map((r) => r.medianMs))
       for (const row of report.rows) {
         const tr = document.createElement('tr')
         tr.classList.toggle('selected', row.id === profile.value)
-        for (const value of [row.label, row.contract, row.score.toFixed(6)]) {
+        for (const value of [
+          parts(row.label),
+          parts(row.contract),
+          number(row.score, 6),
+        ]) {
           const cell = document.createElement('td')
           cell.textContent = value
           tr.append(cell)
@@ -283,19 +453,25 @@ function compare(mode = 'compare') {
           bar = document.createElement('span')
         bar.className = 'bar'
         bar.style.setProperty('--share', row.medianMs / max)
-        cell.append(bar, `${row.medianMs.toFixed(3)} ms`)
+        cell.append(bar, `${number(row.medianMs, 3)} ms`)
         tr.append(cell)
         $('timings').append(tr)
       }
-      $('decode').textContent =
-        `Decode and pixel extraction: ${decodeTimes.map((t) => t.toFixed(1) + ' ms').join(' + ')} (excluded). Each median uses 27 samples over 3 rounds. Import and display costs are excluded.`
+      $('decode').textContent = t(
+        'Decode and pixel extraction: {times} (excluded). Each median uses 27 samples over 3 rounds. Import and display costs are excluded.',
+        {
+          times: decodeTimes.map((ms) => number(ms, 1) + ' ms').join(' + '),
+        }
+      )
     }
     $('results').hidden = false
     $('bench').hidden = !report
     status(
       report
-        ? 'Benchmark complete. Download includes raw samples and input hashes.'
-        : 'Comparison complete. Red marks where structure differs most.'
+        ? t(
+            'Benchmark complete. Download includes raw samples and input hashes.'
+          )
+        : t('Comparison complete. Red marks where structure differs most.')
     )
   }
   worker.postMessage({ a, b, profile: choice('profile').value, build, mode })
@@ -315,56 +491,7 @@ $('download').addEventListener('click', () => {
   link.click()
   setTimeout(() => URL.revokeObjectURL(url), 1000)
 })
-$('copy-install').addEventListener('click', async ({ currentTarget }) => {
-  const label = currentTarget.querySelector('span')
-  try {
-    await navigator.clipboard.writeText('npm install ssim.js')
-    label.textContent = 'Copied'
-    setTimeout(() => (label.textContent = 'Copy'), 1600)
-  } catch {
-    // Clipboard access can be refused; the command stays selectable.
-  }
-})
-// Research stats: count the reproduced scores up while the error's zeros are written out one
-// place at a time. The markup already holds the final values; this replays them once, when
-// the block scrolls into view.
-const stats = document.querySelector('.stats')
-if (stats && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  const count = stats.querySelector('[data-count]'),
-    zeros = stats.querySelector('.zeros'),
-    digits = stats.querySelector('.digits'),
-    total = Number(count.dataset.count),
-    places = zeros.textContent.length - 2,
-    show = (progress) => {
-      count.textContent = Math.round(
-        total * (1 - (1 - progress) ** 3)
-      ).toLocaleString('en-US')
-      zeros.textContent = '0.' + '0'.repeat(Math.round(places * progress))
-      digits.hidden = progress < 1
-    }
-  let armed = false
-  new IntersectionObserver(
-    (entries, observer) => {
-      const visible = entries.at(-1).isIntersecting
-      if (!armed) {
-        // Already on screen when the script arrived: leave the final values alone.
-        if (visible) observer.disconnect()
-        else {
-          armed = true
-          show(0)
-        }
-      } else if (visible) {
-        observer.disconnect()
-        const start = performance.now()
-        const frame = (now) => {
-          const progress = Math.min(1, (now - start) / 1800)
-          show(progress)
-          if (progress < 1) requestAnimationFrame(frame)
-        }
-        requestAnimationFrame(frame)
-      }
-    },
-    { threshold: 0.5 }
-  ).observe(stats)
-}
-await samples()
+$('reset').hidden = true
+restore()
+lastDistortion = choice('distortion')?.value || lastDistortion
+await refresh('sample')

@@ -71,7 +71,7 @@ One machine’s result is not a claim about every device.
 ## Documentation and the site
 
 The public home is [obartra.github.io/ssim](https://obartra.github.io/ssim/). The
-README is a short front door to it. The playground and home page live in `demo/`, the
+README is a short front door to it. The home page and the playground live in `demo/`, the
 guide and research overview in `demo/guide.md` and `demo/research.md`, and the deeper
 pages in `docs/`. Earlier studies and logs are kept in `docs/history` and are not
 published.
@@ -91,6 +91,12 @@ Write in the [SSIM.js voice](docs/Voice.md): what it is first, the number beside
 claim, one name per thing. The browser suite runs the marked examples in
 `docs/Node-and-Browsers.md`, and `npm run test:package` runs the README quick start, so
 keep both runnable.
+
+The site is also published in Spanish, French, Japanese and Simplified Chinese, from
+the files in `i18n/`. Write changes in English; you do not need to translate them. After
+changing text on the home page or the playground, or a string passed to `t()`, run `npm run i18n:extract`. Until a
+translation catches up, its page shows the English text, or a note linking to the English
+page. [i18n/README.md](i18n/README.md) describes the format for translators.
 
 ## Release notes and the upgrade guide
 

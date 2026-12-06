@@ -2,8 +2,12 @@
 
 Live site: [obartra.github.io/ssim](https://obartra.github.io/ssim/).
 
-Compare the repository's Einstein images or load your own images, inspect the
-similarity map and optionally benchmark the same decoded bytes locally. Nothing is uploaded.
+The home page opens with the explorer: one portrait altered five ways at the same pixel
+error, each scored by SSIM.js. The playground (`playground.html`) takes a sample or your
+own image, makes the comparison image with one of the same five distortions at a chosen
+error, or takes a second image of your own. It shows the score and the similarity map and
+can benchmark the same decoded bytes locally. Nothing is uploaded. The URL keeps the
+playground's settings, and each explorer tile links to its own setup.
 
 From the source checkout:
 
@@ -34,7 +38,7 @@ preparation, comparison and returned output are included. Browser scheduling and
 GC still affect measurements. Native Rust and WASM are not included in this browser
 demo; see the repository studies for those comparisons.
 
-Sources: `spec/samples/einstein/`; comparators: `@blazediff/ssim@2.0.0` (MIT,
+Sources: `spec/samples/einstein/Q1.gif` and three LIVE photos in `demo/samples/` (see `demo/samples/SOURCES.md`); comparators: `@blazediff/ssim@2.0.0` (MIT,
 license copied into the built site). Images retain natural dimensions. Mismatched,
 too-small and over-8-million-pixel inputs are rejected by the demo.
 

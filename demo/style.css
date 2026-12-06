@@ -138,8 +138,28 @@
   --columns: minmax(0, 1.4fr) minmax(0, 1fr);
   --gutter: clamp(16px, 3.2vw, 40px);
 }
+/* The theme follows the system unless someone picks one with the switch in the header. */
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --paper: #0f0f0f;
+  --surface: #171717;
+  --fill: #1e1e1e;
+  --ink: #f2f2f2;
+  --ink-2: #b4b4b4;
+  --ink-3: #8f8f8f;
+  --line: #262626;
+  --line-2: #3a3a3a;
+  --mark: #5e5e5e;
+  --focus: #7fb4f0;
+  --stage: #171717;
+  --stage-line: #2c2c2c;
+  --well: #0a0a0a;
+}
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme='light']) {
     --paper: #0f0f0f;
     --surface: #171717;
     --fill: #1e1e1e;
@@ -351,6 +371,135 @@ sup {
 .site-header nav a[aria-current] {
   color: var(--ink);
   font-weight: 500;
+}
+
+/* Language and theme, after the main navigation. */
+.site-tools {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin-right: -8px;
+}
+.lang-menu {
+  position: relative;
+}
+.lang-menu summary,
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--ink-2);
+  font-size: 0.875rem;
+  list-style: none;
+  cursor: pointer;
+}
+.lang-menu summary::-webkit-details-marker {
+  display: none;
+}
+.lang-menu summary::before,
+.lang-menu summary::after {
+  content: none;
+}
+.lang-menu summary:hover,
+.lang-menu[open] summary,
+.theme-toggle:hover {
+  background: var(--fill);
+  color: var(--ink);
+}
+.lang-menu summary svg,
+.theme-toggle svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+.lang-menu ul {
+  position: absolute;
+  z-index: 20;
+  top: calc(100% + 6px);
+  right: 0;
+  min-width: 168px;
+  margin: 0;
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  box-shadow: 0 12px 32px rgb(0 0 0 / 0.14);
+  list-style: none;
+}
+.lang-menu li a {
+  display: block;
+  padding: 7px 10px;
+  border-radius: 6px;
+  color: var(--ink-2);
+  font-size: 0.9375rem;
+  text-decoration: none;
+}
+.lang-menu li a:hover {
+  background: var(--fill);
+  color: var(--ink);
+}
+.lang-menu li a[aria-current] {
+  color: var(--ink);
+  font-weight: 500;
+}
+/* The icon shows the theme a click switches to. */
+.theme-toggle .to-light {
+  display: none;
+}
+:root[data-theme='dark'] .theme-toggle .to-light {
+  display: block;
+}
+:root[data-theme='dark'] .theme-toggle .to-dark {
+  display: none;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .theme-toggle .to-light {
+    display: block;
+  }
+  :root:not([data-theme='light']) .theme-toggle .to-dark {
+    display: none;
+  }
+}
+.untranslated-note {
+  margin: 0 0 28px;
+  padding: 12px 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--fill);
+  color: var(--ink-2);
+  font-size: 0.9375rem;
+}
+
+/* Chinese and Japanese have no Plex subset here, so they use the system's CJK faces and
+   drop the tight tracking that suits Latin display type. */
+:root:lang(zh) {
+  --sans:
+    'IBM Plex Sans', 'Plex Sans Fallback', 'PingFang SC', 'Hiragino Sans GB',
+    'Microsoft YaHei', 'Noto Sans CJK SC', 'Source Han Sans SC', system-ui,
+    sans-serif;
+}
+:root:lang(ja) {
+  --sans:
+    'IBM Plex Sans', 'Plex Sans Fallback', 'Hiragino Sans',
+    'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'Meiryo', 'Noto Sans CJK JP',
+    'Source Han Sans JP', system-ui, sans-serif;
+}
+:lang(zh) h1,
+:lang(zh) h2,
+:lang(zh) h3,
+:lang(ja) h1,
+:lang(ja) h2,
+:lang(ja) h3 {
+  letter-spacing: 0;
+}
+:lang(zh) body,
+:lang(ja) body {
+  line-break: strict;
 }
 
 .button {
@@ -1096,6 +1245,17 @@ table {
 .explorer:not(.ready) canvas,
 .explorer:not(.ready) .scale-mark {
   opacity: 0;
+}
+.tile-open {
+  align-self: start;
+  margin-top: 2px;
+  color: var(--stage-ink-2);
+  font-size: 0.8125rem;
+  text-decoration-color: var(--stage-line);
+}
+.tile-open:hover {
+  color: var(--stage-ink);
+  text-decoration-color: currentColor;
 }
 .no-maps .tile-map {
   display: none;
@@ -1964,7 +2124,8 @@ details > p {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
-  #profile .seg-track {
+  #profile .seg-track,
+  #sample .seg-track {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .seg span {
@@ -2000,6 +2161,14 @@ details > p {
   }
   .site-header nav a {
     padding-inline: 10px;
+  }
+  /* The language and theme controls share the first row with the wordmark. */
+  .site-tools {
+    order: 2;
+    margin-left: auto;
+  }
+  .site-header nav {
+    order: 3;
   }
   .hero-links .install {
     flex: 1 1 100%;

@@ -2,11 +2,20 @@
  * speed section and by the script that writes the recorded figures into the pages, so
  * both state the same thing. */
 
-const times = (value) => value.toFixed(value >= 10 ? 0 : 1)
+const english = (text, values = {}) =>
+  text.replace(/\{(\w+)\}/g, (_, key) => values[key])
+
+// Figures keep English digits in every language, as the recorded reports do.
+const times = (value) =>
+  value.toLocaleString('en-US', {
+    minimumFractionDigits: value >= 10 ? 0 : 1,
+    maximumFractionDigits: value >= 10 ? 0 : 1,
+  })
 const milliseconds = (value) =>
-  (value >= 100
-    ? Math.round(value).toLocaleString('en-US')
-    : value.toFixed(value >= 10 ? 1 : 2)) + ' ms'
+  value.toLocaleString('en-US', {
+    minimumFractionDigits: value >= 100 ? 0 : value >= 10 ? 1 : 2,
+    maximumFractionDigits: value >= 100 ? 0 : value >= 10 ? 1 : 2,
+  }) + ' ms'
 
 /** One SSIM.js row against a named row, or against the fastest row from another current
  * library: of the same kind, or of any kind. A ratio below 1 means the other row is ahead. */
@@ -40,54 +49,74 @@ export const sameScores = (report, first, second) =>
     return Math.abs(result(first) - result(second)) < 1e-9
   })
 
-const list = (items) =>
-  items.length < 3
-    ? items.join(' and ')
-    : items.slice(0, -1).join(', ') + ' and ' + items.at(-1)
-
 /** The recorded comparison in sentences. An image pair where another library is ahead is
- * named with both times and left out of the range. */
-export function summary(report) {
+ * named with both times and left out of the range. `t` translates a sentence template and
+ * `locale` formats lists; both default to English. */
+export function summary(report, { t = english, locale = 'en-US' } = {}) {
   const libraries = new Map(report.libraries.map((entry) => [entry.id, entry]))
-  const sentence = (subject, target, card, suffix = '') => {
+  const list = (items) =>
+    new Intl.ListFormat(locale, { type: 'conjunction' }).format(items)
+  const sentence = (subject, claim, card) => {
     const pairs = report.workloads.map((workload) => ({
-        label: workload.label,
+        label: t(workload.label),
         ...lead(libraries, workload.rows, card),
       })),
       ahead = pairs.filter((pair) => pair.ratio >= 1),
       behind = pairs.filter((pair) => pair.ratio < 1),
       low = times(Math.min(...ahead.map((pair) => pair.ratio))),
       high = times(Math.max(...ahead.map((pair) => pair.ratio))),
-      span = low === high ? `${low} times` : `${low} to ${high} times`,
-      where = (group) => list(group.map((pair) => `the ${pair.label}`)),
+      span =
+        low === high
+          ? t('{value} times', { value: low })
+          : t('{low} to {high} times', { low, high }),
       trailing = behind
-        .map(
-          (pair) =>
-            `on the ${pair.label}, ${pair.other.library} is ahead at ${milliseconds(pair.otherMs)} against ${milliseconds(pair.mineMs)}`
+        .map((pair) =>
+          t('on the {pair}, {library} is ahead at {theirs} against {ours}', {
+            pair: pair.label,
+            library: pair.other.library,
+            theirs: milliseconds(pair.otherMs),
+            ours: milliseconds(pair.mineMs),
+          })
         )
-        .join('; ')
-    if (!behind.length)
-      return `${subject} runs ${span} as fast as ${target}${suffix}.`
-    if (!ahead.length) return `${subject} against ${target}: ${trailing}.`
-    return `${subject} runs ${span} as fast as ${target} on ${where(ahead)}${suffix}; ${trailing}.`
+        .join(t('; '))
+    if (!behind.length) return t('{claim}.', { claim: claim(span) })
+    if (!ahead.length)
+      return t('{subject}: {exceptions}.', { subject, exceptions: trailing })
+    return t('{claim} on {pairs}; {exceptions}.', {
+      claim: claim(span),
+      pairs: list(ahead.map((pair) => t('the {pair}', { pair: pair.label }))),
+      exceptions: trailing,
+    })
   }
+  const same = sameScores(report, 'ssimjs-weber', 'ssimjs-3')
   return [
     sentence(
       'Gaussian',
-      'the next-fastest JavaScript Gaussian SSIM in wide use',
+      (span) =>
+        t(
+          'Gaussian runs {span} as fast as the next-fastest JavaScript Gaussian SSIM in wide use',
+          { span }
+        ),
       { ours: 'ssimjs-gaussian' }
     ),
-    sentence('Weber', 'the next-fastest of any kind', {
-      ours: 'ssimjs-weber',
-      scope: 'any',
-    }),
     sentence(
       'Weber',
-      'ssim.js 3.5.0',
-      { ours: 'ssimjs-weber', against: 'ssimjs-3' },
-      sameScores(report, 'ssimjs-weber', 'ssimjs-3')
-        ? ' and returns the same scores'
-        : ''
+      (span) =>
+        t('Weber runs {span} as fast as the next-fastest of any kind', {
+          span,
+        }),
+      { ours: 'ssimjs-weber', scope: 'any' }
     ),
-  ].join(' ')
+    sentence(
+      'Weber',
+      (span) =>
+        same
+          ? t(
+              'Weber runs {span} as fast as ssim.js 3.5.0 and returns the same scores',
+              { span }
+            )
+          : t('Weber runs {span} as fast as ssim.js 3.5.0', { span }),
+      { ours: 'ssimjs-weber', against: 'ssimjs-3' }
+    ),
+  ].join(t(' '))
 }
