@@ -1,6 +1,7 @@
 /** One list of libraries for the speed comparison, shared by the recorded Node run and
  * the run in the visitor's browser. Every entry computes SSIM from decoded RGBA pixels
- * and returns one score, at the library's defaults. Two earlier SSIM.js releases are
+ * and returns the mean of its local scores over 11×11 windows; other options stay at
+ * the library's defaults. Two earlier SSIM.js releases are
  * included so an upgrade can be weighed. Pixel-diff tools are left out: they
  * count changed pixels, which is a different job, so their times say nothing about SSIM.
  *
@@ -40,9 +41,12 @@ export function adapters(lib) {
     {
       id: 'blazediff-hitchhiker',
       library: '@blazediff/ssim',
-      mode: 'Hitchhiker’s',
+      mode: 'Hitchhiker’s, mean',
       family: 'block',
-      run: (a, b) => lib.blazeBox(a, b).score,
+      // Its default pools by variation (1 - stddev/mean), which is a different statistic.
+      // Mean pooling is its own option and puts it on the same footing as the rest.
+      run: (a, b) =>
+        lib.blazeBox(a, b, { hitchhikers: { covPooling: false } }).score,
     },
     {
       id: 'image-ssim',

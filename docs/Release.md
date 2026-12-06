@@ -18,7 +18,8 @@ publishes with provenance through npm trusted publishing. No long-lived npm toke
 
 3. Review the packed file list, source maps, type declarations and third-party notices.
 4. Regenerate any report whose inputs changed: `npm run bundle:size`,
-   `npm run benchmark:algorithms`, `npm run benchmark:libraries`.
+   `npm run benchmark:algorithms`, `npm run benchmark:libraries`,
+   `npm run benchmark:accuracy`.
 
 ## After publishing
 
