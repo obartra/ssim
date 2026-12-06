@@ -5,6 +5,7 @@ import {
   sameScores as same,
   summary,
 } from './speed-summary.mjs'
+import { t, locale } from './i18n.mjs'
 
 const root = document.getElementById('speed')
 if (root) {
@@ -19,10 +20,12 @@ if (root) {
     live = {}
   // What each kind of library computes, in the order the groups are drawn.
   const kinds = {
-    gaussian: 'weighted windows, the configuration the SSIM authors published',
-    box: 'uniform windows',
-    block: 'non-overlapping windows, so less work on each image',
-    earlier: 'releases before 5, at their defaults',
+    gaussian: t(
+      'weighted windows, the configuration the SSIM authors published'
+    ),
+    box: t('uniform windows'),
+    block: t('non-overlapping windows, so less work on each image'),
+    earlier: t('releases before 5, at their defaults'),
   }
   let showLive = false,
     worker,
@@ -31,11 +34,15 @@ if (root) {
 
   const selected = () =>
     root.querySelector('input[name="speed-workload"]:checked').value
+  const format = locale === 'en' ? 'en-US' : locale
+  const fixed = (value, digits) =>
+    value.toLocaleString('en-US', {
+      minimumFractionDigits: digits,
+      maximumFractionDigits: digits,
+    })
   const milliseconds = (value) =>
-    (value >= 100
-      ? Math.round(value).toLocaleString('en-US')
-      : value.toFixed(value >= 10 ? 1 : 2)) + ' ms'
-  const times = (value) => value.toFixed(value >= 10 ? 0 : 1)
+    fixed(value, value >= 100 ? 0 : value >= 10 ? 1 : 2) + ' ms'
+  const times = (value) => fixed(value, value >= 10 ? 0 : 1)
   const recorded = (id) =>
     data.workloads.find((workload) => workload.id === id).rows
   const current = () => (showLive && live[selected()]) || recorded(selected())
@@ -71,12 +78,26 @@ if (root) {
         { ratio, other } = lead(rows, card.dataset),
         ahead = ratio >= 1
       count(card.querySelector('.speed-figure'), ahead ? ratio : 1 / ratio)
-      const named = other.library + (repeated(other) ? ' ' + other.mode : '')
+      const named =
+          other.library + (repeated(other) ? ' ' + t(other.mode) : ''),
+        same = against && sameScores(ours, against)
       card.querySelector('.speed-claim').textContent = against
-        ? `${ahead ? 'faster' : 'slower'} than ${named}${sameScores(ours, against) ? ', at the same scores' : ''}`
+        ? ahead
+          ? same
+            ? t('faster than {named}, at the same scores', { named })
+            : t('faster than {named}', { named })
+          : same
+            ? t('slower than {named}, at the same scores', { named })
+            : t('slower than {named}', { named })
         : ahead
-          ? `faster than the next-fastest JavaScript ${kind}, ${named}`
-          : `slower than the fastest JavaScript ${kind} here, ${named}`
+          ? t('faster than the next-fastest JavaScript {kind}, {named}', {
+              kind: t(kind),
+              named,
+            })
+          : t('slower than the fastest JavaScript {kind} here, {named}', {
+              kind: t(kind),
+              named,
+            })
     }
     // One axis for every lane. A library far slower than SSIM.js would flatten the rest,
     // so its lane is drawn full and marked as off the scale.
@@ -90,7 +111,9 @@ if (root) {
       full = Math.max(
         ...rows.map((row) => row.medianMs).filter((value) => value <= limit)
       )
-    scale.textContent = `Full width is ${milliseconds(full)}.`
+    scale.textContent = t('Full width is {value}.', {
+      value: milliseconds(full),
+    })
     // Like beside like: one group per kind of measurement, fastest first within each.
     const items = []
     for (const [family, about] of Object.entries(kinds)) {
@@ -101,7 +124,7 @@ if (root) {
       const heading = document.createElement('li')
       heading.className = 'lane-group'
       const title = document.createElement('b')
-      title.textContent = data.families[family]
+      title.textContent = t(data.families[family])
       heading.append(title, ' ', about)
       items.push(heading)
       for (const row of group) {
@@ -117,7 +140,7 @@ if (root) {
         library.textContent = entry.library
         name.append(library)
         if (entry.ours || entry.family === 'earlier' || repeated(entry))
-          name.append(' ' + entry.mode)
+          name.append(' ' + t(entry.mode))
         const track = document.createElement('span')
         track.className = 'lane-track'
         track.append(document.createElement('i'))
@@ -126,7 +149,7 @@ if (root) {
         time.textContent = milliseconds(row.medianMs)
         if (off) {
           const note = document.createElement('small')
-          note.textContent = 'off the scale'
+          note.textContent = t('off the scale')
           time.append(note)
         }
         item.append(name, track, time)
@@ -136,8 +159,16 @@ if (root) {
     lanes.replaceChildren(...items)
     recordedButton.hidden = !fromBrowser
     status.textContent = fromBrowser
-      ? 'Measured in this browser just now. One short run, so expect some noise.'
-      : `Recorded ${data.date} in Node ${data.environment.node.replace(/^v/, '')} on ${data.environment.cpu.replace(/\((R|TM)\)|CPU /g, '').replace(/\s+/g, ' ')}.`
+      ? t(
+          'Measured in this browser just now. One short run, so expect some noise.'
+        )
+      : t('Recorded {date} in Node {node} on {cpu}.', {
+          date: data.date,
+          node: data.environment.node.replace(/^v/, ''),
+          cpu: data.environment.cpu
+            .replace(/\((R|TM)\)|CPU /g, '')
+            .replace(/\s+/g, ' '),
+        })
     status.classList.remove('error')
   }
 
@@ -147,12 +178,14 @@ if (root) {
     running = false
     root.classList.remove('measuring')
     runButton.textContent = live[selected()]
-      ? 'Run again'
-      : 'Run it in your browser'
+      ? t('Run again')
+      : t('Run it in your browser')
   }
   const once = (workload, id) =>
     new Promise((resolve, reject) => {
-      worker = new Worker('./speed-worker.mjs', { type: 'module' })
+      worker = new Worker(new URL('./speed-worker.mjs', import.meta.url), {
+        type: 'module',
+      })
       worker.onerror = (event) => reject(new Error(event.message))
       worker.onmessage = ({ data: row }) =>
         row.error ? reject(new Error(row.error)) : resolve(row)
@@ -169,11 +202,15 @@ if (root) {
       rows = []
     running = true
     root.classList.add('measuring')
-    runButton.textContent = 'Stop'
+    runButton.textContent = t('Stop')
     try {
       for (const [index, id] of ids.entries()) {
         const entry = libraries.get(id)
-        status.textContent = `Timing ${entry.library}${entry.ours ? ' ' + entry.mode : ''}, ${index + 1} of ${ids.length}…`
+        status.textContent = t('Timing {name}, {index} of {total}…', {
+          name: entry.library + (entry.ours ? ' ' + t(entry.mode) : ''),
+          index: index + 1,
+          total: ids.length,
+        })
         const row = await once(workload, id)
         if (!running || selected() !== workload) return
         rows.push(row)
@@ -186,7 +223,9 @@ if (root) {
       if (!running) return
       stop()
       render()
-      status.textContent = 'The run stopped: ' + error.message
+      status.textContent = t('The run stopped: {reason}', {
+        reason: error.message,
+      })
       status.classList.add('error')
     }
   }
@@ -201,13 +240,15 @@ if (root) {
     if (running) stop()
     showLive = Boolean(live[selected()])
     runButton.textContent = live[selected()]
-      ? 'Run again'
-      : 'Run it in your browser'
+      ? t('Run again')
+      : t('Run it in your browser')
     render()
   })
   // The recorded figures across all image pairs, in the words the README uses.
-  document.getElementById('speed-summary').textContent =
-    `Across these image pairs, ${summary(data)}`
+  document.getElementById('speed-summary').textContent = t(
+    'Across these image pairs, {summary}',
+    { summary: summary(data, { t, locale: format }) }
+  )
   // Without motion there is nothing to hold back for.
   if (still) {
     visible = true

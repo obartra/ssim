@@ -61,7 +61,7 @@ self.onmessage = async ({ data: { a, b, profile, build, mode } }) => {
     for (let round = 0; round < 3; round++)
       for (let offset = 0; offset < implementations.length; offset++) {
         const item = implementations[(offset + round) % implementations.length]
-        self.postMessage({ progress: `Round ${round + 1}/3 · ${item.label}` })
+        self.postMessage({ progress: { round: round + 1, label: item.label } })
         for (let i = 0; i < 3; i++) observe(item.run())
         let start = performance.now()
         observe(item.run())

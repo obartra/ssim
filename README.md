@@ -14,7 +14,7 @@
 </p>
 
 <p align="center">
-  <a href="https://obartra.github.io/ssim/"><strong>Try the playground</strong></a> ·
+  <a href="https://obartra.github.io/ssim/playground.html"><strong>Try the playground</strong></a> ·
   <a href="https://obartra.github.io/ssim/guide.html">Read the guide</a> ·
   <a href="https://obartra.github.io/ssim/research.html">Read the research</a>
 </p>
@@ -22,7 +22,7 @@
 SSIM.js gives two images one similarity score and a map of where they differ. It runs in Node.js and browsers with no runtime dependencies, and its default algorithm reproduces the authors’ 1,167 published scores.
 
 <p align="center">
-  <a href="https://obartra.github.io/ssim/"><img src="https://raw.githubusercontent.com/obartra/ssim/master/demo/playground.png" width="820" alt="A reference portrait, a JPEG-compressed copy and their similarity map, with a mean SSIM of 0.711189"></a>
+  <a href="https://obartra.github.io/ssim/playground.html"><img src="https://raw.githubusercontent.com/obartra/ssim/master/demo/playground.png" width="820" alt="A reference portrait, a JPEG-compressed copy and their similarity map, with a mean SSIM of 0.711189"></a>
 </p>
 
 ## Quick start

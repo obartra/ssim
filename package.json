@@ -10,7 +10,7 @@
     "test:package": "node scripts/test-package.cjs",
     "test:browser": "playwright test",
     "lint": "eslint .",
-    "format": "prettier --write src spec scripts docs benchmarks \"*.md\" \"*.json\" \"*.mjs\" \"*.cjs\" \".github/workflows/*.yml\"",
+    "format": "prettier --write src spec scripts docs i18n benchmarks \"*.md\" \"*.json\" \"*.mjs\" \"*.cjs\" \".github/workflows/*.yml\"",
     "prepack": "npm run build",
     "benchmark": "node scripts/benchmark.mjs",
     "test:coverage": "node --experimental-strip-types --test --experimental-test-isolation=none --test-concurrency=1 --experimental-test-coverage --test-coverage-include=\"dist/**/*.js\" --test-coverage-exclude=\"dist/ssim.web.js\" --test-coverage-lines=100 --test-coverage-branches=100 --test-coverage-functions=100 \"spec/unit/**/*.spec.ts\"",
@@ -29,7 +29,7 @@
     "validate:reference": "node scripts/validate-reference.mjs",
     "benchmark:report-reference": "node benchmarks/competitors/reference-report.mjs",
     "validate:conformance": "node scripts/validate-conformance.mjs",
-    "docs:check": "npm run migration:check && node --test scripts/migration.test.mjs",
+    "docs:check": "npm run migration:check && node --test scripts/migration.test.mjs && npm run i18n:check",
     "demo:build": "npm run build && node scripts/build-demo.mjs",
     "dev": "node scripts/serve-demo.mjs",
     "bundle:size": "node scripts/bundle-size.mjs",
@@ -39,7 +39,10 @@
     "migration:sync": "node scripts/migration.mjs --write",
     "migration:check": "node scripts/migration.mjs",
     "benchmark:libraries": "node scripts/compare-libraries.mjs --output docs/benchmarks/library-speed.json && prettier --write README.md docs/Comparison.md demo/research.md",
-    "benchmark:accuracy": "node scripts/compare-accuracy.mjs --output docs/benchmarks/library-accuracy.json"
+    "benchmark:accuracy": "node scripts/compare-accuracy.mjs --output docs/benchmarks/library-accuracy.json",
+    "i18n:extract": "node scripts/i18n-check.mjs --extract",
+    "i18n:stamp": "node scripts/i18n-check.mjs --stamp",
+    "i18n:check": "node scripts/i18n-check.mjs"
   },
   "repository": {
     "url": "https://github.com/obartra/ssim.git",
@@ -87,6 +90,7 @@
     "eslint": "10.16.0",
     "globals": "17.14.0",
     "highlight.js": "11.12.0",
+    "linkedom": "0.18.15",
     "marked": "18.4.0",
     "prettier": "3.10.1",
     "ssim-legacy": "npm:ssim.js@3.5.0",

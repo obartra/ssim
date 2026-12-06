@@ -1,6 +1,7 @@
 /** Distortion explorer: one image altered five ways at the same pixel error, scored side by side. */
 import { loadImage } from './ssim/browser.mjs'
 import { rampPalette } from './ramp.mjs'
+import { t, number } from './i18n.mjs'
 
 const root = document.getElementById('explorer'),
   slider = document.getElementById('explorer-level'),
@@ -10,7 +11,10 @@ let worker, busy, pending
 const target = () => Number(slider.value) * STEP
 function label() {
   document.getElementById('explorer-value').textContent = target()
-  slider.setAttribute('aria-valuetext', `Mean squared error ${target()}`)
+  slider.setAttribute(
+    'aria-valuetext',
+    t('Mean squared error {value}', { value: target() })
+  )
 }
 function request() {
   if (!worker) return
@@ -39,9 +43,21 @@ function show({ tiles, width, height, target: shown }) {
       tile.mapWidth,
       tile.mapHeight
     )
-    element.querySelector('.tile-score').textContent = tile.score.toFixed(4)
-    element.querySelector('.tile-error').textContent = tile.error.toFixed(0)
-    element.querySelector('.tile-amount').textContent = tile.amount
+    element.querySelector('.tile-score').textContent = number(tile.score, 4)
+    element.querySelector('.tile-error').textContent = number(tile.error, 0)
+    element.querySelector('.tile-amount').textContent = t(tile.amount.text, {
+      value:
+        tile.amount.digits === undefined
+          ? ''
+          : number(tile.amount.value, tile.amount.digits),
+    })
+    // The link opens the playground at this tile's distortion and error.
+    const link = element.querySelector('.tile-open')
+    if (link) {
+      const url = new URL(link.href)
+      url.searchParams.set('mse', String(shown))
+      link.href = url.href
+    }
     element
       .querySelector('.scale')
       .style.setProperty('--score', Math.max(0, Math.min(1, tile.score)))
@@ -54,23 +70,35 @@ function show({ tiles, width, height, target: shown }) {
       Math.abs(tile.error - shown) > Math.max(2, shown * 0.02)
   )
   status.textContent = !shown
-    ? 'No error, so every version is the reference and every score is 1.'
+    ? t('No error, so every version is the reference and every score is 1.')
     : off
-      ? 'Not every distortion can reach this error; each tile shows the error it reached.'
-      : 'Every altered version has the same pixel error. Their scores differ.'
+      ? t(
+          'Not every distortion can reach this error; each tile shows the error it reached.'
+        )
+      : t(
+          'Every altered version has the same pixel error. Their scores differ.'
+        )
 }
 async function start() {
-  status.textContent = 'Preparing the reference image…'
+  status.textContent = t('Preparing the reference image…')
   try {
-    const image = await loadImage('./samples/Q1.gif')
-    worker = new Worker('./explorer-worker.mjs', { type: 'module' })
+    const image = await loadImage(
+      new URL('./samples/Q1.gif', import.meta.url).href
+    )
+    worker = new Worker(new URL('./explorer-worker.mjs', import.meta.url), {
+      type: 'module',
+    })
     worker.onerror = (event) => {
-      status.textContent = 'The explorer could not start: ' + event.message
+      status.textContent = t('The explorer could not start: {reason}', {
+        reason: event.message,
+      })
       status.classList.add('error')
     }
     worker.onmessage = ({ data }) => {
       if (data.type === 'error') {
-        status.textContent = 'The explorer stopped: ' + data.message
+        status.textContent = t('The explorer stopped: {reason}', {
+          reason: data.message,
+        })
         status.classList.add('error')
         return
       }
@@ -92,8 +120,9 @@ async function start() {
       ),
     })
   } catch (error) {
-    status.textContent =
-      'The explorer could not load its image: ' + error.message
+    status.textContent = t('The explorer could not load its image: {reason}', {
+      reason: error.message,
+    })
     status.classList.add('error')
   }
 }
@@ -107,11 +136,12 @@ if (root) {
     .addEventListener('change', (event) => {
       root.classList.toggle('no-maps', !event.target.checked)
     })
-  // Small screens start with the maps folded away; the checkbox brings them back.
-  if (matchMedia('(max-width: 680px)').matches) {
-    document.getElementById('explorer-maps').checked = false
-    root.classList.add('no-maps')
-  }
+  // The maps start folded away, so the tiles compare distortion and score first; the
+  // checkbox brings them back.
+  root.classList.toggle(
+    'no-maps',
+    !document.getElementById('explorer-maps').checked
+  )
   label()
   // Start work only when the section is near the viewport.
   new IntersectionObserver(
