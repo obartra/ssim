@@ -60,7 +60,7 @@
   "Run it in your browser": "ブラウザーで実行",
   "SSIM of any kind": "あらゆる種類の SSIM",
   "SSIM.js gives two images one similarity score and a map of where they differ. It runs in Node.js and browsers.": "SSIM.js は 2 枚の画像から、1 つの類似度スコアと、違いのある場所を示すマップを返します。Node.js とブラウザーで動作します。",
-  "SSIM.js. Structural image similarity for JavaScript. MIT license.": "SSIM.js。JavaScript のための画像の構造的類似度。MIT ライセンス。",
+  "SSIM.js. Structural image similarity for JavaScript. MIT license. Page views are counted by Cloudflare Web Analytics, without cookies.": "SSIM.js。JavaScript のための画像の構造的類似度。MIT ライセンス。ページビューは Cookie を使わずに Cloudflare Web Analytics で計測しています。",
   "Skip to content": "本文へ移動",
   "Starting worker…": "ワーカーを起動中…",
   "Stop": "停止",

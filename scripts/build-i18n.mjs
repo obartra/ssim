@@ -14,6 +14,7 @@ import {
   siteTools,
   alternates,
   themeScript,
+  analytics,
   translator,
   segments,
 } from './i18n.mjs'
@@ -24,7 +25,7 @@ const read = async (file, fallback) =>
 
 /** Head additions every language shares: the theme before paint, alternates, the switch. */
 const head = (page) =>
-  `${themeScript}${alternates(page)}<script type="module" src="${relativeLink(page, 'site.mjs')}"></script>`
+  `${themeScript}${alternates(page)}<script type="module" src="${relativeLink(page, 'site.mjs')}"></script>${analytics}`
 
 await mkdir(`${out}/i18n`, { recursive: true })
 let missing = 0
