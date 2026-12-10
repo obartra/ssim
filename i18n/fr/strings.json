@@ -60,7 +60,7 @@
   "Run it in your browser": "Lancer dans votre navigateur",
   "SSIM of any kind": "SSIM de tout type",
   "SSIM.js gives two images one similarity score and a map of where they differ. It runs in Node.js and browsers.": "SSIM.js donne à deux images un score de similarité et une carte des zones où elles diffèrent. Il fonctionne dans Node.js et les navigateurs.",
-  "SSIM.js. Structural image similarity for JavaScript. MIT license.": "SSIM.js. Similarité structurelle d’images pour JavaScript. Licence MIT.",
+  "SSIM.js. Structural image similarity for JavaScript. MIT license. Page views are counted by Cloudflare Web Analytics, without cookies.": "SSIM.js. Similarité structurelle d’images pour JavaScript. Licence MIT. Les pages vues sont comptées par Cloudflare Web Analytics, sans cookies.",
   "Skip to content": "Aller au contenu",
   "Starting worker…": "Démarrage du worker…",
   "Stop": "Arrêter",

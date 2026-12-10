@@ -489,6 +489,14 @@ sup {
     'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'Meiryo', 'Noto Sans CJK JP',
     'Source Han Sans JP', system-ui, sans-serif;
 }
+:root:lang(ko) {
+  --sans:
+    'IBM Plex Sans', 'Plex Sans Fallback', 'Apple SD Gothic Neo',
+    'Malgun Gothic', 'Noto Sans CJK KR', 'Noto Sans KR', system-ui, sans-serif;
+}
+:lang(ko) h1,
+:lang(ko) h2,
+:lang(ko) h3,
 :lang(zh) h1,
 :lang(zh) h2,
 :lang(zh) h3,
@@ -496,6 +504,9 @@ sup {
 :lang(ja) h2,
 :lang(ja) h3 {
   letter-spacing: 0;
+}
+:lang(ko) body {
+  word-break: keep-all;
 }
 :lang(zh) body,
 :lang(ja) body {
@@ -2166,6 +2177,10 @@ details > p {
   .site-tools {
     order: 2;
     margin-left: auto;
+  }
+  /* The globe alone names the menu on phones; long names would push it to its own row. */
+  .lang-menu summary span {
+    display: none;
   }
   .site-header nav {
     order: 3;

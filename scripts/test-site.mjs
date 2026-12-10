@@ -304,6 +304,8 @@ try {
     ['fr', 'fr'],
     ['ja', 'ja'],
     ['zh', 'zh-CN'],
+    ['ko', 'ko'],
+    ['pt-br', 'pt-BR'],
   ]) {
     await page.goto(`http://127.0.0.1:4179/${folder}/playground.html`)
     assert.equal(await page.getAttribute('html', 'lang'), code)

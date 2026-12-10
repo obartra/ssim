@@ -19,6 +19,8 @@ export const languages = [
   { code: 'es', dir: 'es', name: 'Español' },
   { code: 'fr', dir: 'fr', name: 'Français' },
   { code: 'ja', dir: 'ja', name: '日本語' },
+  { code: 'ko', dir: 'ko', name: '한국어' },
+  { code: 'pt-BR', dir: 'pt-br', name: 'Português (Brasil)' },
   { code: 'zh-CN', dir: 'zh', name: '简体中文' },
 ]
 export const translations = languages.filter(({ code }) => code !== 'en')
@@ -153,6 +155,11 @@ export const alternates = (page) =>
  * when no choice is stored, so the page follows the system.
  */
 export const themeScript = `<script>try{var t=localStorage.getItem('ssim-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>`
+
+/** Cloudflare Web Analytics: page views without cookies, for every page and language. The
+ * token is public; it only names the site in the analytics account. Only the published site
+ * loads it, so local builds and tests send nothing. */
+export const analytics = `<script>if(location.hostname==='obartra.github.io'){var s=document.createElement('script');s.defer=true;s.src='https://static.cloudflareinsights.com/beacon.min.js';s.dataset.cfBeacon='{"token": "ab1460a9f9524b638e5f0375c9395091"}';document.head.append(s)}</script>`
 
 /** A translator for build-time strings from a language's catalog. */
 export const translator =

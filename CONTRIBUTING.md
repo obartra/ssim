@@ -92,7 +92,7 @@ claim, one name per thing. The browser suite runs the marked examples in
 `docs/Node-and-Browsers.md`, and `npm run test:package` runs the README quick start, so
 keep both runnable.
 
-The site is also published in Spanish, French, Japanese and Simplified Chinese, from
+The site is also published in Spanish, French, Japanese, Korean, Brazilian Portuguese and Simplified Chinese, from
 the files in `i18n/`. Write changes in English; you do not need to translate them. After
 changing text on the home page or the playground, or a string passed to `t()`, run `npm run i18n:extract`. Until a
 translation catches up, its page shows the English text, or a note linking to the English

@@ -60,7 +60,7 @@
   "Run it in your browser": "在你的浏览器中运行",
   "SSIM of any kind": "SSIM（不限类型）",
   "SSIM.js gives two images one similarity score and a map of where they differ. It runs in Node.js and browsers.": "SSIM.js 为两张图像给出一个相似度分数，以及一张标出差异位置的图。它可在 Node.js 和浏览器中运行。",
-  "SSIM.js. Structural image similarity for JavaScript. MIT license.": "SSIM.js。面向 JavaScript 的图像结构相似性。MIT 许可证。",
+  "SSIM.js. Structural image similarity for JavaScript. MIT license. Page views are counted by Cloudflare Web Analytics, without cookies.": "SSIM.js。面向 JavaScript 的图像结构相似性。MIT 许可证。页面浏览量由 Cloudflare Web Analytics 统计，不使用 Cookie。",
   "Skip to content": "跳到正文",
   "Starting worker…": "正在启动 worker……",
   "Stop": "停止",
