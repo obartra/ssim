@@ -6,7 +6,7 @@
   "dependencies": {
     "@blazediff/ssim": "2.0.0",
     "image-ssim": "0.2.0",
-    "ssim-v3": "npm:ssim.js@3.5.0",
+    "ssim-v3": "npm:ssim.js@5.0.1",
     "ssim-v4": "npm:ssim.js@4.0.1"
   }
 }
